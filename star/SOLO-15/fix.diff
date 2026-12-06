@@ -1,0 +1,50 @@
+diff --git a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs
++++ b/src/solo/count.rs
+@@ -539,7 +539,7 @@
+     let mut unique_umis: HashMap<u32, std::collections::HashSet<u64>> = HashMap::default();
+     let collect_umis = matches!(
+         filtering,
+-        UmiFiltering::MultiGeneUmi | UmiFiltering::MultiGeneUmiAll
++        UmiFiltering::MultiGeneUmi | UmiFiltering::MultiGeneUmiAll | UmiFiltering::MultiGeneUmiCr
+     );
+ 
+     {
+@@ -688,7 +727,11 @@
+                 });
+                 CellOut {
+                     cb,
+-                    umis: if collect_umis {
++                    umis: if filtering == UmiFiltering::MultiGeneUmiCr {
++                        // The keys of STAR's `umiGeneMapCount` are then the
++                        // UMIs corrected within each gene (`:144-146`).
++                        corrected_umis_cr(&umi_genes, umi_len)
++                    } else if collect_umis {
+                         umi_genes.keys().copied().collect()
+                     } else {
+                         Vec::new()
+@@ -1098,6 +1186,24 @@
+     Ok(())
+ }
+ 
++/// With `--soloUMIfiltering MultiGeneUMI_CR`: the UMIs of one cell's
++/// unique-gene reads after the 1MM_CR correction within each gene, i.e. the
++/// keys of STAR's `umiGeneMapCount` (`SoloFeature_collapseUMIall.cpp:142-146`),
++/// which the multi-gene pass skips (`:306-307`).
++fn corrected_umis_cr(umi_genes: &HashMap<u64, HashMap<u32, u32>>, umi_len: usize) -> Vec<u64> {
++    let mut gene_umis: HashMap<u32, HashMap<u64, u32>> = HashMap::default();
++    for (&umi, genes) in umi_genes {
++        for (&gene, &rc) in genes {
++            *gene_umis.entry(gene).or_default().entry(umi).or_insert(0) += rc;
++        }
++    }
++    let mut out: std::collections::HashSet<u64> = std::collections::HashSet::new();
++    for umis in gene_umis.values() {
++        out.extend(cellranger_1mm_map(umis, umi_len).into_values());
++    }
++    out.into_iter().collect()
++}
++
+ /// CellRanger's multi-gene UMI resolution, as STAR implements it for
+ /// `--soloUMIfiltering MultiGeneUMI_CR` (`SoloFeature_collapseUMIall.cpp`).
+ ///

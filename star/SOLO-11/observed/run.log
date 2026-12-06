@@ -1,0 +1,53 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+diff -r out/star/Solo.out/Gene/Features.stats out/rustar/Solo.out/Gene/Features.stats
+1c1
+<                                         noUnmapped              0
+---
+>                                         noUnmapped              1
+3,4c3,4
+<                                       MultiFeature              1
+<                        subMultiFeatureMultiGenomic              1
+---
+>                                       MultiFeature              0
+>                        subMultiFeatureMultiGenomic              0
+7,8c7,8
+<                                         yesWLmatch              2
+<                                 yessubWLmatchExact              2
+---
+>                                         yesWLmatch              1
+>                                 yessubWLmatchExact              1
+diff -r out/star/Solo.out/Gene/filtered/matrix.mtx out/rustar/Solo.out/Gene/filtered/matrix.mtx
+4c4
+< 4 1 1
+---
+> 7 1 1
+diff -r out/star/Solo.out/Gene/raw/matrix.mtx out/rustar/Solo.out/Gene/raw/matrix.mtx
+4c4
+< 4 10 1
+---
+> 7 10 1
+diff -r out/star/Solo.out/Gene/raw/UniqueAndMult-EM.mtx out/rustar/Solo.out/Gene/raw/UniqueAndMult-EM.mtx
+3,5c3,4
+< 8 12 2
+< 4 10 1.99219
+< 7 10 0.0078125
+---
+> 8 12 1
+> 7 10 1
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+6c6
+< Reads Mapped to Genome: Unique+Multiple,1
+---
+> Reads Mapped to Genome: Unique+Multiple,0.5
+8c8
+< Reads Mapped to Gene: Unique+Multiple Gene,1
+---
+> Reads Mapped to Gene: Unique+Multiple Gene,0.5
+diff -r out/star/Solo.out/Velocyto/Summary.csv out/rustar/Solo.out/Velocyto/Summary.csv
+6c6
+< Reads Mapped to Genome: Unique+Multiple,1
+---
+> Reads Mapped to Genome: Unique+Multiple,0.5

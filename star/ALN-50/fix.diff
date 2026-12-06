@@ -1,0 +1,26 @@
+diff -ru a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs	2026-11-14 22:35:16
++++ b/src/align/stitch.rs	2026-11-14 22:35:16
+@@ -650,9 +650,9 @@
+             // STAR uses MMP length directly without per-position verification.
+             // All SA positions in the range match for the full MMP length by definition.
+             let full_length = anchor.length;
+-            if full_length < min_seed_length {
+-                continue;
+-            }
++            // STAR: seedMapMin only stops the seed search chain; every stored
++            // piece creates/fills windows (ReadAlign_storeAligns.cpp).
++            let _ = min_seed_length;
+ 
+             for (forward_pos, _read_off, sub_length, _sub_sa_pos, _sj_a) in
+                 expand_hit(sa_pos, strand, full_length)
+@@ -858,9 +858,6 @@
+ 
+         for (sa_pos, strand) in seed.genome_positions(index) {
+             let full_length = seed.length;
+-            if full_length < min_seed_length {
+-                continue;
+-            }
+ 
+             for (forward_pos, read_off, sub_length, sub_sa_pos, sj_a) in
+                 expand_hit(sa_pos, strand, full_length)

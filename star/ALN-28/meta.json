@@ -1,0 +1,54 @@
+{
+ "id": "ALN-28",
+ "title": "STAR refuses --outFilterType BySJout with --outSJtype None (exit 102); rustar runs",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar (missing check)",
+ "parameters": "outFilterType + outSJtype",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c174538",
+ "other_bugs_in_input": [],
+ "difference": "differs: exit: STAR ok, error exit, rustar ok, ok",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-28",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, error exit, rustar ok, ok",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: exit: STAR ok, error exit, rustar ok, ok",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same (both exit with an error)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same (both exit with an error)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

@@ -1,0 +1,2696 @@
+diff --git a/src/align/pe_overlap.rs b/src/align/pe_overlap.rs
+index 1ca1f74..84abe10 100644
+--- a/src/align/pe_overlap.rs
++++ b/src/align/pe_overlap.rs
+@@ -207,7 +207,9 @@ fn score_mate_exons(
+     }
+ 
+     let genomic_span = exons.last().unwrap().genome_end - exons[0].genome_start;
+-    let final_score = (score + scorer.genomic_length_penalty(genomic_span)).max(0);
++    // No clamp: STAR scores the pair as one transcript, the caller removes
++    // this per-mate length term again.
++    let final_score = score + scorer.genomic_length_penalty(genomic_span);
+ 
+     (cigar_ops, final_score, n_mismatch, n_gap, n_junction)
+ }
+diff --git a/src/align/read_align.rs b/src/align/read_align.rs
+index 8fc7feb..3b1ab9a 100644
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -525,12 +525,18 @@ fn align_read_inner(
+ 
+     // STAR's multMapSelect (ReadAlign_multMapSelect.cpp): score range, then the
+     // output order and the primary.
+-    if !transcripts.is_empty() {
++    // The --peOverlapNbasesMin merged read (mapped_filter == false) gets no
++    // multMapSelect in STAR: every window transcript is converted back to a
++    // pair, in window order, and selected on the paired scores
++    // (ReadAlign_peOverlapMergeMap.cpp:266-305, ReadAlign_oneRead.cpp:87-89).
++    if !transcripts.is_empty() && mapped_filter {
+         let max_score = transcripts.iter().map(|t| t.score).max().unwrap_or(0);
+         let score_threshold = max_score - params.out_filter_multimap_score_range;
+         transcripts.retain(|t| t.score >= score_threshold);
+     }
+-    if params.out_multimapper_order == MultimapperOrder::Random {
++    if !mapped_filter {
++        // keep window order
++    } else if params.out_multimapper_order == MultimapperOrder::Random {
+         // Under Random, the tied top-score prefix is shuffled with a per-read seed
+         // (deterministic per read, so thread-count invariant).
+         transcripts.sort_by(|a, b| {
+@@ -760,6 +766,9 @@ pub fn align_paired_read(
+         s.read_pos += len1 + 1;
+     }
+     combined_seeds.extend(m2_seeds);
++    // STAR counts the stored pieces of the whole read, both mates
++    // (ReadAlign_storeAligns.cpp:44-51).
++    crate::align::seed::check_seed_per_read(combined_seeds.len(), params)?;
+     // mate_id: positions 0..len1 → mate1(0); positions len1+1.. → RC(mate2)(1).
+     for s in &mut combined_seeds {
+         s.mate_id = u8::from(s.read_pos >= len1);
+@@ -773,8 +782,9 @@ pub fn align_paired_read(
+         (params.out_filter_score_min_over_lread * (len1 + len2) as f64) as i32;
+ 
+     let mut joint_pairs: Vec<PairedAlignment> = Vec::new();
+-    let mut single_mate1_transcripts: Vec<Transcript> = Vec::new();
+-    let mut single_mate2_transcripts: Vec<Transcript> = Vec::new();
++    // Single-mate transcripts of both mates in window (discovery) order, with
++    // `true` for mate 1. STAR keeps them in the same `trAll` pool as the pairs.
++    let mut single_mates: Vec<(Transcript, bool)> = Vec::new();
+     // STAR's `trAll` for chimeric detection: per window, the combined-read
+     // transcripts — whole pairs and single mates alike.
+     let mut chim_windows: Vec<Vec<crate::chimeric::WinTr>> = Vec::new();
+@@ -866,6 +876,10 @@ pub fn align_paired_read(
+                 };
+ 
+                 any_transcript = true;
++                // Both halves were finalized with the combined transcript's
++                // accumulated mismatch count as their starting point; the pair's
++                // nM is their sum, so keep the shared part in mate 1 only.
++                t2.n_mismatch = t2.n_mismatch.saturating_sub(wt.n_mismatch);
+                 if stitch_is_reverse {
+                     t1.is_reverse = true;
+                     t2.is_reverse = false;
+@@ -881,7 +895,9 @@ pub fn align_paired_read(
+                     (Some(first), Some(last)) => last.genome_end - first.genome_start,
+                     _ => t1.genome_end.max(t2.genome_end) - t1.genome_start.min(t2.genome_start),
+                 };
+-                let combined_wt_score = wt.score + scorer.genomic_length_penalty(combined_span);
++                // STAR clamps the final score at 0 (stitchWindowAligns.cpp:221-225).
++                let combined_wt_score =
++                    (wt.score + scorer.genomic_length_penalty(combined_span)).max(0);
+                 // trBest keeps STAR's own score and length: the penalty is taken over
+                 // first exon start to last exon end in transcript order, which differs
+                 // from the span of the two mates when they overlap or protrude
+@@ -891,7 +907,7 @@ pub fn align_paired_read(
+                     _ => combined_span,
+                 };
+                 note_best(
+-                    wt.score + scorer.genomic_length_penalty(star_g_length),
++                    (wt.score + scorer.genomic_length_penalty(star_g_length)).max(0),
+                     t1.n_mismatch + t2.n_mismatch,
+                     star_g_length,
+                 );
+@@ -986,7 +1002,7 @@ pub fn align_paired_read(
+                                 combined_len,
+                             ));
+                         }
+-                        single_mate1_transcripts.push(t);
++                        single_mates.push((t, true));
+                     }
+                 } else if all_m2 {
+                     let (read_slice, orig_rev) = if stitch_is_reverse {
+@@ -1026,7 +1042,7 @@ pub fn align_paired_read(
+                                 combined_len,
+                             ));
+                         }
+-                        single_mate2_transcripts.push(t);
++                        single_mates.push((t, false));
+                     }
+                 }
+             }
+@@ -1097,8 +1113,12 @@ pub fn align_paired_read(
+                 };
+                 let m1_span = m1.genome_end - m1.genome_start;
+                 let m2_span = m2.genome_end - m2.genome_start;
+-                let combined_span =
+-                    m1.genome_end.max(m2.genome_end) - m1.genome_start.min(m2.genome_start);
++                // STAR Transcript::alignScore (Transcript_alignScore.cpp:54-57): the
++                // length term is taken from the first exon's start to the LAST
++                // exon's end in transcript order (left mate first), in unsigned
++                // arithmetic with max(1, .), not from the extent of the pair.
++                let (first, second) = if m1.is_reverse { (&m2, &m1) } else { (&m1, &m2) };
++                let combined_span = second.genome_end.wrapping_sub(first.genome_start);
+                 let combined_wt_score = (m1.score - scorer.genomic_length_penalty(m1_span))
+                     + (m2.score - scorer.genomic_length_penalty(m2_span))
+                     + scorer.genomic_length_penalty(combined_span);
+@@ -1193,12 +1213,20 @@ pub fn align_paired_read(
+                         == joint_pairs[j].mate2_transcript.genome_start
+                     && joint_pairs[i].mate2_transcript.is_reverse
+                         == joint_pairs[j].mate2_transcript.is_reverse;
++                // STAR drops a transcript only when ALL its blocks, of both mates, lie
++                // on blocks of a higher-scoring one (stitchWindowAligns.cpp:267-275,
++                // blocksOverlap over the whole transcript). Testing mate 2 alone also
++                // removed pairs whose mate 1 has another splice or indel placement.
+                 if same_pos
+                     && joint_pairs[i].combined_wt_score < joint_pairs[j].combined_wt_score
+                     && exons_subset(
+                         &joint_pairs[i].mate2_transcript.exons,
+                         &joint_pairs[j].mate2_transcript.exons,
+                     )
++                    && exons_subset(
++                        &joint_pairs[i].mate1_transcript.exons,
++                        &joint_pairs[j].mate1_transcript.exons,
++                    )
+                 {
+                     keep[i] = false;
+                     break;
+@@ -1224,6 +1252,18 @@ pub fn align_paired_read(
+         joint_pairs.retain(|pa| pa.combined_wt_score >= score_threshold);
+     }
+ 
++    // STAR's multMapSelect (ReadAlign_multMapSelect.cpp:15-44) takes the score
++    // range over ALL window transcripts, paired and single-mate alike: a
++    // single-mate transcript that beats every pair by more than the range
++    // removes the pairs, and several single-mate transcripts in range are all kept.
++    if let Some(best_single) = single_mates.iter().map(|(t, _)| t.score).max() {
++        let best_pair = joint_pairs.iter().map(|pa| pa.combined_wt_score).max();
++        let pool_best = best_pair.map_or(best_single, |bp| bp.max(best_single));
++        let pool_threshold = pool_best - params.out_filter_multimap_score_range;
++        joint_pairs.retain(|pa| pa.combined_wt_score >= pool_threshold);
++        single_mates.retain(|(t, _)| t.score >= pool_threshold);
++    }
++
+     if params.out_multimapper_order == MultimapperOrder::Random {
+         // Under Random, the tied top-score prefix is shuffled with a per-read seed
+         // (deterministic per read, so thread-count invariant).
+@@ -1275,6 +1315,73 @@ pub fn align_paired_read(
+     }
+     let best_tr = best_tr.map_or_else(BestTr::default, |(b, _)| b);
+ 
++    // No pair in the score range, but single-mate transcripts are: STAR's
++    // multMapSelect + mappedFilter over the single-mate transcripts. (A pool that
++    // holds both pairs and single-mate transcripts in range is still reported as
++    // pairs only.)
++    if joint_pairs.is_empty() && !single_mates.is_empty() {
++        let mut seen = std::collections::HashSet::new();
++        single_mates.retain(|(t, m1)| {
++            seen.insert((
++                *m1,
++                t.chr_idx,
++                t.genome_start,
++                t.genome_end,
++                t.is_reverse,
++                t.cigar_string(),
++            ))
++        });
++        // Output order = window order; primary = trBest (first in the vector).
++        mult_map_order(
++            &mut single_mates,
++            |(t, _)| t.score,
++            |(t, _)| t.genome_end - t.genome_start,
++            |(t, _)| &mut t.output_rank,
++            params.out_sam_mult_nmax >= 0,
++        );
++        // mappedFilter on trBest, with Lread-1 = len1+len2 (ReadAlign_mappedFilter.cpp:8-17).
++        let lread_m1 = (len1 + len2) as f64;
++        let (best, best_is_m1) = (&single_mates[0].0, single_mates[0].1);
++        let best_seq = if best_is_m1 { mate1_seq } else { mate2_seq };
++        let n_match = star_n_match(best, best_seq, &index.genome);
++        let r_length = star_r_length(best);
++        let reason = if best.score < params.out_filter_score_min
++            || best.score < (params.out_filter_score_min_over_lread * lread_m1) as i32
++            || n_match < params.out_filter_match_nmin
++            || n_match < (params.out_filter_match_nmin_over_lread * lread_m1) as u32
++        {
++            Some(UnmappedReason::TooShort)
++        } else if best.n_mismatch > params.out_filter_mismatch_nmax
++            || f64::from(best.n_mismatch) / f64::from(r_length.max(1))
++                > params.out_filter_mismatch_nover_lmax
++        {
++            Some(UnmappedReason::TooManyMismatches)
++        } else {
++            None
++        };
++        if let Some(reason) = reason {
++            return Ok((Vec::new(), pe_chimeric, 0, Some(reason), best_tr));
++        }
++        let n_loci = single_mates.len();
++        if n_loci > params.out_filter_multimap_nmax as usize {
++            return Ok((
++                Vec::new(),
++                pe_chimeric,
++                n_loci,
++                Some(UnmappedReason::TooManyLoci),
++                best_tr,
++            ));
++        }
++        let results = single_mates
++            .into_iter()
++            .map(|(t, m1)| PairedAlignmentResult::HalfMapped {
++                mapped_transcript: t,
++                mate1_is_mapped: m1,
++            })
++            .collect();
++        return Ok((results, pe_chimeric, n_loci, None, best_tr));
++    }
++
+     // Step 4: quality filter (mappedFilter). The best pair is STAR's `trBest`
+     // whenever a pair exists (a single mate cannot clear the combined-length
+     // gates), so a failure here unmaps the read with that reason rather than
+@@ -1313,83 +1420,17 @@ pub fn align_paired_read(
+         return Ok((results, pe_chimeric, pe_mapq_n, None, best_tr));
+     }
+ 
+-    // Half-mapped fallback: report the best-scoring single-mate transcript.
+-    // STAR applies the quality filter to the COMBINED read (Lread-1 = len1+len2), so we
+-    // use the same threshold for each mate here.
+-    let single_mate_threshold = combined_score_threshold.max(params.out_filter_score_min);
+-
+-    let best_m1 = single_mate1_transcripts
+-        .into_iter()
+-        .filter(|t| t.score >= single_mate_threshold)
+-        .max_by_key(|t| t.score);
+-    let best_m2 = single_mate2_transcripts
+-        .into_iter()
+-        .filter(|t| t.score >= single_mate_threshold)
+-        .max_by_key(|t| t.score);
+-
+-    match (best_m1, best_m2) {
+-        (Some(t1), None) => Ok((
+-            vec![PairedAlignmentResult::HalfMapped {
+-                mapped_transcript: t1,
+-                mate1_is_mapped: true,
+-            }],
+-            pe_chimeric,
+-            1,
+-            None,
+-            best_tr,
+-        )),
+-        (None, Some(t2)) => Ok((
+-            vec![PairedAlignmentResult::HalfMapped {
+-                mapped_transcript: t2,
+-                mate1_is_mapped: false,
+-            }],
+-            pe_chimeric,
+-            1,
+-            None,
+-            best_tr,
+-        )),
+-        (Some(t1), Some(t2)) => {
+-            // Both have single-mate alignments but couldn't form a valid pair.
+-            // Report the higher-scoring mate as half-mapped.
+-            if t1.score >= t2.score {
+-                Ok((
+-                    vec![PairedAlignmentResult::HalfMapped {
+-                        mapped_transcript: t1,
+-                        mate1_is_mapped: true,
+-                    }],
+-                    pe_chimeric,
+-                    1,
+-                    None,
+-                    best_tr,
+-                ))
+-            } else {
+-                Ok((
+-                    vec![PairedAlignmentResult::HalfMapped {
+-                        mapped_transcript: t2,
+-                        mate1_is_mapped: false,
+-                    }],
+-                    pe_chimeric,
+-                    1,
+-                    None,
+-                    best_tr,
+-                ))
+-            }
+-        }
+-        // STAR splits this case in two (`ReadAlign_mappedFilter.cpp`): a read
+-        // with no good window at all is `unmappedOther` ("other"), and only a
+-        // read that *had* a window whose best transcript failed the score or
+-        // length thresholds is `unmappedShort` ("too short"). Reporting every
+-        // unmapped pair as too short empties the "other" bucket, which is what
+-        // #48 measured on paired-end data.
+-        (None, None) => {
+-            let reason = if clusters.is_empty() || !any_transcript {
+-                UnmappedReason::Other
+-            } else {
+-                UnmappedReason::TooShort
+-            };
+-            Ok((Vec::new(), pe_chimeric, 0, Some(reason), best_tr))
+-        }
+-    }
++    // No pair and no single-mate transcript in range: the pair is unmapped.
++    // STAR splits this case in two (`ReadAlign_mappedFilter.cpp`): a read
++    // with no good window at all is `unmappedOther` ("other"), and only a
++    // read that *had* a window whose best transcript failed the score or
++    // length thresholds is `unmappedShort` ("too short").
++    let reason = if clusters.is_empty() || !any_transcript {
++        UnmappedReason::Other
++    } else {
++        UnmappedReason::TooShort
++    };
++    Ok((Vec::new(), pe_chimeric, 0, Some(reason), best_tr))
+ }
+ 
+ /// Attempt to pair two per-mate transcripts into a PairedAlignment.
+@@ -1431,10 +1472,9 @@ fn try_pair_transcripts(
+     // alignMatesGapMax only when it is > 0), so a pair whose span exceeds
+     // winBinNbits*winAnchorDistNbins (~589 kb) is still valid if both mates sit in
+     // one window.
+-    let span = right.genome_end - left.genome_start;
+-    if params.align_mates_gap_max > 0 && span > params.align_mates_gap_max as u64 {
+-        return None;
+-    }
++    // --alignMatesGapMax limits the gap between the mates, which the stitcher has
++    // already checked (stitchAlignToTranscript.cpp:354-356); STAR has no limit on
++    // the span of the pair.
+ 
+     // SCORE-GATE: reject pairs where score is below the absolute floor
+     if combined_wt_score + params.out_filter_multimap_score_range < combined_score_threshold {
+@@ -1474,16 +1514,43 @@ pub(crate) fn check_proper_pair(
+     // 2. Same chromosome (checked by caller)
+     // 3. Distance within alignMatesGapMax
+ 
+-    if params.align_mates_gap_max == 0 {
+-        return true; // Auto mode = unlimited
++    // STAR sets 0x2 on every record of a transcript that holds both mates
++    // (ReadAlign_outputTranscriptSAM.cpp); --alignMatesGapMax is a stitching limit
++    // on the gap between the mates and plays no part here.
++    let _ = params;
++    // STAR's SAM writer (ReadAlign_outputTranscriptSAM.cpp:79-84) sets 0x2 only
++    // if the left mate does not start right of the other mate's start (soft
++    // clip allowed) and does not end right of its end (soft clip allowed).
++    {
++        use noodles::sam::alignment::record::cigar::op::Kind;
++        let (first, second) = if mate1_trans.is_reverse {
++            (mate2_trans, mate1_trans)
++        } else {
++            (mate1_trans, mate2_trans)
++        };
++        let left_clip = first
++            .cigar
++            .first()
++            .filter(|op| op.kind() == Kind::SoftClip)
++            .map_or(0, |op| op.len() as u64);
++        let right_clip = second
++            .cigar
++            .last()
++            .filter(|op| op.kind() == Kind::SoftClip)
++            .map_or(0, |op| op.len() as u64);
++        let first_last_end = first.exons.last().map_or(first.genome_end, |e| e.genome_end);
++        let second_first_start = second
++            .exons
++            .first()
++            .map_or(second.genome_start, |e| e.genome_start);
++        let second_last_end = second.exons.last().map_or(second.genome_end, |e| e.genome_end);
++        if first.genome_start > second_first_start + left_clip
++            || first_last_end > second_last_end + right_clip
++        {
++            return false;
++        }
+     }
+-
+-    // Calculate genomic distance
+-    let start = mate1_trans.genome_start.min(mate2_trans.genome_start);
+-    let end = mate1_trans.genome_end.max(mate2_trans.genome_end);
+-    let genomic_span = end - start;
+-
+-    genomic_span <= params.align_mates_gap_max as u64
++    true
+ }
+ 
+ /// Calculate signed insert size (TLEN)
+diff --git a/src/align/score.rs b/src/align/score.rs
+index 899b6a4..c768010 100644
+--- a/src/align/score.rs
++++ b/src/align/score.rs
+@@ -215,7 +215,7 @@ impl AlignmentScorer {
+         if annotated {
+             self.sjdb_score
+         } else {
+-            motif_score
++            self.score_gap + motif_score
+         }
+     }
+ 
+@@ -460,10 +460,9 @@ impl AlignmentScorer {
+             let g_up = seq.base((g_up_pos as u64 + genome_offset) as usize);
+             let g_dn = seq.base((g_dn_pos as u64 + genome_offset) as usize);
+ 
+-            if g_up >= 4 || g_dn >= 4 {
+-                break;
+-            }
+-            if read_base == g_up && read_base != g_dn {
++            // STAR stitchAlignToTranscript.cpp:108 compares raw codes and never
++            // stops at an N: `R!=G[acceptor] && G[acceptor]<4 && R==G[donor]`.
++            if read_base != g_dn && g_dn < 4 && read_base == g_up {
+                 // Moving left costs: this base matches upstream but not downstream
+                 score1 -= 1;
+             }
+@@ -507,12 +506,12 @@ impl AlignmentScorer {
+                     let gu = seq.base((g_up_pos as u64 + genome_offset) as usize);
+                     let gd = seq.base((g_dn_pos as u64 + genome_offset) as usize);
+ 
+-                    if gu < 4 && gd < 4 {
+-                        if read_base == gu && read_base != gd {
+-                            score1 += 1;
+-                        } else if read_base != gu && read_base == gd {
+-                            score1 -= 1;
+-                        }
++                    // STAR stitchAlignToTranscript.cpp:116-117 compares raw codes
++                    // (a read N equals a genome N, and differs from any base).
++                    if read_base == gu && read_base != gd {
++                        score1 += 1;
++                    } else if read_base != gu && read_base == gd {
++                        score1 -= 1;
+                     }
+                 }
+             }
+@@ -628,17 +627,8 @@ impl AlignmentScorer {
+             // STAR: `if (int(EX_L)+jR<1) return -1000005;` The caller rejects the
+             // stitch when the flush leaves no base in the exon that shrinks
+             // (clamping here would build a junction STAR never considers).
+-            // Re-check motif at flushed position
+-            if del >= self.align_intron_min as i64 && del <= self.align_intron_max as i64 {
+-                let donor_sa = (g_a_end_inc as i64 + best_jr as i64 + 1) as u64;
+-                let donor_fwd = if is_reverse {
+-                    n_genome - donor_sa - del as u64
+-                } else {
+-                    donor_sa
+-                };
+-                best_motif = self.detect_splice_motif(donor_fwd, del as u32, genome);
+-                best_motif_score = self.score_splice_junction(best_motif);
+-            }
++            // STAR keeps jCan=0 and jPen=scoreGapNoncan after the flush
++            // (stitchAlignToTranscript.cpp:168-173): no motif re-detection.
+         }
+ 
+         (
+@@ -664,7 +654,9 @@ impl AlignmentScorer {
+     /// Score a splice junction based on motif
+     pub(crate) fn score_splice_junction(&self, motif: SpliceMotif) -> i32 {
+         match motif {
+-            SpliceMotif::GtAg | SpliceMotif::CtAc => self.score_gap,
++            // STAR jPen1: 0 for GT/AG; P.scoreGap is added once per unannotated
++            // junction after the scan (stitchAlignToTranscript.cpp:203,224).
++            SpliceMotif::GtAg | SpliceMotif::CtAc => 0,
+             SpliceMotif::GcAg | SpliceMotif::CtGc => self.score_gap_gcag,
+             SpliceMotif::AtAc | SpliceMotif::GtAt => self.score_gap_atac,
+             SpliceMotif::NonCanonical => self.score_gap_noncan,
+diff --git a/src/align/seed.rs b/src/align/seed.rs
+index dfcc025..43398b5 100644
+--- a/src/align/seed.rs
++++ b/src/align/seed.rs
+@@ -407,9 +407,7 @@ fn search_direction_sparse(
+             // STAR (mapOneRead): `if (flagDirMap || istart>0)`: the first
+             // start in the reverse direction is skipped when the forward pass
+             // mapped the whole piece from its first base.
+-            if is_rc && istart == 0 && !flag_dir_map[ip] {
+-                continue;
+-            }
++            let skip_chain = is_rc && istart == 0 && !flag_dir_map[ip];
+             let start_pos = piece_start + (istart * lstart).min(piece_len);
+             let mut pos = start_pos;
+ 
+@@ -417,7 +415,7 @@ fn search_direction_sparse(
+             // Continue while remaining bases >= seedMapMin (STAR: istart*Lstart + Lmapped + seedMapMin < splitR[1][ip]).
+             // Chains advance until only seedMapMin (5) bases remain.
+             loop {
+-                if pos >= piece_end {
++                if skip_chain || pos >= piece_end {
+                     break;
+                 }
+                 // Stop if remaining bases < seedMapMin (matches STAR's while condition:
+@@ -454,11 +452,6 @@ fn search_direction_sparse(
+                 }
+ 
+                 for mut seed in result.seeds {
+-                    // Apply seedSearchLmax cap
+-                    if params.seed_search_lmax > 0 && seed.length > params.seed_search_lmax {
+-                        seed.length = params.seed_search_lmax;
+-                    }
+-
+                     seed.search_rc = is_rc;
+ 
+                     // Convert RC read_pos back to original read coordinates
+@@ -482,6 +475,27 @@ fn search_direction_sparse(
+                 pos += result.advance; // Always advance by MMP length (matches STAR)
+                 // Remaining-length check at loop top: stop when < seedMapMin bases remain
+             }
++
++            // STAR (ReadAlign_mapOneRead.cpp:81-87): with --seedSearchLmax > 0 one
++            // more search from the same start, capped at seedSearchLmax bases. It
++            // runs whatever flagDirMap says. Forward it ends at the piece end;
++            // backward STAR bounds it by the start of the READ (Shift+1), not of
++            // the piece, so it can run across an N into the previous piece.
++            if params.seed_search_lmax > 0 {
++                let bound = if is_rc { read_seq.len() } else { piece_end };
++                let seed_len = params.seed_search_lmax.min(bound.saturating_sub(start_pos));
++                if seed_len > 0 {
++                    let sub = &read_seq[..start_pos + seed_len];
++                    let result = find_seeds_sparse_sa(sub, start_pos, seed_len, index, params);
++                    for mut seed in result.seeds {
++                        seed.search_rc = is_rc;
++                        if is_rc {
++                            seed.read_pos = original_read_len - seed.read_pos - seed.length;
++                        }
++                        seeds.push(seed);
++                    }
++                }
++            }
+         }
+     }
+ }
+diff --git a/src/align/stitch.rs b/src/align/stitch.rs
+index 09a2d79..7bccbdf 100644
+--- a/src/align/stitch.rs
++++ b/src/align/stitch.rs
+@@ -263,10 +263,6 @@ fn extend_alignment(
+                 break;
+             }
+             let read_base = read_seq[read_pos];
+-            // No extension through the inter-mate spacer.
+-            if read_base == PE_SPACER_BASE {
+-                break;
+-            }
+             let genome_pos = if direction > 0 {
+                 genome_start + i as u64
+             } else {
+@@ -296,6 +292,11 @@ fn extend_alignment(
+                     n_mismatch: n_mm_max + 1,
+                 };
+             }
++            // No extension through the inter-mate spacer. STAR tests the genome
++            // (chromosome end) first and the spacer second (extendAlign.cpp:25-33).
++            if read_base == PE_SPACER_BASE {
++                break;
++            }
+             ext_len = i + 1;
+             // Ns (read or genome) carry no score.
+             if read_base == 4 || genome_base == 4 {
+@@ -608,6 +609,12 @@ pub fn cluster_seeds(
+         actual_start: u64,
+         actual_end: u64,
+         alive: bool, // false = merged into another window (STAR kills merged windows)
++        // STAR's window slot alignWindowsPerReadNmax-1: createExtendWindowsWithAlign
++        // writes the window that reaches the limit into that slot, sets nW back to
++        // the limit minus one and returns TOO_MANY_WINDOWS. The slot keeps its bins
++        // in winBin, so seeds that fall there are swallowed, but it is never
++        // stitched (the window loops run over iW < nW).
++        sink: bool,
+         // STAR's WALrec: persistent minimum non-anchor length threshold.
+         // Non-anchor seeds shorter than this are rejected early (before capacity check).
+         // Updated during capacity eviction. Matches STAR's assignAlignToWindow behavior.
+@@ -646,13 +653,13 @@ pub fn cluster_seeds(
+             continue;
+         }
+ 
+-        for (sa_pos, strand) in anchor.genome_positions(index) {
++        'sa: for (sa_pos, strand) in anchor.genome_positions(index) {
+             // STAR uses MMP length directly without per-position verification.
+             // All SA positions in the range match for the full MMP length by definition.
+             let full_length = anchor.length;
+-            if full_length < min_seed_length {
+-                continue;
+-            }
++            // STAR: seedMapMin only stops the seed search chain; every stored
++            // piece creates/fills windows (ReadAlign_storeAligns.cpp).
++            let _ = min_seed_length;
+ 
+             for (forward_pos, _read_off, sub_length, _sub_sa_pos, _sj_a) in
+                 expand_hit(sa_pos, strand, full_length)
+@@ -750,6 +757,12 @@ pub fn cluster_seeds(
+                     _ => {
+                         // No merge: create new window
+                         let new_idx = windows.len();
++                        // STAR: `++nW; if (nW>=alignWindowsPerReadNmax) {nW=Nmax-1;
++                        // return TOO_MANY_WINDOWS}`: the window that would be number
++                        // Nmax goes to the overflow slot, and the caller stops
++                        // scanning this piece's loci (`break`).
++                        let n_slots = windows.iter().filter(|w| !w.sink).count();
++                        let sink = n_slots + 1 >= params.align_windows_per_read_nmax;
+                         win_bin.insert((strand, anchor_bin), new_idx);
+                         windows.push(Window {
+                             bin_start: anchor_bin,
+@@ -762,7 +775,11 @@ pub fn cluster_seeds(
+                             actual_end: forward_pos + length as u64,
+                             alive: true,
+                             wa_lrec: 0,
++                            sink,
+                         });
++                        if sink {
++                            break 'sa;
++                        }
+                     }
+                 }
+             }
+@@ -777,7 +794,8 @@ pub fn cluster_seeds(
+     // Phase 3: Extend windows by ±win_flank_nbins (matches STAR's flanking extension)
+     // Update winBin for newly covered bins
+     for (win_idx, window) in windows.iter_mut().enumerate() {
+-        if !window.alive {
++        // STAR extends the flanks of windows iWin < nW only.
++        if !window.alive || window.sink {
+             continue;
+         }
+         let old_start = window.bin_start;
+@@ -858,9 +876,6 @@ pub fn cluster_seeds(
+ 
+         for (sa_pos, strand) in seed.genome_positions(index) {
+             let full_length = seed.length;
+-            if full_length < min_seed_length {
+-                continue;
+-            }
+ 
+             for (forward_pos, read_off, sub_length, sub_sa_pos, sj_a) in
+                 expand_hit(sa_pos, strand, full_length)
+@@ -879,6 +894,10 @@ pub fn cluster_seeds(
+                     Some(&idx) if windows[idx].alive && windows[idx].chr_idx == chr_idx => idx,
+                     _ => continue,
+                 };
++                // A seed in a bin of the overflow slot is recorded there and never used.
++                if windows[win_idx].sink {
++                    continue;
++                }
+ 
+                 let derived_read_pos = seed.read_pos + read_off;
+                 let ps_rstart = if windows[win_idx].is_reverse {
+@@ -998,6 +1017,15 @@ pub fn cluster_seeds(
+                     .min()
+                     .unwrap_or(usize::MAX);
+ 
++                // STAR (ReadAlign_assignAlignToWindow.cpp:70-80): when the full
++                // window holds anchors only, WALrec stays at Lread+1 and the read
++                // is dropped (MARKER_TOO_MANY_ANCHORS_PER_WINDOW, nW=0), whether
++                // the incoming seed is an anchor or not.
++                if min_non_anchor_len == usize::MAX {
++                    too_many_anchors = true;
++                    break 'outer;
++                }
++
+                 // Update persistent threshold
+                 window.wa_lrec = min_non_anchor_len;
+ 
+@@ -1069,7 +1097,7 @@ pub fn cluster_seeds(
+     // a full Vec<WindowAlignment> copy per window per read, thrown away one
+     // statement later.
+     for window in &mut windows {
+-        if !window.alive || window.alignments.is_empty() {
++        if !window.alive || window.sink || window.alignments.is_empty() {
+             continue;
+         }
+ 
+@@ -1228,6 +1256,12 @@ fn stitch_align_to_transcript(
+         // extendToEnd=false (local mode); spacer at position 150 naturally stops the extension.
+         // nMatch approximated as score + n_mismatch (exact for seeds-only paths, approx otherwise).
+         let n_match_m1 = (wt.score + wt.n_mismatch as i32).max(0) as usize;
++        // STAR passes alignEndsType.ext[iFrag][1] (the mate's 3' end) to both inner
++        // extensions (stitchAlignToTranscript.cpp:374-375, 390-392).
++        let ends_ext = scorer.align_ends_type.ext;
++        let frag_of = |m: u8| if m >= 2 { 0usize } else { m as usize };
++        let a_to_end = ends_ext[frag_of(last_exon.mate_id)][1];
++        let b_to_end = ends_ext[frag_of(wa.mate_id)][1];
+         let right_ext = extend_alignment(
+             read_seq,
+             last_exon.read_end,
+@@ -1240,8 +1274,11 @@ fn stitch_align_to_transcript(
+             scorer.p_mm_max,
+             index,
+             cluster.is_reverse,
+-            false, // internal stitch extension: alignEndsType applied at finalize
++            a_to_end,
+         );
++        if right_ext.max_score == EXTEND_TO_END_KILL {
++            return None;
++        }
+         if right_ext.extend_len > 0 {
+             let last = new_wt.exons.last_mut().unwrap();
+             last.read_end += right_ext.extend_len;
+@@ -1281,7 +1318,10 @@ fn stitch_align_to_transcript(
+         let extlen = {
+             let raw = (wa.sa_pos as i64) - (first_exon.genome_start as i64)
+                 + (first_exon.read_start as i64);
+-            if raw > 0 {
++            if b_to_end {
++                // forced end: STAR uses DEF_readSeqLengthMax; the spacer stops it
++                10_000
++            } else if raw > 0 {
+                 (raw as usize).min(wa.read_pos)
+             } else {
+                 0
+@@ -1300,8 +1340,11 @@ fn stitch_align_to_transcript(
+             scorer.p_mm_max,
+             index,
+             cluster.is_reverse,
+-            false, // internal stitch extension: alignEndsType applied at finalize
++            b_to_end,
+         );
++        if left_ext.max_score == EXTEND_TO_END_KILL {
++            return None;
++        }
+         if left_ext.extend_len > 0 {
+             let last = new_wt.exons.last_mut().unwrap();
+             last.read_start -= left_ext.extend_len;
+@@ -1615,7 +1658,7 @@ fn stitch_align_to_transcript(
+             if is_annotated {
+                 d_score += scorer.sjdb_score;
+             } else {
+-                d_score += motif_score;
++                d_score += scorer.score_gap + motif_score;
+             }
+ 
+             new_wt.n_junction += 1;
+@@ -1932,7 +1975,10 @@ pub(crate) fn finalize_transcript(
+ 
+     let (left_extend, right_extend) = if !original_is_reverse {
+         // Forward: extend left (5') first, then right (3')
+-        let left = if alignment_start > 0 && !no_left_ext {
++        // The stitcher already ran STAR's single Local extension pass on this
++        // transcript (stitch_recurse base case = stitchWindowAligns.cpp:35-81);
++        // only a forced end-to-end extension is left to do here.
++        let left = if alignment_start > 0 && !no_left_ext && extend_left_to_end {
+             extend_alignment(
+                 read_seq,
+                 alignment_start,
+@@ -1951,7 +1997,7 @@ pub(crate) fn finalize_transcript(
+             zero_extend.clone()
+         };
+         let transcript_len_after_first = transcript_len + left.extend_len;
+-        let right = if alignment_end < read_seq.len() && !no_right_ext {
++        let right = if alignment_end < read_seq.len() && !no_right_ext && extend_right_to_end {
+             extend_alignment(
+                 read_seq,
+                 alignment_end,
+@@ -1972,7 +2018,7 @@ pub(crate) fn finalize_transcript(
+         (left, right)
+     } else {
+         // Reverse: extend right (5') first, then left (3')
+-        let right = if alignment_end < read_seq.len() && !no_right_ext {
++        let right = if alignment_end < read_seq.len() && !no_right_ext && extend_right_to_end {
+             extend_alignment(
+                 read_seq,
+                 alignment_end,
+@@ -1991,7 +2037,7 @@ pub(crate) fn finalize_transcript(
+             zero_extend.clone()
+         };
+         let transcript_len_after_first = transcript_len + right.extend_len;
+-        let left = if alignment_start > 0 && !no_left_ext {
++        let left = if alignment_start > 0 && !no_left_ext && extend_left_to_end {
+             extend_alignment(
+                 read_seq,
+                 alignment_start,
+@@ -2200,7 +2246,12 @@ pub(crate) fn finalize_transcript(
+     let adjusted_score = wt.score + left_extend.max_score + right_extend.max_score;
+ 
+     // Count mismatches — MUST be called BEFORE CIGAR reversal
+-    let n_mismatch = count_mismatches(
++    // STAR reports trA.nMM as accumulated while stitching and extending
++    // (stitchAlignToTranscript.cpp:176-193,319; stitchWindowAligns.cpp:46,69),
++    // not a recount over the final blocks: a mismatch that was counted in a
++    // gap fill stays counted when a later junction scan moves that base to
++    // the other exon.
++    let _recount = count_mismatches(
+         read_seq,
+         &final_cigar,
+         adjusted_genome_start,
+@@ -2208,6 +2259,7 @@ pub(crate) fn finalize_transcript(
+         index,
+         cluster.is_reverse,
+     );
++    let n_mismatch = wt.n_mismatch + left_extend.n_mismatch + right_extend.n_mismatch;
+ 
+     // Reverse CIGAR for reverse strand
+     if cluster.is_reverse {
+@@ -2603,6 +2655,16 @@ fn stitch_recurse(
+                 n_mismatch: 0,
+             };
+ 
++            // STAR forces the read ends here, before the score gate and the dedup
++            // (stitchWindowAligns.cpp:44-46, 64-66): ext[imate][iEnd], iEnd 0 = 5'.
++            let ends_ext = scorer.align_ends_type.ext;
++            let str_ = original_is_reverse as usize;
++            let frag_of = |m: u8| if m >= 2 { 0usize } else { m as usize };
++            let m_first = frag_of(wt.exons.first().unwrap().mate_id);
++            let m_last = frag_of(wt.exons.last().unwrap().mate_id);
++            let left_to_end = ends_ext[m_first][(str_ != m_first) as usize];
++            let right_to_end = ends_ext[m_last][(str_ == m_last) as usize];
++
+             let do_left_first = !original_is_reverse;
+             let first_ext = if do_left_first {
+                 // Left extension (5' of forward read)
+@@ -2619,7 +2681,7 @@ fn stitch_recurse(
+                         scorer.p_mm_max,
+                         index,
+                         cluster.is_reverse,
+-                        false, // internal stitch extension: alignEndsType applied at finalize
++                        left_to_end,
+                     )
+                 } else {
+                     zero_ext.clone()
+@@ -2639,7 +2701,7 @@ fn stitch_recurse(
+                         scorer.p_mm_max,
+                         index,
+                         cluster.is_reverse,
+-                        false, // internal stitch extension: alignEndsType applied at finalize
++                        right_to_end,
+                     )
+                 } else {
+                     zero_ext.clone()
+@@ -2665,7 +2727,7 @@ fn stitch_recurse(
+                         scorer.p_mm_max,
+                         index,
+                         cluster.is_reverse,
+-                        false, // internal stitch extension: alignEndsType applied at finalize
++                        right_to_end,
+                     )
+                 } else {
+                     zero_ext
+@@ -2686,13 +2748,20 @@ fn stitch_recurse(
+                         scorer.p_mm_max,
+                         index,
+                         cluster.is_reverse,
+-                        false, // internal stitch extension: alignEndsType applied at finalize
++                        left_to_end,
+                     )
+                 } else {
+                     zero_ext
+                 }
+             };
+ 
++            // A forced extension that runs into a chromosome end kills the transcript.
++            if first_ext.max_score == EXTEND_TO_END_KILL
++                || second_ext.max_score == EXTEND_TO_END_KILL
++            {
++                return;
++            }
++
+             // Apply the extensions to wt
+             if do_left_first {
+                 if first_ext.extend_len > 0 {
+@@ -3275,7 +3344,13 @@ pub(crate) fn stitch_seeds_core(
+     // Sort ascending by read_pos (positive-strand coordinates after conversion).
+     // STAR's WA array is sorted by aRstart (positive-strand read position, ascending).
+     // With forward genome coords, gaps are computed correctly for both strands.
+-    wa_entries.sort_by(|a, b| a.read_pos.cmp(&b.read_pos).then(b.length.cmp(&a.length)));
++    // Stable sort on the start only: seeds with an equal start keep the order in
++    // which `cluster_seeds` inserted them, which is STAR's WA order
++    // (ReadAlign_assignAlignToWindow.cpp:106-115). Ordering them by length puts a
++    // genomic seed before the shorter acceptor half of an sjdb seed that STAR
++    // stored first, and that changes the recursion order of stitchWindowAligns
++    // and with it the order of equal-score transcripts (primary, HI).
++    wa_entries.sort_by(|a, b| a.read_pos.cmp(&b.read_pos));
+ 
+     // Cap entries to prevent exponential blowup in the recursive stitcher.
+     // With anchor-only filtering, this limit is rarely hit, but keep as a safety net.
+diff --git a/src/clip/mod.rs b/src/clip/mod.rs
+index 6db1e49..4940017 100644
+--- a/src/clip/mod.rs
++++ b/src/clip/mod.rs
+@@ -60,23 +60,32 @@ pub fn clip_params_from(params: &Parameters, mate: usize) -> ClipParams {
+     // clip_mate is already numeric (io::fastq encodes at read time), so the 3'
+     // Hamming scan compares numeric-vs-numeric — re-encoding the read there turned
+     // every base into N (code 4) and silently disabled all adapter clipping.
+-    let adapter = if params.clip3p_adapter_seq == "-" {
++    // One value applies to both mates; two values are per-mate.
++    fn per_mate<T: Clone>(v: &[T], mate: usize) -> T {
++        v[mate.min(v.len().saturating_sub(1))].clone()
++    }
++    let adapter_seq = per_mate(&params.clip3p_adapter_seq, mate);
++    let adapter = if adapter_seq == "-" {
+         Vec::new()
++    } else if adapter_seq == "polyA" {
++        // STAR keyword (ClipMate_initialize.cpp:13-16): an adapter of
++        // DEF_readSeqLengthMax (650) A's.
++        vec![0u8; 650]
+     } else {
+-        params.clip3p_adapter_seq.bytes().map(encode_base).collect()
++        adapter_seq.bytes().map(encode_base).collect()
+     };
+     ClipParams {
+         five: ClipEnd {
+             n: params.clip5p(mate),
+             adapter: Vec::new(),
+             ad_mmp: 0.0,
+-            n_after: params.clip5p_after_adapter_nbases as usize,
++            n_after: per_mate(&params.clip5p_after_adapter_nbases, mate) as usize,
+         },
+         three: ClipEnd {
+             n: params.clip3p(mate),
+             adapter,
+-            ad_mmp: params.clip3p_adapter_mmp,
+-            n_after: params.clip3p_after_adapter_nbases as usize,
++            ad_mmp: per_mate(&params.clip3p_adapter_mmp, mate),
++            n_after: per_mate(&params.clip3p_after_adapter_nbases, mate) as usize,
+         },
+     }
+ }
+diff --git a/src/genome/fasta.rs b/src/genome/fasta.rs
+index 9a88338..28d09f9 100644
+--- a/src/genome/fasta.rs
++++ b/src/genome/fasta.rs
+@@ -23,22 +23,49 @@ pub fn parse_fasta_files<P: AsRef<Path>>(paths: &[P]) -> Result<Vec<Chromosome>,
+     for path in paths {
+         let path = path.as_ref();
+         let file = File::open(path).map_err(|e| Error::io(e, path))?;
+-        let reader = BufReader::new(file);
++        let mut reader = BufReader::new(file);
++
++        // STAR `genomeScanFastaFiles.cpp:22-34`: the file must not be empty and
++        // its first byte must be '>'.
++        let first = reader.fill_buf().map_err(|e| Error::io(e, path))?.first().copied();
++        match first {
++            None => {
++                return Err(Error::Fasta(format!(
++                    "could not read from genomeFastaFile: {}",
++                    path.display()
++                )));
++            }
++            Some(b'>') => {}
++            Some(c) => {
++                return Err(Error::Fasta(format!(
++                    "the file format of the genomeFastaFile: {} is not fasta: the first character is '{}' ({}), not '>'",
++                    path.display(),
++                    c as char,
++                    c
++                )));
++            }
++        }
+ 
+         let mut current_name: Option<String> = None;
+         let mut current_seq: Vec<u8> = Vec::new();
+ 
+-        for (line_num, line_result) in reader.lines().enumerate() {
+-            let line = line_result.map_err(|e| Error::io(e, path))?;
+-
+-            if line.is_empty() {
+-                continue;
++        // STAR reads raw bytes with getline (no text decoding).
++        let mut line: Vec<u8> = Vec::new();
++        loop {
++            line.clear();
++            let n = reader
++                .read_until(b'\n', &mut line)
++                .map_err(|e| Error::io(e, path))?;
++            if n == 0 {
++                break;
++            }
++            if line.last() == Some(&b'\n') {
++                line.pop();
+             }
+ 
+-            if let Some(stripped) = line.strip_prefix('>') {
++            if line.first() == Some(&b'>') {
+                 // New chromosome header
+                 if let Some(name) = current_name.take() {
+-                    // Save the previous chromosome
+                     chromosomes.push(Chromosome {
+                         name,
+                         sequence: current_seq,
+@@ -46,34 +73,20 @@ pub fn parse_fasta_files<P: AsRef<Path>>(paths: &[P]) -> Result<Vec<Chromosome>,
+                     current_seq = Vec::new();
+                 }
+ 
+-                // Extract chromosome name (everything after '>' up to first whitespace)
+-                let name = stripped
+-                    .split_whitespace()
+-                    .next()
+-                    .ok_or_else(|| {
+-                        Error::Fasta(format!(
+-                            "empty chromosome name at {}:{}",
+-                            path.display(),
+-                            line_num + 1
+-                        ))
+-                    })?
+-                    .to_string();
+-
+-                current_name = Some(name);
++                // STAR: `lineInStream.ignore(1); lineInStream >> chrName1` — the first
++                // token delimited by C-locale whitespace; it may be empty.
++                let is_c_space = |b: &u8| matches!(*b, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r');
++                let name_bytes: &[u8] = line[1..]
++                    .split(is_c_space)
++                    .find(|t| !t.is_empty())
++                    .unwrap_or(&[]);
++                current_name = Some(String::from_utf8_lossy(name_bytes).into_owned());
+             } else {
+-                // Sequence line
+-                if current_name.is_none() {
+-                    return Err(Error::Fasta(format!(
+-                        "sequence data before first header at {}:{}",
+-                        path.display(),
+-                        line_num + 1
+-                    )));
+-                }
+-
+-                // Convert bases to numeric encoding, skipping control characters
+-                for &byte in line.as_bytes() {
+-                    if byte < 32 {
+-                        // Control character — skip
++                // Sequence line (the first byte of the file is '>', so a header precedes it)
++                for &byte in &line {
++                    // STAR tests `int(char) < 32` with a signed char: control bytes and
++                    // bytes >= 0x80 are skipped.
++                    if !(32..0x80).contains(&byte) {
+                         continue;
+                     }
+ 
+diff --git a/src/genome/mod.rs b/src/genome/mod.rs
+index ef88a5b..50edab1 100644
+--- a/src/genome/mod.rs
++++ b/src/genome/mod.rs
+@@ -326,15 +326,16 @@ impl Genome {
+         let mut chr_length = Vec::new();
+         for chrom in &chromosomes {
+             let len = chrom.sequence.len() as u64;
+-            if len == 0 {
+-                return Err(Error::Fasta(format!(
+-                    "chromosome '{}' has zero length",
+-                    chrom.name
+-                )));
+-            }
+             chr_name.push(chrom.name.clone());
+             chr_length.push(len);
+         }
++        // STAR accepts zero-length records (`genomeScanFastaFiles.cpp:47`); only a
++        // genome without any base cannot be indexed (STAR itself aborts there).
++        if chr_length.iter().all(|&l| l == 0) {
++            return Err(Error::Fasta(
++                "the genome FASTA files contain no sequence".to_string(),
++            ));
++        }
+ 
+         let chr_start = compute_chr_starts(&chr_length, bin_nbits);
+         let n_genome = *chr_start.last().unwrap();
+diff --git a/src/index/mod.rs b/src/index/mod.rs
+index badff9d..e451687 100644
+--- a/src/index/mod.rs
++++ b/src/index/mod.rs
+@@ -54,6 +54,12 @@ struct BuildPrep {
+     junction_db: SpliceJunctionDb,
+     transcriptome: Option<TranscriptomeIndex>,
+     prepared_junctions: Vec<PreparedJunction>,
++    /// STAR's view of the GTF (`GTF.cpp`) and its junctions; the annotation
++    /// tables of `genomeGenerate` are written from it.
++    star_gtf: Option<(
++        crate::junction::star_gtf::StarGtf,
++        Vec<crate::junction::star_gtf::SjLocus>,
++    )>,
+ }
+ 
+ impl GenomeIndex {
+@@ -64,6 +70,7 @@ impl GenomeIndex {
+             junction_db,
+             transcriptome,
+             prepared_junctions,
++            star_gtf: _,
+         } = Self::build_prep(params)?;
+ 
+         log::info!("Building suffix array...");
+@@ -128,8 +135,9 @@ impl GenomeIndex {
+         let BuildPrep {
+             genome,
+             junction_db: _,
+-            transcriptome,
++            transcriptome: _,
+             prepared_junctions,
++            star_gtf,
+         } = Self::build_prep(params)?;
+ 
+         let dir = &params.genome_dir;
+@@ -233,19 +241,18 @@ impl GenomeIndex {
+ 
+         // Transcriptome + sjdb files. Matches the tail of
+         // `GenomeIndex::write` byte-for-byte.
+-        if let Some(tr) = &transcriptome {
+-            tr.write_transcript_info(dir)?;
+-            tr.write_exon_info(dir)?;
+-            tr.write_gene_info(dir)?;
+-            tr.write_exon_ge_tr_info(dir)?;
+-            tr.write_sjdb_list_from_gtf(dir, &genome)?;
++        if let Some((gtf, loci)) = &star_gtf {
++            gtf.write_tables(dir)?;
++            gtf.write_sjdb_list_from_gtf(dir, &genome, loci)?;
+             log::info!(
+                 "Wrote transcriptome index files: {} transcripts, {} genes",
+-                tr.n_transcripts(),
+-                tr.gene_ids.len()
++                gtf.transcript_id.len(),
++                gtf.gene_id.len()
+             );
+         }
+-        if !prepared_junctions.is_empty() {
++        // STAR's sjdbPrepare writes both files whenever a GTF (or junction file)
++        // is given, also when no junction results (`0\t<overhang>` and an empty list).
++        if !prepared_junctions.is_empty() || star_gtf.is_some() {
+             sjdb_insert::write_sjdb_info_tab(
+                 &dir.join("sjdbInfo.txt"),
+                 &prepared_junctions,
+@@ -286,36 +293,35 @@ impl GenomeIndex {
+         let mut raw: Vec<(usize, u64, u64, u8)> = Vec::new();
+         let mut transcriptome = None;
+ 
++        let mut star_gtf = None;
+         if let Some(ref gtf_path) = params.sjdb_gtf_file {
+-            let exons = crate::junction::gtf::parse_gtf_configured(
++            // Exon lines, transcripts, genes and junctions exactly as STAR's
++            // GTF.cpp / GTF_transcriptGeneSJ.cpp derive them.
++            let gtf = crate::junction::star_gtf::load(gtf_path, &genome, params)?;
++            let loci = gtf.junctions(&genome)?;
++            log::info!("Extracted {} annotated junctions from GTF", loci.len());
++            raw.extend(loci.iter().map(|l| (l.chr_idx, l.start, l.end, l.strand)));
++
++            // In-memory gene model for callers of `build` (best effort; the files
++            // of genomeGenerate are written from `star_gtf`).
++            transcriptome = crate::junction::gtf::parse_gtf_configured(
+                 gtf_path,
+                 &params.sjdb_gtf_feature_exon,
+                 &params.sjdb_gtf_chr_prefix,
+-            )?;
+-            log::debug!("Parsed {} exon features from GTF", exons.len());
+-
+-            let tr = TranscriptomeIndex::from_gtf_exons_configured(
+-                &exons,
+-                &genome,
+-                &params.sjdb_gtf_tag_exon_parent_transcript,
+-                &params.sjdb_gtf_tag_exon_parent_gene,
+-                &params.sjdb_gtf_tag_exon_parent_gene_name,
+-                &params.sjdb_gtf_tag_exon_parent_gene_type,
+-            )?;
+-            log::info!(
+-                "Transcriptome index built from GTF: {} transcripts, {} genes",
+-                tr.n_transcripts(),
+-                tr.gene_ids.len()
+-            );
+-
+-            let gtf_raw = crate::junction::gtf::extract_junctions_configured(
+-                exons,
+-                &genome,
+-                &params.sjdb_gtf_tag_exon_parent_transcript,
+-            )?;
+-            log::info!("Extracted {} annotated junctions from GTF", gtf_raw.len());
+-            raw.extend(gtf_raw);
+-            transcriptome = Some(tr);
++            )
++            .ok()
++            .and_then(|exons| {
++                TranscriptomeIndex::from_gtf_exons_configured(
++                    &exons,
++                    &genome,
++                    &params.sjdb_gtf_tag_exon_parent_transcript,
++                    &params.sjdb_gtf_tag_exon_parent_gene,
++                    &params.sjdb_gtf_tag_exon_parent_gene_name,
++                    &params.sjdb_gtf_tag_exon_parent_gene_type,
++                )
++                .ok()
++            });
++            star_gtf = Some((gtf, loci));
+         }
+         // Junctions before `n_gtf` come from the GTF, the rest from
+         // `--sjdbFileChrStartEnd`.
+@@ -333,6 +339,17 @@ impl GenomeIndex {
+             raw.extend(extra);
+         }
+ 
++        // A junction outside the genome would index past the sequence in
++        // `sjdb_insert::compute_shifts` (STAR reads out of bounds there too).
++        if let Some(&(chr_idx, s, e, _)) = raw
++            .iter()
++            .find(|&&(_, s, e, _)| s > e || e >= n_genome_real)
++        {
++            return Err(Error::Index(format!(
++                "splice junction with genome coordinates {s}..{e} (chromosome index {chr_idx}) lies outside the genome of {n_genome_real} bases"
++            )));
++        }
++
+         let (junction_db, prepared_junctions) = if !raw.is_empty() {
+             // Source priorities: GTF 20 (`GTF_transcriptGeneSJ.cpp:173`),
+             // `--sjdbFileChrStartEnd` 10 (`sjdbLoadFromFiles.cpp:19`).
+@@ -386,6 +403,7 @@ impl GenomeIndex {
+             junction_db,
+             transcriptome,
+             prepared_junctions,
++            star_gtf,
+         })
+     }
+ 
+diff --git a/src/io/fastq.rs b/src/io/fastq.rs
+index 48f9673..8e9acb8 100644
+--- a/src/io/fastq.rs
++++ b/src/io/fastq.rs
+@@ -153,7 +153,11 @@ impl FastqReader {
+         } else {
+             params.read_quality_score_base
+         };
+-        self.qual_shift = (33 - base) + params.out_qs_conversion_add;
++        // STAR writes the input qualities unchanged apart from
++        // --outQSconversionAdd (readLoad.cpp:71-81); readQualityScoreBase is
++        // only used for the STARsolo Q30 statistics.
++        let _ = base;
++        self.qual_shift = params.out_qs_conversion_add;
+         self.name_separators = params
+             .read_name_separator
+             .iter()
+@@ -208,7 +212,42 @@ impl FastqReader {
+                     })?
+                     .to_string();
+ 
+-                let sequence = record.sequence().iter().map(|&b| encode_base(b)).collect();
++                // STAR `fastqReadOneLine` (ReadAlignChunk_processChunks.cpp:284-296) drops
++                // one trailing byte of the sequence and of the quality line when
++                // `int(char) < 33` (signed char: control bytes, space and bytes >= 0x80).
++                let strip_star = |line: &[u8]| -> usize {
++                    match line.last() {
++                        Some(&b) if (b as i8) < 33 => line.len() - 1,
++                        _ => line.len(),
++                    }
++                };
++                let seq_raw = &record.sequence()[..strip_star(record.sequence())];
++                let qual_raw = &record.quality_scores()[..strip_star(record.quality_scores())];
++
++                // STAR `readLoad.cpp:35-40,65-70`: an empty sequence and a quality string
++                // whose length differs from the sequence are fatal input errors.
++                if seq_raw.is_empty() {
++                    return Err(Error::from(std::io::Error::new(
++                        std::io::ErrorKind::InvalidData,
++                        format!(
++                            "FATAL ERROR in reads input: short read sequence line: 0 (read name '{}')",
++                            String::from_utf8_lossy(record.name())
++                        ),
++                    )));
++                }
++                if seq_raw.len() != qual_raw.len() {
++                    return Err(Error::from(std::io::Error::new(
++                        std::io::ErrorKind::InvalidData,
++                        format!(
++                            "FATAL ERROR in reads input: quality string length is not equal to sequence length (read name '{}': {} bases, {} qualities)",
++                            String::from_utf8_lossy(record.name()),
++                            seq_raw.len(),
++                            qual_raw.len()
++                        ),
++                    )));
++                }
++
++                let sequence = seq_raw.iter().map(|&b| encode_base(b)).collect();
+ 
+                 let name = match self
+                     .name_separators
+@@ -221,10 +260,9 @@ impl FastqReader {
+                 };
+ 
+                 let quality = if self.qual_shift == 0 {
+-                    record.quality_scores().to_vec()
++                    qual_raw.to_vec()
+                 } else {
+-                    record
+-                        .quality_scores()
++                    qual_raw
+                         .iter()
+                         .map(|&b| (b as i32 + self.qual_shift).clamp(33, 126) as u8)
+                         .collect()
+diff --git a/src/io/sam.rs b/src/io/sam.rs
+index 40a03e5..23744b7 100644
+--- a/src/io/sam.rs
++++ b/src/io/sam.rs
+@@ -213,7 +213,7 @@ impl SamWriter {
+                 read_qual,
+                 genome,
+                 mapq,
+-                max_output,    // NH = number of reported alignments
++                n_alignments,  // NH = number of loci (STAR: nTrOutSAM), not of records written
+                 hit_index + 1, // 1-based
+                 params.out_sam_attr_ih_start,
+                 attrs,
+@@ -363,7 +363,7 @@ impl SamWriter {
+                 aligned_qual,
+                 genome,
+                 mapq,
+-                max_output,    // NH = number of reported alignments
++                n_alignments,  // NH = number of loci (STAR: nTrOutSAM), not of records written
+                 hit_index + 1, // 1-based
+                 params.out_sam_attr_ih_start,
+                 attrs,
+@@ -482,7 +482,7 @@ impl SamWriter {
+                     paired_aln.insert_size,
+                     params,
+                 ),
+-                max_output, // NH = number of reported alignments
++                n_alignments, // NH = number of loci (STAR: nTrOutSAM), not of records written
+                 hit_index,
+                 params.out_sam_attr_ih_start,
+                 combined_score,
+@@ -513,7 +513,7 @@ impl SamWriter {
+                     -paired_aln.insert_size, // Negative for mate2 (mode 1 default)
+                     params,
+                 ),
+-                max_output, // NH = number of reported alignments
++                n_alignments, // NH = number of loci (STAR: nTrOutSAM), not of records written
+                 hit_index,
+                 params.out_sam_attr_ih_start,
+                 combined_score,
+@@ -533,6 +533,63 @@ impl SamWriter {
+         Ok(records)
+     }
+ 
++    /// One of several single-mate alignments of a pair (STAR `trMult` of
++    /// single-mate transcripts): `hit_index` is its rank in output order (HI),
++    /// `is_primary` clears/sets the secondary flag. The unmapped mate's record is
++    /// kept for the first alignment only.
++    #[allow(clippy::too_many_arguments)]
++    pub fn build_half_mapped_records_multi(
++        read_name: &str,
++        mate1_seq: &[u8],
++        mate1_qual: &[u8],
++        mate2_seq: &[u8],
++        mate2_qual: &[u8],
++        m1_clip5p: usize,
++        m1_clip3p: usize,
++        m2_clip5p: usize,
++        m2_clip3p: usize,
++        mapped_transcript: &Transcript,
++        mate1_is_mapped: bool,
++        genome: &Genome,
++        params: &Parameters,
++        n_for_mapq: usize,
++        hit_index: usize,
++        is_primary: bool,
++    ) -> Result<Vec<RecordBuf>, Error> {
++        let mut records = Self::build_half_mapped_records(
++            read_name,
++            mate1_seq,
++            mate1_qual,
++            mate2_seq,
++            mate2_qual,
++            m1_clip5p,
++            m1_clip3p,
++            m2_clip5p,
++            m2_clip3p,
++            mapped_transcript,
++            mate1_is_mapped,
++            genome,
++            params,
++            n_for_mapq,
++        )?;
++        if hit_index > 0 {
++            records.retain(|r| !r.flags().is_unmapped());
++        }
++        for rec in &mut records {
++            if rec.flags().is_unmapped() {
++                continue;
++            }
++            if params.out_sam_attributes.contains(SamAttributes::HI) {
++                rec.data_mut().insert(
++                    Tag::HIT_INDEX,
++                    Value::from(params.out_sam_attr_ih_start as i32 + hit_index as i32),
++                );
++            }
++            set_secondary(rec, !is_primary);
++        }
++        Ok(records)
++    }
++
+     /// Build SAM records for a half-mapped pair (one mate mapped, one unmapped).
+     ///
+     /// Returns 2 records: mate1 first, mate2 second (regardless of which is mapped).
+@@ -562,7 +619,8 @@ impl SamWriter {
+     ) -> Result<Vec<RecordBuf>, Error> {
+         let mut records = Vec::with_capacity(2);
+ 
+-        let n_alignments = 1usize;
++        // NH = number of single-mate alignments kept for this pair (STAR nTr).
++        let n_alignments = n_for_mapq.max(1);
+         let effective_n = n_alignments.max(n_for_mapq);
+         let mapq = calculate_mapq(effective_n, params.out_sam_mapq_unique);
+         let attrs = params.out_sam_attributes;
+@@ -645,7 +703,7 @@ impl SamWriter {
+         if attrs.contains(SamAttributes::HI) {
+             data.insert(
+                 Tag::HIT_INDEX,
+-                Value::from(params.out_sam_attr_ih_start as i32),
++                hi_value(0, params.out_sam_attr_ih_start),
+             );
+         }
+         if attrs.contains(SamAttributes::AS) {
+@@ -754,12 +812,19 @@ impl SamWriter {
+             },
+         );
+ 
++        // STAR writes the unmapped mate of a one-mate alignment only with
++        // `--outSAMunmapped Within` (ReadAlign_outputAlignments.cpp:216).
++        let write_unmapped = params.out_sam_unmapped != crate::params::OutSamUnmapped::None;
+         // Order: mate1 first, mate2 second
+         if mate1_is_mapped {
+             records.push(mapped_rec);
+-            records.push(unmapped_rec);
++            if write_unmapped {
++                records.push(unmapped_rec);
++            }
+         } else {
+-            records.push(unmapped_rec);
++            if write_unmapped {
++                records.push(unmapped_rec);
++            }
+             records.push(mapped_rec);
+         }
+ 
+@@ -860,7 +925,7 @@ impl SamWriter {
+             // `--outSAMattrIHstart` shifts the whole sequence (0 = CellRanger convention).
+             data.insert(
+                 Tag::HIT_INDEX,
+-                Value::from(hit_idx as i32 + params.out_sam_attr_ih_start as i32),
++                hi_value(hit_idx, params.out_sam_attr_ih_start),
+             );
+             maybe_insert_rg_tag(&mut record, rg_id);
+ 
+@@ -1417,6 +1482,17 @@ fn output_order<T>(
+     order.into_iter().map(move |i| (i == 0, &items[i]))
+ }
+ 
++/// `HI` as STAR prints it: the unsigned sum `iTrOut + outSAMattrIHstart`
++/// (`ReadAlign_outputTranscriptSAM.cpp:284`). Values up to `i32::MAX` keep the
++/// signed type used so far; larger ones are written unsigned instead of wrapping.
++fn hi_value(hit0: usize, ih_start: u32) -> Value {
++    let hi = hit0 as u64 + u64::from(ih_start);
++    match i32::try_from(hi) {
++        Ok(v) => Value::from(v),
++        Err(_) => Value::from(hi as u32),
++    }
++}
++
+ /// Set or clear the SECONDARY flag.
+ fn set_secondary(record: &mut RecordBuf, secondary: bool) {
+     let mut flags = record.flags();
+@@ -1453,7 +1529,10 @@ fn paired_tlen(
+     }
+     let span = (mate1.genome_end.max(mate2.genome_end) - mate1.genome_start.min(mate2.genome_start))
+         as i64;
+-    let mate1_is_leftmost = mate1.genome_start <= mate2.genome_start;
++    // STAR (ReadAlign_alignBAM.cpp:87): leftMostMate is taken in transcript
++    // order, so on equal starts the forward-strand mate gets the '+'.
++    let mate1_is_leftmost = mate1.genome_start < mate2.genome_start
++        || (mate1.genome_start == mate2.genome_start && !mate1.is_reverse);
+     let this_is_leftmost = mate1_is_leftmost == is_first_mate;
+     let span = span as i32;
+     if this_is_leftmost { span } else { -span }
+@@ -1613,7 +1692,7 @@ fn transcript_to_record(
+     if attrs.contains(SamAttributes::HI) {
+         data.insert(
+             Tag::HIT_INDEX,
+-            Value::from(hit_index as i32 - 1 + ih_start as i32),
++            hi_value(hit_index - 1, ih_start),
+         );
+     }
+     if attrs.contains(SamAttributes::AS) {
+@@ -2005,7 +2084,7 @@ fn build_paired_mate_record(
+     if attrs.contains(SamAttributes::HI) {
+         data.insert(
+             Tag::HIT_INDEX,
+-            Value::from(hit_index as i32 - 1 + ih_start as i32),
++            hi_value(hit_index - 1, ih_start),
+         );
+     }
+     if attrs.contains(SamAttributes::AS) {
+diff --git a/src/junction/mod.rs b/src/junction/mod.rs
+index 4755759..0a980e2 100644
+--- a/src/junction/mod.rs
++++ b/src/junction/mod.rs
+@@ -7,6 +7,7 @@
+ /// - Junction statistics collection for SJ.out.tab output
+ pub(crate) mod chr_start_end;
+ pub(crate) mod gtf;
++pub(crate) mod star_gtf;
+ mod sj_output;
+ pub mod sjdb_insert;
+ 
+diff --git a/src/junction/sjdb_insert.rs b/src/junction/sjdb_insert.rs
+index 5781b34..2de3382 100644
+--- a/src/junction/sjdb_insert.rs
++++ b/src/junction/sjdb_insert.rs
+@@ -527,20 +527,22 @@ pub fn build_gsj(
+     let mut gsj = vec![GSJ_SPACING; junctions.len() * sjdb_length];
+ 
+     for (i, pj) in junctions.iter().enumerate() {
+-        let donor_start = pj
+-            .original_start()
+-            .checked_sub(overhang as u64)
+-            .ok_or_else(|| sjdb_bounds_err(pj, overhang, "donor underflows"))?;
++        // STAR (sjdbPrepare.cpp:205-211) copies G[sjdbStart-sjdbOverhang ..]; for a
++        // junction closer than sjdbOverhang to the start of the genome that
++        // reads the padding in front of G, which holds GENOME_spacingChar.
++        let start = pj.original_start();
++        let pad = (overhang as u64).saturating_sub(start) as usize;
++        let donor_start = start.saturating_sub(overhang as u64);
+         let acceptor_start = pj.original_end() + 1;
+ 
+         let d0 = donor_start as usize;
+         let a0 = acceptor_start as usize;
+-        if d0 + overhang > forward.len() || a0 + overhang > forward.len() {
++        if d0 + overhang - pad > forward.len() || a0 + overhang > forward.len() {
+             return Err(sjdb_bounds_err(pj, overhang, "flank overruns genome"));
+         }
+ 
+         let base = i * sjdb_length;
+-        gsj[base..base + overhang].copy_from_slice(&forward[d0..d0 + overhang]);
++        gsj[base + pad..base + overhang].copy_from_slice(&forward[d0..d0 + overhang - pad]);
+         gsj[base + overhang..base + 2 * overhang].copy_from_slice(&forward[a0..a0 + overhang]);
+         // base + 2*overhang = trailing spacer, already initialized.
+     }
+diff --git a/src/junction/star_gtf.rs b/src/junction/star_gtf.rs
+new file mode 100644
+index 0000000..fa6bc48
+--- /dev/null
++++ b/src/junction/star_gtf.rs
+@@ -0,0 +1,529 @@
++//! Port of STAR 2.7.11b `GTF.cpp` (exon loading) and `GTF_transcriptGeneSJ.cpp`
++//! (annotation tables and junctions) that keeps STAR's byte-level behaviour:
++//! the first eight columns are read like `istream >>` does (split at any
++//! whitespace, numbers parsed as far as they go), the attributes are searched
++//! after replacing `; = TAB "` by spaces, every exon line is kept or dropped
++//! on its own, and all coordinates are 64-bit wrapping values.
++use crate::error::Error;
++use crate::genome::Genome;
++use crate::params::Parameters;
++use std::collections::{BTreeSet, HashMap};
++use std::path::Path;
++
++/// C-locale `isspace`.
++fn is_space(c: u8) -> bool {
++    matches!(c, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
++}
++
++/// `std::istringstream` over one line, with the extraction rules STAR relies on.
++struct IStream<'a> {
++    b: &'a [u8],
++    p: usize,
++    fail: bool,
++}
++
++impl<'a> IStream<'a> {
++    fn new(b: &'a [u8]) -> Self {
++        Self {
++            b,
++            p: 0,
++            fail: false,
++        }
++    }
++
++    /// `istream::sentry`: skips whitespace; at the end of the line the stream
++    /// fails and the target of the extraction is left untouched.
++    fn sentry(&mut self) -> bool {
++        if self.fail {
++            return false;
++        }
++        while self.p < self.b.len() && is_space(self.b[self.p]) {
++            self.p += 1;
++        }
++        if self.p >= self.b.len() {
++            self.fail = true;
++            return false;
++        }
++        true
++    }
++
++    /// `>> std::string`
++    fn word(&mut self) -> Option<&'a [u8]> {
++        if !self.sentry() {
++            return None;
++        }
++        let s = self.p;
++        while self.p < self.b.len() && !is_space(self.b[self.p]) {
++            self.p += 1;
++        }
++        Some(&self.b[s..self.p])
++    }
++
++    /// `>> uint64`: an optional sign and the leading digits; a negative value
++    /// wraps; no digit gives 0 and fails the stream.
++    fn u64(&mut self, v: &mut u64) {
++        if !self.sentry() {
++            return;
++        }
++        let mut p = self.p;
++        let mut neg = false;
++        if self.b[p] == b'+' || self.b[p] == b'-' {
++            neg = self.b[p] == b'-';
++            p += 1;
++        }
++        let s = p;
++        let mut val: u64 = 0;
++        let mut overflow = false;
++        while p < self.b.len() && self.b[p].is_ascii_digit() {
++            let d = u64::from(self.b[p] - b'0');
++            match val.checked_mul(10).and_then(|x| x.checked_add(d)) {
++                Some(x) => val = x,
++                None => overflow = true,
++            }
++            p += 1;
++        }
++        if p == s {
++            *v = 0;
++            self.fail = true;
++            return;
++        }
++        self.p = p;
++        if overflow {
++            *v = u64::MAX;
++            self.fail = true;
++            return;
++        }
++        *v = if neg { val.wrapping_neg() } else { val };
++    }
++
++    /// `>> char`
++    fn ch(&mut self, c: &mut u8) {
++        if !self.sentry() {
++            return;
++        }
++        *c = self.b[self.p];
++        self.p += 1;
++    }
++
++    /// `getline(stream, s)` for the rest of the line
++    fn rest(&mut self) -> &'a [u8] {
++        if self.fail {
++            return &[];
++        }
++        let r = &self.b[self.p..];
++        self.p = self.b.len();
++        r
++    }
++}
++
++/// `oneLine1.find(" " + name + " ")` and the value that follows (GTF.cpp:104-113).
++fn find_attr(attr: &[u8], name: &[u8]) -> Option<Vec<u8>> {
++    let mut pat = Vec::with_capacity(name.len() + 2);
++    pat.push(b' ');
++    pat.extend_from_slice(name);
++    pat.push(b' ');
++    let pos = attr.windows(pat.len()).position(|w| w == pat.as_slice())?;
++    let mut q = pos + name.len() + 1;
++    while q < attr.len() && attr[q] == b' ' {
++        q += 1;
++    }
++    if q >= attr.len() {
++        return None;
++    }
++    let e = attr[q..]
++        .iter()
++        .position(|&c| c == b' ')
++        .map_or(attr.len(), |i| q + i);
++    Some(attr[q..e].to_vec())
++}
++
++/// One annotated junction as STAR hands it to `sjdbPrepare`.
++pub struct SjLocus {
++    pub chr_idx: usize,
++    /// genome-absolute 0-based first / last intron base
++    pub start: u64,
++    pub end: u64,
++    /// 0 undefined, 1 '+', 2 '-'
++    pub strand: u8,
++    /// gene numbers (1-based)
++    pub genes: BTreeSet<u64>,
++}
++
++/// STAR's `GTF` object after loading the exon lines.
++pub struct StarGtf {
++    pub transcript_id: Vec<Vec<u8>>,
++    pub transcript_strand: Vec<u8>,
++    pub gene_id: Vec<Vec<u8>>,
++    pub gene_attr: Vec<[Vec<u8>; 2]>,
++    /// `exonLoci` rows: transcript, start, end, gene (file order)
++    pub exon_loci: Vec<[u64; 4]>,
++}
++
++/// GTF.cpp:38-170
++pub fn load(path: &Path, genome: &Genome, params: &Parameters) -> Result<StarGtf, Error> {
++    use std::io::Read;
++    let mut data = Vec::new();
++    super::gtf::open_annotation(path)
++        .and_then(|mut r| r.read_to_end(&mut data))
++        .map_err(|e| {
++            Error::Gtf(format!(
++                "could not open file pGe.sjdbGTFfile={}: {e}",
++                path.display()
++            ))
++        })?;
++
++    let feature_exon = params.sjdb_gtf_feature_exon.as_bytes();
++    let prefix = params.sjdb_gtf_chr_prefix.as_bytes();
++    let tr_tag = [params.sjdb_gtf_tag_exon_parent_transcript.clone()];
++    let ge_tag = [params.sjdb_gtf_tag_exon_parent_gene.clone()];
++    let tags: [&[String]; 4] = [
++        &tr_tag,
++        &ge_tag,
++        &params.sjdb_gtf_tag_exon_parent_gene_name,
++        &params.sjdb_gtf_tag_exon_parent_gene_type,
++    ];
++
++    let mut gtf = StarGtf {
++        transcript_id: Vec::new(),
++        transcript_strand: Vec::new(),
++        gene_id: Vec::new(),
++        gene_attr: Vec::new(),
++        exon_loci: Vec::new(),
++    };
++    let mut tr_num: HashMap<Vec<u8>, u64> = HashMap::new();
++    let mut ge_num: HashMap<Vec<u8>, u64> = HashMap::new();
++    let mut n_exon_lines = 0usize;
++
++    // STAR declares `uint64 ex1,ex2; char str1;` without a value (GTF.cpp:82-83).
++    // When a line ends early the extraction leaves them untouched, and in
++    // practice they still hold the values of the previous exon line.
++    let (mut ex1, mut ex2, mut str1) = (0u64, 0u64, 0u8);
++
++    // `while (stream.good()) getline(...)`: a final '\n' gives one more empty line.
++    for line in data.split(|&b| b == b'\n') {
++        let mut st = IStream::new(line);
++        let chr1 = st.word().unwrap_or(&[]);
++        let _ = st.word();
++        let feature = st.word().unwrap_or(&[]);
++        if chr1.first() == Some(&b'#') || feature != feature_exon {
++            continue;
++        }
++        n_exon_lines += 1;
++
++        let mut chr = Vec::with_capacity(prefix.len() + chr1.len());
++        if !prefix.is_empty() && prefix != b"-" {
++            chr.extend_from_slice(prefix);
++        }
++        chr.extend_from_slice(chr1);
++
++        // `chrNameIndex[name]`: the last record of that name (genomeScanFastaFiles.cpp:84-86)
++        let Some(ci) = (0..genome.n_chr_real)
++            .rev()
++            .find(|&i| genome.chr_name[i].as_bytes() == chr.as_slice())
++        else {
++            log::warn!(
++                "while processing sjdbGTFfile: chromosome '{}' not found in Genome fasta files for line: {}",
++                String::from_utf8_lossy(&chr),
++                String::from_utf8_lossy(line)
++            );
++            continue;
++        };
++
++        st.u64(&mut ex1);
++        st.u64(&mut ex2);
++        let _ = st.word();
++        st.ch(&mut str1);
++        let _ = st.word();
++
++        if ex2 > genome.chr_length[ci] {
++            log::warn!(
++                "while processing sjdbGTFfile, line: {} : exon end = {} is larger than the chromosome {} length = {}, will skip this exon",
++                String::from_utf8_lossy(line),
++                ex2,
++                String::from_utf8_lossy(&chr),
++                genome.chr_length[ci]
++            );
++            continue;
++        }
++
++        let mut attr = st.rest().to_vec();
++        for c in &mut attr {
++            if matches!(*c, b';' | b'=' | b'\t' | b'"') {
++                *c = b' ';
++            }
++        }
++        let mut ex_attr: [Vec<u8>; 4] = Default::default();
++        for (ii, names) in tags.iter().enumerate() {
++            for name in names.iter() {
++                if let Some(v) = find_attr(&attr, name.as_bytes()) {
++                    ex_attr[ii] = v;
++                }
++            }
++        }
++
++        if ex_attr[0].is_empty() {
++            log::warn!(
++                "while processing pGe.sjdbGTFfile: no transcript_id for line: {}",
++                String::from_utf8_lossy(line)
++            );
++            let mut id = b"tr_".to_vec();
++            id.extend_from_slice(&chr);
++            id.extend_from_slice(
++                format!("_{}_{}_{}", ex1, ex2, gtf.exon_loci.len()).as_bytes(),
++            );
++            ex_attr[0] = id;
++        }
++        if ex_attr[1].is_empty() {
++            log::warn!(
++                "while processing pGe.sjdbGTFfile: no gene_id for line: {}",
++                String::from_utf8_lossy(line)
++            );
++            ex_attr[1] = b"MissingGeneID".to_vec();
++        }
++        if ex_attr[2].is_empty() {
++            ex_attr[2] = ex_attr[1].clone();
++        }
++        if ex_attr[3].is_empty() {
++            ex_attr[3] = b"MissingGeneType".to_vec();
++        }
++
++        let n_tr = tr_num.len() as u64;
++        let tr = *tr_num.entry(ex_attr[0].clone()).or_insert(n_tr);
++        if tr == n_tr {
++            gtf.transcript_id.push(ex_attr[0].clone());
++            gtf.transcript_strand.push(match str1 {
++                b'+' => 1,
++                b'-' => 2,
++                _ => 0,
++            });
++        }
++        let n_ge = ge_num.len() as u64;
++        let ge = *ge_num.entry(ex_attr[1].clone()).or_insert(n_ge);
++        if ge == n_ge {
++            gtf.gene_id.push(ex_attr[1].clone());
++            gtf.gene_attr
++                .push([ex_attr[2].clone(), ex_attr[3].clone()]);
++        }
++
++        let cs = genome.chr_start[ci];
++        gtf.exon_loci.push([
++            tr,
++            ex1.wrapping_add(cs).wrapping_sub(1),
++            ex2.wrapping_add(cs).wrapping_sub(1),
++            ge,
++        ]);
++    }
++
++    if n_exon_lines == 0 {
++        return Err(Error::Gtf(format!(
++            "Fatal INPUT FILE error, no exon lines in the GTF file: {}",
++            path.display()
++        )));
++    }
++    if gtf.exon_loci.is_empty() {
++        return Err(Error::Gtf(format!(
++            "Fatal INPUT FILE error, no valid exon lines in the GTF file: {}",
++            path.display()
++        )));
++    }
++    Ok(gtf)
++}
++
++fn write_file(path: &Path, bytes: &[u8]) -> Result<(), Error> {
++    std::fs::write(path, bytes).map_err(|e| Error::io(e, path))
++}
++
++impl StarGtf {
++    /// `exonLoci` after `qsort(..., funCompareUint2)`: by transcript, then start.
++    fn sorted_exons(&self) -> Vec<[u64; 4]> {
++        let mut ex = self.exon_loci.clone();
++        ex.sort_by_key(|r| (r[0], r[1]));
++        ex
++    }
++
++    /// GTF_transcriptGeneSJ.cpp:33-113: exonGeTrInfo.tab, geneInfo.tab,
++    /// transcriptInfo.tab, exonInfo.tab.
++    pub fn write_tables(&self, dir: &Path) -> Result<(), Error> {
++        let ex = self.sorted_exons();
++        let n = ex.len();
++
++        let mut exge: Vec<[u64; 5]> = ex
++            .iter()
++            .map(|r| {
++                [
++                    r[1],
++                    r[2],
++                    u64::from(self.transcript_strand[r[0] as usize]),
++                    r[3],
++                    r[0],
++                ]
++            })
++            .collect();
++        exge.sort();
++        let mut out = format!("{n}\n").into_bytes();
++        for t in &exge {
++            out.extend_from_slice(
++                format!("{}\t{}\t{}\t{}\t{}\n", t[0], t[1], t[2], t[3], t[4]).as_bytes(),
++            );
++        }
++        write_file(&dir.join("exonGeTrInfo.tab"), &out)?;
++
++        let mut out = format!("{}\n", self.gene_id.len()).into_bytes();
++        for (g, a) in self.gene_id.iter().zip(&self.gene_attr) {
++            out.extend_from_slice(g);
++            out.push(b'\t');
++            out.extend_from_slice(&a[0]);
++            out.push(b'\t');
++            out.extend_from_slice(&a[1]);
++            out.push(b'\n');
++        }
++        write_file(&dir.join("geneInfo.tab"), &out)?;
++
++        // trStart, trEnd, trID, exStart, exEnd, geID
++        let mut extr: Vec<[u64; 6]> = vec![[0; 6]; n];
++        let mut trex1 = 0usize;
++        for iex in 0..=n {
++            if iex == n || ex[iex][0] != ex[trex1][0] {
++                for row in extr.iter_mut().take(iex).skip(trex1) {
++                    row[1] = ex[iex - 1][2];
++                }
++                if iex == n {
++                    break;
++                }
++                trex1 = iex;
++            }
++            extr[iex] = [ex[trex1][1], 0, ex[iex][0], ex[iex][1], ex[iex][2], ex[iex][3]];
++        }
++        extr.sort_by(|a, b| a[..5].cmp(&b[..5]));
++
++        let mut tr_out = format!("{}\n", self.transcript_id.len()).into_bytes();
++        let mut ex_out = format!("{n}\n").into_bytes();
++        let mut trid = extr[0][2];
++        let mut trex = 0usize;
++        let mut trstart = extr[0][0];
++        let mut trend = extr[0][1];
++        let mut exlen: u64 = 0;
++        for iex in 0..=n {
++            if iex == n || extr[iex][2] != trid {
++                tr_out.extend_from_slice(&self.transcript_id[trid as usize]);
++                tr_out.extend_from_slice(
++                    format!(
++                        "\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
++                        extr[iex - 1][0],
++                        extr[iex - 1][1],
++                        trend,
++                        self.transcript_strand[trid as usize],
++                        iex - trex,
++                        trex,
++                        extr[iex - 1][5]
++                    )
++                    .as_bytes(),
++                );
++                if iex == n {
++                    break;
++                }
++                trid = extr[iex][2];
++                trstart = extr[iex][0];
++                trex = iex;
++                trend = trend.max(extr[iex - 1][1]);
++                exlen = 0;
++            }
++            ex_out.extend_from_slice(
++                format!(
++                    "{}\t{}\t{}\n",
++                    extr[iex][3].wrapping_sub(trstart),
++                    extr[iex][4].wrapping_sub(trstart),
++                    exlen
++                )
++                .as_bytes(),
++            );
++            exlen = exlen
++                .wrapping_add(extr[iex][4])
++                .wrapping_sub(extr[iex][3])
++                .wrapping_add(1);
++        }
++        write_file(&dir.join("transcriptInfo.tab"), &tr_out)?;
++        write_file(&dir.join("exonInfo.tab"), &ex_out)
++    }
++
++    /// GTF_transcriptGeneSJ.cpp:115-158: junctions between consecutive exons of
++    /// a transcript, collapsed by (start, end, strand).
++    pub fn junctions(&self, genome: &Genome) -> Result<Vec<SjLocus>, Error> {
++        let ex = self.sorted_exons();
++        let mut sj: Vec<(u64, u64, u8, u64)> = Vec::new();
++        let mut tr = ex[0][0];
++        for iex in 1..ex.len() {
++            if tr == ex[iex][0] {
++                if ex[iex][1] <= ex[iex - 1][2].wrapping_add(1) || ex[iex][1] <= ex[iex - 1][2] {
++                    // touching or overlapping: no junction
++                } else {
++                    sj.push((
++                        ex[iex - 1][2].wrapping_add(1),
++                        ex[iex][1].wrapping_sub(1),
++                        self.transcript_strand[tr as usize],
++                        ex[iex][3] + 1,
++                    ));
++                }
++            } else {
++                tr = ex[iex][0];
++            }
++        }
++        sj.sort_by_key(|s| (s.0, s.1));
++
++        let n_genome_real = genome.chr_start[genome.n_chr_real];
++        let mut loci: Vec<SjLocus> = Vec::new();
++        for (ii, s) in sj.iter().enumerate() {
++            if ii == 0 || (s.0, s.1, s.2) != (sj[ii - 1].0, sj[ii - 1].1, sj[ii - 1].2) {
++                // STAR: `chrBin[start >> gChrBinNbits]`, and later `G[end]` in sjdbPrepare.
++                // Outside the genome both are out-of-bounds reads in STAR.
++                if s.0 >= n_genome_real || s.1 >= n_genome_real {
++                    return Err(Error::Gtf(format!(
++                        "annotated junction {}..{} (0-based genome coordinates) lies outside the genome of {} bases: an exon starts past the end of its chromosome",
++                        s.0, s.1, n_genome_real
++                    )));
++                }
++                let chr_idx = (0..genome.n_chr_real)
++                    .rev()
++                    .find(|&i| genome.chr_start[i] <= s.0)
++                    .unwrap_or(0);
++                loci.push(SjLocus {
++                    chr_idx,
++                    start: s.0,
++                    end: s.1,
++                    strand: s.2,
++                    genes: BTreeSet::from([s.3]),
++                });
++            } else if let Some(last) = loci.last_mut() {
++                last.genes.insert(s.3);
++            }
++        }
++        Ok(loci)
++    }
++
++    /// GTF_transcriptGeneSJ.cpp:160-171: sjdbList.fromGTF.out.tab
++    pub fn write_sjdb_list_from_gtf(
++        &self,
++        dir: &Path,
++        genome: &Genome,
++        loci: &[SjLocus],
++    ) -> Result<(), Error> {
++        let mut out = Vec::new();
++        for l in loci {
++            let cs = genome.chr_start[l.chr_idx];
++            out.extend_from_slice(genome.chr_name[l.chr_idx].as_bytes());
++            out.extend_from_slice(
++                format!(
++                    "\t{}\t{}\t{}\t",
++                    l.start.wrapping_add(1).wrapping_sub(cs),
++                    l.end.wrapping_add(1).wrapping_sub(cs),
++                    ['.', '+', '-'][l.strand as usize]
++                )
++                .as_bytes(),
++            );
++            let genes: Vec<String> = l.genes.iter().map(u64::to_string).collect();
++            out.extend_from_slice(genes.join(",").as_bytes());
++            out.push(b'\n');
++        }
++        write_file(&dir.join("sjdbList.fromGTF.out.tab"), &out)
++    }
++}
+diff --git a/src/lib.rs b/src/lib.rs
+index 1d0c993..42fd94b 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -411,6 +411,19 @@ fn align_reads(params: &Parameters) -> anyhow::Result<()> {
+ 
+     // Redefine window parameters based on genome size (STAR's Genome_genomeLoad.cpp)
+     let mut params = params.clone();
++    // STAR takes genomeChrBinNbits from the index's genomeParameters.txt at
++    // mapping time (`Genome_genomeLoad.cpp:104-107`), not from the command
++    // line, and caps winBinNbits at it (`:393-397`).
++    if let Ok(txt) = std::fs::read_to_string(params.genome_dir.join("genomeParameters.txt")) {
++        for line in txt.lines() {
++            let mut f = line.split('\t');
++            if f.next() == Some("genomeChrBinNbits")
++                && let Some(v) = f.next().and_then(|v| v.trim().parse::<u32>().ok())
++            {
++                params.genome_chr_bin_nbits = v;
++            }
++        }
++    }
+     params.redefine_window_params(index.genome.n_genome);
+ 
+     // Use the transcriptome index loaded alongside the genome (populated
+@@ -2016,7 +2029,8 @@ fn align_reads_single_end<W: AlignmentWriter + ?Sized>(
+                         }
+                         let unmapped_m1 = if write_unmapped_fastq {
+                             vec![(
+-                                out_read_name.clone(),
++                                // STAR: name + " <mate>:<readFilter>: " + rest of the header
++                                format!("{out_read_name} 0:N: "),
+                                 read.sequence.clone(),
+                                 read.quality.clone(),
+                             )]
+@@ -2232,7 +2246,8 @@ fn align_reads_single_end<W: AlignmentWriter + ?Sized>(
+                     };
+                     let unmapped_m1 = if write_unmapped_fastq && is_unmapped_se {
+                         vec![(
+-                            out_read_name.clone(),
++                            // STAR: name + " <mate>:<readFilter>: " + rest of the header
++                            format!("{out_read_name} 0:N: "),
+                             read.sequence.clone(),
+                             read.quality.clone(),
+                         )]
+@@ -3645,12 +3660,12 @@ fn align_reads_paired_end<W: AlignmentWriter + ?Sized>(
+                         let (um1, um2) = if write_unmapped_fastq {
+                             (
+                                 vec![(
+-                                    fastx_name1.clone(),
++                                    format!("{fastx_name1} 0:N:  00"),
+                                     paired_read.mate1.sequence.clone(),
+                                     paired_read.mate1.quality.clone(),
+                                 )],
+                                 vec![(
+-                                    fastx_name2.clone(),
++                                    format!("{fastx_name2} 1:N:  00"),
+                                     paired_read.mate2.sequence.clone(),
+                                     paired_read.mate2.quality.clone(),
+                                 )],
+@@ -3786,13 +3801,14 @@ fn align_reads_paired_end<W: AlignmentWriter + ?Sized>(
+                             unmapped_reason.unwrap_or(crate::stats::UnmappedReason::Other),
+                         );
+                     } else if has_half_mapped {
+-                        // Half-mapped: count as mapped for the mapped mate
+-                        stats.record_alignment(1, max_multimaps);
++                        // Half-mapped: unique or multi-mapped by the number of
++                        // single-mate alignments kept (STAR nTr).
++                        stats.record_alignment(results.len(), max_multimaps);
+                         stats.record_half_mapped();
+                         // Record transcript stats from the mapped mate only
+                         if let Some(PairedAlignmentResult::HalfMapped {
+                             mapped_transcript, ..
+-                        }) = results.first()
++                        }) = results.first().filter(|_| results.len() == 1)
+                         {
+                             stats.record_transcript_stats(mapped_transcript);
+                         }
+@@ -3816,7 +3832,33 @@ fn align_reads_paired_end<W: AlignmentWriter + ?Sized>(
+                         // Dereference Box<PairedAlignment> to get &PairedAlignment slice.
+                         let bm_deref: Vec<&crate::align::read_align::PairedAlignment> =
+                             both_mapped.iter().map(AsRef::as_ref).collect();
+-                        q.count_pe_read(&bm_deref, results.is_empty(), has_half_mapped);
++                        if bm_deref.is_empty() && has_half_mapped {
++                            // STAR counts a single-mate alignment that passed
++                            // mappedFilter like any other alignment
++                            // (ReadAlign_outputAlignments.cpp:20-44), with the
++                            // strand of the combined read (mate 1's orientation).
++                            let half: Vec<crate::align::transcript::Transcript> = results
++                                .iter()
++                                .filter_map(|r| {
++                                    if let PairedAlignmentResult::HalfMapped {
++                                        mapped_transcript,
++                                        mate1_is_mapped,
++                                    } = r
++                                    {
++                                        let mut t = mapped_transcript.clone();
++                                        if !*mate1_is_mapped {
++                                            t.is_reverse = !t.is_reverse;
++                                        }
++                                        Some(t)
++                                    } else {
++                                        None
++                                    }
++                                })
++                                .collect();
++                            q.count_se_read(&half, half.len());
++                        } else {
++                            q.count_pe_read(&bm_deref, results.is_empty(), has_half_mapped);
++                        }
+                     }
+ 
+                     // Record junction statistics
+@@ -3872,13 +3914,24 @@ fn align_reads_paired_end<W: AlignmentWriter + ?Sized>(
+                             }
+                         }
+                     } else if has_half_mapped {
+-                        // Half-mapped pair
+-                        if let Some(PairedAlignmentResult::HalfMapped {
+-                            mapped_transcript,
+-                            mate1_is_mapped,
+-                        }) = results.first()
+-                        {
+-                            let records = SamWriter::build_half_mapped_records(
++                        // Half-mapped pair: every single-mate alignment kept, in
++                        // STAR's output order; `results[0]` is the primary.
++                        let mut order: Vec<usize> = (0..results.len()).collect();
++                        order.sort_by_key(|&i| match &results[i] {
++                            PairedAlignmentResult::HalfMapped {
++                                mapped_transcript, ..
++                            } => mapped_transcript.output_rank,
++                            PairedAlignmentResult::BothMapped(_) => u32::MAX,
++                        });
++                        for (hit_index, &i) in order.iter().enumerate() {
++                            let PairedAlignmentResult::HalfMapped {
++                                mapped_transcript,
++                                mate1_is_mapped,
++                            } = &results[i]
++                            else {
++                                continue;
++                            };
++                            let records = SamWriter::build_half_mapped_records_multi(
+                                 &out_read_name,
+                                 &paired_read.mate1.sequence,
+                                 &paired_read.mate1.quality,
+@@ -3893,6 +3946,8 @@ fn align_reads_paired_end<W: AlignmentWriter + ?Sized>(
+                                 &index.genome,
+                                 params,
+                                 n_for_mapq,
++                                hit_index,
++                                i == 0,
+                             )?;
+                             for record in records {
+                                 buffer.push(record);
+@@ -3971,9 +4026,25 @@ fn align_reads_paired_end<W: AlignmentWriter + ?Sized>(
+                     let (unmapped_mate1, unmapped_mate2) = if write_unmapped_fastq {
+                         let pair_unmapped = results.is_empty() || has_half_mapped;
+                         if pair_unmapped {
++                            // STAR appends the mapped status of the two mates
++                            // (mateMapped, set from trBest in writeSAM).
++                            let (mm1, mm2) = match results.first() {
++                                Some(PairedAlignmentResult::HalfMapped {
++                                    mate1_is_mapped, ..
++                                }) => (u8::from(*mate1_is_mapped), u8::from(!*mate1_is_mapped)),
++                                _ => (0, 0),
++                            };
+                             (
+-                                vec![(fastx_name1.clone(), m1_seq.clone(), m1_qual.clone())],
+-                                vec![(fastx_name2.clone(), m2_seq.clone(), m2_qual.clone())],
++                                vec![(
++                                    format!("{fastx_name1} 0:N:  {mm1}{mm2}"),
++                                    m1_seq.clone(),
++                                    m1_qual.clone(),
++                                )],
++                                vec![(
++                                    format!("{fastx_name2} 1:N:  {mm1}{mm2}"),
++                                    m2_seq.clone(),
++                                    m2_qual.clone(),
++                                )],
+                             )
+                         } else {
+                             (Vec::new(), Vec::new())
+@@ -4301,9 +4372,14 @@ fn extract_transcript_junctions(
+                 let intron_start = genome_pos;
+                 let intron_end = genome_pos + intron_len as u64 - 1;
+ 
+-                // Detect splice motif
+-                let motif =
+-                    scorer.detect_splice_motif(genome_pos, intron_len as u32, &index.genome);
++                // STAR writes the transcript's own canonSJ to SJ.out.tab
++                // (ReadAlign_outputTranscriptSJ.cpp:43-44), not a motif re-read
++                // from the genome.
++                let motif = if flags_match && skip_idx < transcript.junction_motifs.len() {
++                    transcript.junction_motifs[skip_idx]
++                } else {
++                    scorer.detect_splice_motif(genome_pos, intron_len as u32, &index.genome)
++                };
+ 
+                 // Compute overhang: min(left_exon_length, right_exon_length)
+                 let left_exon = exon_lengths[exon_idx];
+diff --git a/src/params/mod.rs b/src/params/mod.rs
+index 47e4ecf..b088641 100644
+--- a/src/params/mod.rs
++++ b/src/params/mod.rs
+@@ -598,21 +598,22 @@ pub struct Parameters {
+     #[arg(long = "clipAdapterType", default_value = "Hamming")]
+     pub clip_adapter_type: String,
+ 
+-    /// 3' adapter sequence to clip (Hamming scan), `-` = none
+-    #[arg(long = "clip3pAdapterSeq", default_value = "-")]
+-    pub clip3p_adapter_seq: String,
++    /// 3' adapter sequence to clip (Hamming scan), `-` = none. One value applies
++    /// to both mates; two values are per-mate, as STAR requires for paired-end input.
++    #[arg(long = "clip3pAdapterSeq", num_args = 1..=2, default_values_t = vec![String::from("-")])]
++    pub clip3p_adapter_seq: Vec<String>,
+ 
+-    /// Max mismatch proportion for the 3' adapter clip
+-    #[arg(long = "clip3pAdapterMMp", default_value_t = 0.1)]
+-    pub clip3p_adapter_mmp: f64,
++    /// Max mismatch proportion for the 3' adapter clip (one value, or one per mate)
++    #[arg(long = "clip3pAdapterMMp", num_args = 1..=2, default_values_t = vec![0.1f64])]
++    pub clip3p_adapter_mmp: Vec<f64>,
+ 
+-    /// Extra bases to clip from the 3' end after the adapter
+-    #[arg(long = "clip3pAfterAdapterNbases", default_value_t = 0)]
+-    pub clip3p_after_adapter_nbases: u32,
++    /// Extra bases to clip from the 3' end after the adapter (one value, or one per mate)
++    #[arg(long = "clip3pAfterAdapterNbases", num_args = 1..=2, default_values_t = vec![0u32])]
++    pub clip3p_after_adapter_nbases: Vec<u32>,
+ 
+-    /// Extra bases to clip from the 5' end after `clip5pNbases`
+-    #[arg(long = "clip5pAfterAdapterNbases", default_value_t = 0)]
+-    pub clip5p_after_adapter_nbases: u32,
++    /// Extra bases to clip from the 5' end after `clip5pNbases` (one value, or one per mate)
++    #[arg(long = "clip5pAfterAdapterNbases", num_args = 1..=2, default_values_t = vec![0u32])]
++    pub clip5p_after_adapter_nbases: Vec<u32>,
+ 
+     /// Coverage signal output: `None` (default) or `bedGraph`. `wiggle` and a 2nd
+     /// word (`read1_5p`/`read2`) are rejected (see `Parameters::validate`)
+@@ -1728,34 +1729,45 @@ impl Parameters {
+     pub fn redefine_window_params(&mut self, n_genome: u64) {
+         let intron_max = self.align_intron_max as u64;
+         let gap_max = self.align_mates_gap_max as u64;
++        let both_zero = intron_max == 0 && gap_max == 0;
+ 
+-        if intron_max == 0 && gap_max == 0 {
++        if both_zero {
+             // STAR: no redefinition when both are 0. Log effective max intron.
+             let max_intron = (1u64 << self.win_bin_nbits) * self.win_anchor_dist_nbins as u64;
+             log::info!(
+                 "alignIntronMax=alignMatesGapMax=0, max intron ~= (2^winBinNbits)*winAnchorDistNbins={max_intron}"
+             );
+-            return;
+-        }
+-
+-        // STAR: max(max(4, alignIntronMax), alignMatesGapMax==0 ? 1000 : alignMatesGapMax)
+-        let max_span = std::cmp::max(
+-            std::cmp::max(4u64, intron_max),
+-            if gap_max == 0 { 1000 } else { gap_max },
+-        );
++        } else {
++            // STAR: max(max(4, alignIntronMax), alignMatesGapMax==0 ? 1000 : alignMatesGapMax)
++            let max_span = std::cmp::max(
++                std::cmp::max(4u64, intron_max),
++                if gap_max == 0 { 1000 } else { gap_max },
++            );
+ 
+-        // winBinNbits = floor(log2(max_span / 4) + 0.5)
+-        self.win_bin_nbits = ((max_span as f64 / 4.0).log2() + 0.5).floor() as u32;
++            // winBinNbits = floor(log2(max_span / 4) + 0.5)
++            self.win_bin_nbits = ((max_span as f64 / 4.0).log2() + 0.5).floor() as u32;
+ 
+-        // max with genome-based value: floor(log2(nGenome/40000 + 1) + 0.5)
+-        let genome_based = ((n_genome as f64 / 40000.0 + 1.0).log2() + 0.5).floor() as u32;
+-        self.win_bin_nbits = self.win_bin_nbits.max(genome_based);
++            // max with genome-based value: floor(log2(nGenome/40000 + 1) + 0.5)
++            let genome_based = ((n_genome as f64 / 40000.0 + 1.0).log2() + 0.5).floor() as u32;
++            self.win_bin_nbits = self.win_bin_nbits.max(genome_based);
++        }
+ 
+-        // Cap at genomeChrBinNbits
++        // Cap at the index's genomeChrBinNbits. STAR does this whatever
++        // alignIntronMax / alignMatesGapMax are (`Genome_genomeLoad.cpp:393-397`).
+         if self.win_bin_nbits > self.genome_chr_bin_nbits {
++            log::info!(
++                "winBinNbits={} > genomeChrBinNbits={}, redefining winBinNbits={}",
++                self.win_bin_nbits,
++                self.genome_chr_bin_nbits,
++                self.genome_chr_bin_nbits
++            );
+             self.win_bin_nbits = self.genome_chr_bin_nbits;
+         }
+ 
++        if both_zero {
++            return;
++        }
++
+         // Redefine winFlankNbins and winAnchorDistNbins
+         let max_gap = std::cmp::max(intron_max, gap_max);
+         self.win_flank_nbins = (max_gap / (1u64 << self.win_bin_nbits) + 1) as u32;
+@@ -2086,7 +2098,7 @@ impl Parameters {
+             ));
+         }
+         if params.clip_adapter_type == "CellRanger4" {
+-            if params.clip3p_adapter_seq != "-" {
++            if params.clip3p_adapter_seq.iter().any(|s| s != "-") {
+                 return Err(command.error(
+                     ErrorKind::ArgumentConflict,
+                     "EXITING because of fatal PARAMETER error: --clipAdapterType CellRanger4 uses \
+diff --git a/src/params/sam.rs b/src/params/sam.rs
+index f98c886..946c987 100644
+--- a/src/params/sam.rs
++++ b/src/params/sam.rs
+@@ -363,7 +363,14 @@ impl clap::FromArgMatches for SamAttributes {
+             return Ok(());
+         };
+         let mut acc = Self::empty();
+-        for tok in values {
++        // STAR looks for a preset in the first word only: with None / All / Standard
++        // there, the rest of the list is ignored (Parameters_samAttributes.cpp:50-57).
++        let values: Vec<&String> = values.collect();
++        let values = match values.first().map(|v| v.as_str()) {
++            Some("None" | "All" | "Standard") => &values[..1],
++            _ => &values[..],
++        };
++        for tok in values.iter().copied() {
+             let flag = tok.parse().map_err(|e| {
+                 use clap::error::{ContextKind, ContextValue, ErrorKind};
+                 let mut err = clap::Error::new(ErrorKind::InvalidValue);
+diff --git a/src/solo/count.rs b/src/solo/count.rs
+index 2acfb8a..149c920 100644
+--- a/src/solo/count.rs
++++ b/src/solo/count.rs
+@@ -156,6 +156,21 @@ fn hamming1(a: u64, b: u64, len: usize) -> bool {
+     diff == 1
+ }
+ 
++/// STAR's 1-mismatch test in the 1MM_All graph collapse
++/// (`SoloFeature_collapseUMI_Graph.cpp:28-35, 89-95`): two passes over the
++/// sorted UMIs, the second with the halves swapped (`umiSwapHalves`). A pair is
++/// compared only when its upper `len` bits agree, and passes when the XOR,
++/// shifted right by an even number of trailing zeros, is at most 3. For an even
++/// `len` this is [`hamming1`]. For an odd `len` the halves split a base and the
++/// swapped bases sit at odd bit offsets, so STAR misses a mismatch that flips
++/// both bits of a base in the upper half and accepts some two-base differences;
++/// this reproduces it (DATAPOINTS Y6-2).
++fn graph_1mm(a: u64, b: u64, len: usize) -> bool {
++    let mask_low = (1u64 << len) - 1;
++    let one = |x: u64| x != 0 && x <= mask_low && (x >> ((x.trailing_zeros() / 2) * 2)) <= 3;
++    one(a ^ b) || one(swap_halves(a, len) ^ swap_halves(b, len))
++}
++
+ /// Deduplicate the UMIs observed for one `(cell, gene)` pair into a molecule
+ /// count. `umis` maps each packed UMI to its read multiplicity.
+ #[allow(clippy::implicit_hasher)] // always called with the default hasher
+@@ -228,7 +243,7 @@ fn connected_components(umis: &HashMap<u64, u32>, umi_len: usize) -> u64 {
+     }
+     for i in 0..n {
+         for j in (i + 1)..n {
+-            if hamming1(keys[i], keys[j], umi_len) {
++            if graph_1mm(keys[i], keys[j], umi_len) {
+                 let ri = find(&mut parent, i);
+                 let rj = find(&mut parent, j);
+                 if ri != rj {
+@@ -314,7 +329,7 @@ fn graph_correction_map(umis: &HashMap<u64, u32>, umi_len: usize) -> HashMap<u64
+     }
+     for i in 0..n {
+         for j in (i + 1)..n {
+-            if hamming1(keys[i], keys[j], umi_len) {
++            if graph_1mm(keys[i], keys[j], umi_len) {
+                 let (ri, rj) = (find(&mut parent, i), find(&mut parent, j));
+                 if ri != rj {
+                     parent[ri] = rj;
+@@ -490,6 +505,11 @@ pub struct MatrixStats {
+     pub dropped_one_exact: u64,
+     /// 1MM_multi reads whose posterior picked no barcode (`noTooManyWLmatches`).
+     pub dropped_posterior: u64,
++    /// With `--soloUMIfiltering MultiGeneUMI[_All]`: each cell's UMIs seen on
++    /// unique-gene reads (STAR's `umiGeneMapCount` keys,
++    /// `SoloFeature_collapseUMIall.cpp:57-60, 79-82`). The multi-gene pass
++    /// skips these UMIs (`:306-307`).
++    pub unique_umis: HashMap<u32, std::collections::HashSet<u64>>,
+ }
+ 
+ /// Stream the per-cell deduplicated counts into a plain temporary MatrixMarket
+@@ -516,6 +536,11 @@ fn build_matrix_body(
+     let mut cell_stats: Vec<CellStat> = Vec::new();
+     let (unique_reads, dropped_one_exact);
+     let mut dropped_posterior = 0u64;
++    let mut unique_umis: HashMap<u32, std::collections::HashSet<u64>> = HashMap::default();
++    let collect_umis = matches!(
++        filtering,
++        UmiFiltering::MultiGeneUmi | UmiFiltering::MultiGeneUmiAll
++    );
+ 
+     {
+         let mut body = std::io::BufWriter::new(body_tmp.as_file_mut());
+@@ -565,6 +590,8 @@ fn build_matrix_body(
+         // run it in parallel and emit the pre-formatted bodies sequentially in CB
+         // order. This keeps the matrix byte-identical to the serial version.
+         struct CellOut {
++            cb: u32,
++            umis: Vec<u64>,
+             body: Vec<u8>,
+             stat: Option<CellStat>,
+             genes: Vec<u32>,
+@@ -660,6 +687,12 @@ fn build_matrix_body(
+                     n_genes,
+                 });
+                 CellOut {
++                    cb,
++                    umis: if collect_umis {
++                        umi_genes.keys().copied().collect()
++                    } else {
++                        Vec::new()
++                    },
+                     body: cbody,
+                     stat,
+                     genes,
+@@ -691,6 +724,9 @@ fn build_matrix_body(
+             }
+         }
+         for co in cell_outs {
++            if !co.umis.is_empty() {
++                unique_umis.insert(co.cb, co.umis.iter().copied().collect());
++            }
+             body.write_all(&co.body).map_err(|e| Error::io(e, dir))?;
+             nnz += co.genes.len();
+             if let Some(s) = co.stat {
+@@ -716,6 +752,7 @@ fn build_matrix_body(
+             unique_reads,
+             dropped_one_exact,
+             dropped_posterior,
++            unique_umis,
+         },
+     ))
+ }
+@@ -928,6 +965,7 @@ fn fmt_real(v: f64) -> String {
+ fn build_multi_matrices(
+     raw_body: &tempfile::NamedTempFile,
+     multi_records: &[crate::solo::MultiGeneRecord],
++    unique_umis: &HashMap<u32, std::collections::HashSet<u64>>,
+     methods: &[MultiMethod],
+     dir: &Path,
+     matrix_name: &str,
+@@ -957,12 +995,18 @@ fn build_multi_matrices(
+     // Gather one cell's multi molecules (gene sets, one per deduped UMI).
+     let cell_molecules = |cb: u32, mptr: &mut usize| -> Vec<Vec<u32>> {
+         let mut by_umi: HashMap<u64, std::collections::BTreeSet<u32>> = HashMap::default();
++        // STAR skips a multi-gene UMI that is also among the cell's
++        // unique-gene UMIs when UMI filtering filled `umiGeneMapCount`
++        // (`SoloFeature_collapseUMIall.cpp:306-307, 316-317`).
++        let skip = unique_umis.get(&cb);
+         while *mptr < multi.len() && multi[*mptr].cb == cb {
+             let r = multi[*mptr];
+-            by_umi
+-                .entry(r.umi)
+-                .or_default()
+-                .extend(r.genes.iter().copied());
++            if !skip.is_some_and(|s| s.contains(&r.umi)) {
++                by_umi
++                    .entry(r.umi)
++                    .or_default()
++                    .extend(r.genes.iter().copied());
++            }
+             *mptr += 1;
+         }
+         by_umi
+@@ -1603,6 +1647,35 @@ pub fn write_gene_matrix(
+ 
+     // One {prefix}{soloOutFileNames[0]}<feature>/{raw,filtered}/ per feature.
+     for (fi, (feature, recorder)) in ctx.features.iter().zip(&ctx.recorders).enumerate() {
++        // `SoloContext::build` falls back to an internal Gene feature when
++        // --soloFeatures names none of Gene/GeneFull (e.g. `SJ` alone). STAR
++        // writes output only for the features on the command line
++        // (`ParametersSolo.cpp:210-221`, `Solo.cpp:81-82`), so that feature is
++        // collapsed (Velocyto reads its readInfo) but nothing is written.
++        if !params
++            .solo_features
++            .iter()
++            .any(|f| f == feature.dir_name())
++        {
++            if ctx.read_info[fi].is_some() {
++                let tmp_dir = params.output_path(&solo_dir);
++                std::fs::create_dir_all(&tmp_dir).map_err(|e| Error::io(e, &tmp_dir))?;
++                let (_body, mstats) = build_matrix_body(
++                    ctx,
++                    recorder,
++                    method,
++                    filtering,
++                    umi_len,
++                    pseudocount,
++                    &tmp_dir,
++                    ctx.read_info[fi].as_ref(),
++                )?;
++                if *feature == crate::solo::SoloFeature::Gene {
++                    gene_called = called_cells(&mstats.cells, &params.solo_cell_filter);
++                }
++            }
++            continue;
++        }
+         let feature_dir = params.output_path(&format!("{solo_dir}{}/", feature.dir_name()));
+         let raw_dir = feature_dir.join("raw");
+         std::fs::create_dir_all(&raw_dir).map_err(|e| Error::io(e, &raw_dir))?;
+@@ -1739,6 +1812,7 @@ pub fn write_gene_matrix(
+             build_multi_matrices(
+                 &body,
+                 &mg,
++                &mstats.unique_umis,
+                 &multi_methods,
+                 &raw_dir,
+                 &matrix_name,
+@@ -1907,6 +1981,7 @@ pub fn write_gene_matrix(
+             &sj_records,
+             &row,
+             method,
++            filtering,
+             umi_len,
+             &sj_dir.join(&matrix_name),
+             order.len(),
+@@ -2051,6 +2126,7 @@ fn build_sj_matrix(
+     records: &[crate::solo::SjCountRecord],
+     row: &HashMap<(u64, u64), u32>,
+     method: UmiDedup,
++    filtering: UmiFiltering,
+     umi_len: usize,
+     matrix_path: &Path,
+     n_junctions: usize,
+@@ -2074,22 +2150,37 @@ fn build_sj_matrix(
+         let mut i = 0;
+         while i < recs.len() {
+             let cb = recs[i].cb;
+-            // junction row → (umi → read count) for this cell.
+-            let mut sj_umis: HashMap<u32, HashMap<u64, u32>> = HashMap::default();
++            // umi → (junction row → read count) for this cell.
++            let mut umi_sjs: HashMap<u64, HashMap<u32, u32>> = HashMap::default();
+             while i < recs.len() && recs[i].cb == cb {
+                 let r = recs[i];
+                 if let Some(&rw) = row.get(&(r.intron_start, r.intron_end)) {
+-                    *sj_umis.entry(rw).or_default().entry(r.umi).or_insert(0) += 1;
++                    *umi_sjs.entry(r.umi).or_default().entry(rw).or_insert(0) += 1;
+                     counts.reads += 1;
+                     counts.exact += u64::from(r.exact);
+                 }
+                 i += 1;
+             }
+-            let mut entries: Vec<(u32, u64)> = sj_umis
+-                .into_iter()
+-                .map(|(rw, umis)| (rw, dedup_count(&umis, method, umi_len)))
+-                .filter(|&(_, c)| c > 0)
+-                .collect();
++            // STAR collapses SJ records with the same `collapseUMIall` as genes
++            // (`SoloFeature_processRecords.cpp:50-55`), so `--soloUMIfiltering`
++            // applies to junctions too: a UMI seen on several junctions (as for
++            // every read that crosses two junctions) is a "multi-gene" UMI
++            // (`SoloFeature_collapseUMIall.cpp:57-77, 116`).
++            let mut entries: Vec<(u32, u64)> = if filtering == UmiFiltering::MultiGeneUmiCr {
++                multi_gene_umi_cr_counts(&umi_sjs, umi_len)
++            } else {
++                let mut sj_umis: HashMap<u32, HashMap<u64, u32>> = HashMap::default();
++                for (&umi, sjs) in &umi_sjs {
++                    for (&rw, &rc) in filter_multi_gene_umi(sjs, filtering) {
++                        *sj_umis.entry(rw).or_default().entry(umi).or_insert(0) += rc;
++                    }
++                }
++                sj_umis
++                    .into_iter()
++                    .map(|(rw, umis)| (rw, dedup_count(&umis, method, umi_len)))
++                    .filter(|&(_, c)| c > 0)
++                    .collect()
++            };
+             entries.sort_unstable_by_key(|&(rw, _)| rw);
+             if !entries.is_empty() {
+                 counts.cells += 1;
+diff --git a/src/solo/mod.rs b/src/solo/mod.rs
+index b91d1fb..7ec5b63 100644
+--- a/src/solo/mod.rs
++++ b/src/solo/mod.rs
+@@ -1550,6 +1550,22 @@ impl SoloContext {
+                         path.display()
+                     );
+                     let wl = CbWhitelist::load(&path)?;
++                    // STAR exits when a whitelist barcode is not --soloCBlen
++                    // long (`ParametersSolo.cpp:312-318`).
++                    if let CbWhitelist::List { len, .. } = &wl
++                        && *len != params.solo_cb_len as usize
++                    {
++                        return Err(Error::from(std::io::Error::new(
++                            std::io::ErrorKind::InvalidInput,
++                            format!(
++                                "EXITING because of FATAL ERROR in input CB whitelist file: {} \
++                                 the total length of barcode sequence is {len} not equal to \
++                                 expected {} (--soloCBlen)",
++                                path.display(),
++                                params.solo_cb_len
++                            ),
++                        )));
++                    }
+                     log::info!("STARsolo: {} whitelist barcodes loaded", wl.len());
+                     wl
+                 }
+diff --git a/src/stats.rs b/src/stats.rs
+index 83bf5bc..c915cc7 100644
+--- a/src/stats.rs
++++ b/src/stats.rs
+@@ -137,14 +137,16 @@ impl AlignmentStats {
+             0 => {
+                 self.unmapped.fetch_add(1, Ordering::Relaxed);
+             }
++            // STAR tests nTr > outFilterMultimapNmax first (mappedFilter), so with
++            // --outFilterMultimapNmax 0 a read with one locus is "too many loci".
++            n if n > max_multimaps => {
++                self.too_many_loci.fetch_add(1, Ordering::Relaxed);
++            }
+             1 => {
+                 self.uniquely_mapped.fetch_add(1, Ordering::Relaxed);
+             }
+-            n if n <= max_multimaps => {
+-                self.multi_mapped.fetch_add(1, Ordering::Relaxed);
+-            }
+             _ => {
+-                self.too_many_loci.fetch_add(1, Ordering::Relaxed);
++                self.multi_mapped.fetch_add(1, Ordering::Relaxed);
+             }
+         }
+     }

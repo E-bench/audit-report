@@ -1,0 +1,3 @@
+chr1	f	exon	6	95	.	-	.	gene_id G1;transcript_id G1.t1
+chr1	f	exon	2550	2771	.	-	.	gene_id"G1;transcript_id G1.t1;
+chr1	f	exon	2550	2713	.	-	.	gene_id"G1;transcript_id G1.t1

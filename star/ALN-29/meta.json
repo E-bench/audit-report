@@ -1,0 +1,56 @@
+{
+ "id": "ALN-29",
+ "title": "Unmapped.out.mate* header lacks the \" <mate>:N: \" suffix and the mate status",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "Y5-7"
+ ],
+ "side_at_fault": "rustar (format)",
+ "parameters": "outReadsUnmapped",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c386511",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Unmapped.out.mate1` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-29",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Unmapped.out.mate1` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

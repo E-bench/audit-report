@@ -1,0 +1,19 @@
+### /users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode genomeGenerate --runThreadN 1 --genomeSAindexNbases 4 --genomeFastaFiles genome.fa --sjdbGTFfile raw.gtf --sjdbOverhang 49 --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+### GstrandBit 32
+versionGenome	2.7.4a
+genomeType	Full
+genomeFastaFiles	genome.fa 
+genomeSAindexNbases	4
+genomeChrBinNbits	18
+genomeSAsparseD	1
+genomeTransformType	None
+genomeTransformVCF	-
+sjdbOverhang	49
+sjdbFileChrStartEnd	- 
+sjdbGTFfile	raw.gtf
+sjdbGTFchrPrefix	-
+sjdbGTFfeatureExon	exon
+sjdbGTFtagExonParentTranscript	transcript_id
+sjdbGTFtagExonParentGene	gene_id
+sjdbInsertSave	Basic
+genomeFileSizes	786531 207062

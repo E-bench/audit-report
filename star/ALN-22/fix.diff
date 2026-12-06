@@ -1,0 +1,14 @@
+diff -ruN a/src/clip/mod.rs b/src/clip/mod.rs
+--- a/src/clip/mod.rs
++++ b/src/clip/mod.rs
+@@ -62,6 +62,10 @@
+     // every base into N (code 4) and silently disabled all adapter clipping.
+     let adapter = if params.clip3p_adapter_seq == "-" {
+         Vec::new()
++    } else if params.clip3p_adapter_seq == "polyA" {
++        // STAR keyword (ClipMate_initialize.cpp:13-16): an adapter of
++        // DEF_readSeqLengthMax (650) A's.
++        vec![0u8; 650]
+     } else {
+         params.clip3p_adapter_seq.bytes().map(encode_base).collect()
+     };

@@ -1,0 +1,5 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=104
+rustar exit=1
+diff: out/rustar/Solo.out: No such file or directory

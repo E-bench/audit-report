@@ -1,0 +1,16 @@
+diff -ru a/src/io/fastq.rs b/src/io/fastq.rs
+--- a/src/io/fastq.rs	2026-11-14 22:46:25
++++ b/src/io/fastq.rs	2026-11-14 22:46:25
+@@ -153,7 +153,11 @@
+         } else {
+             params.read_quality_score_base
+         };
+-        self.qual_shift = (33 - base) + params.out_qs_conversion_add;
++        // STAR writes the input qualities unchanged apart from
++        // --outQSconversionAdd (readLoad.cpp:71-81); readQualityScoreBase is
++        // only used for the STARsolo Q30 statistics.
++        let _ = base;
++        self.qual_shift = params.out_qs_conversion_add;
+         self.name_separators = params
+             .read_name_separator
+             .iter()

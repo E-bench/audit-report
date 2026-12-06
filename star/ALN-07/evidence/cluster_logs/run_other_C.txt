@@ -1,0 +1,805 @@
+##### c000880
+##### c000897
+##### c000917
+##### c000928
+##### c001529
+##### c001714
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001724
+##### c001742
+##### c001833
+##### c002493
+1,2c1,2
+< r0	73	chr2	4148	3	11S40M229N52M7S	*	0	0	NH:i:2	HI:i:1	AS:i:92	nM:i:0
+< r0	329	chr2	4148	3	11S40M229N51M129N8M	*	0	0	NH:i:2	HI:i:2	AS:i:91	nM:i:0
+---
+> r0	73	chr2	4148	255	11S40M229N52M7S	*	0	0	NH:i:1	HI:i:1	AS:i:92	nM:i:0
+> r0	133	*	0	0	*	chr2	4148	0	NH:i:0	HI:i:0	AS:i:92	nM:i:0	uT:A:4
+1c1
+< chr2	4188	4416	1	1	1	0	1	40
+---
+> chr2	4188	4416	1	1	1	1	0	40
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	92.00
+>                        Number of splices: Total |	1
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c002499
+1,2c1,2
+< r0	137	chr1	7464	3	6M219N86M8S	*	0	0	NH:i:2	HI:i:1	AS:i:92	nM:i:0
+< r0	393	chr1	7464	3	6M219N86M3D8M	*	0	0	NH:i:2	HI:i:2	AS:i:92	nM:i:0
+---
+> r0	69	*	0	0	*	chr1	7464	0	NH:i:0	HI:i:0	AS:i:92	nM:i:0	uT:A:4
+> r0	137	chr1	7464	255	6M219N86M3D8M	*	0	0	NH:i:1	HI:i:1	AS:i:92	nM:i:0
+1c1
+< chr1	7470	7688	2	2	1	0	1	6
+---
+> chr1	7470	7688	2	2	1	1	0	6
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	100.00
+>                        Number of splices: Total |	1
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	1
+14,16c14,16
+<                       Mismatch rate per base, % |	-nan%
+<                          Deletion rate per base |	0.00%
+<                         Deletion average length |	0.00
+---
+>                       Mismatch rate per base, % |	0.00%
+>                          Deletion rate per base |	3.00%
+>                         Deletion average length |	3.00
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c002503
+1,2c1,2
+< r0	89	chr2	4457	3	8S36M93N32M	*	0	0	NH:i:2	HI:i:1	AS:i:68	nM:i:0
+< r0	345	chr2	4424	3	8M25N36M93N32M	*	0	0	NH:i:2	HI:i:2	AS:i:68	nM:i:0
+---
+> r0	89	chr2	4424	255	8M25N36M93N32M	*	0	0	NH:i:1	HI:i:1	AS:i:68	nM:i:0
+> r0	165	*	0	0	*	chr2	4424	0	NH:i:0	HI:i:0	AS:i:68	nM:i:0	uT:A:4
+1c1
+< chr2	4493	4585	1	1	1	0	1	32
+---
+> chr2	4493	4585	1	1	1	1	0	32
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	76.00
+>                        Number of splices: Total |	2
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	1
+13,14c13,14
+<                Number of splices: Non-canonical |	0
+<                       Mismatch rate per base, % |	-nan%
+---
+>                Number of splices: Non-canonical |	1
+>                       Mismatch rate per base, % |	0.00%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c002519
+1,2c1,2
+< r0	153	chr2	7109	3	17S116M452N107M	*	0	0	NH:i:2	HI:i:1	AS:i:223	nM:i:0
+< r0	409	chr2	7084	3	17M8D116M452N107M	*	0	0	NH:i:2	HI:i:2	AS:i:222	nM:i:0
+---
+> r0	101	*	0	0	*	chr2	7109	0	NH:i:0	HI:i:0	AS:i:223	nM:i:0	uT:A:4
+> r0	153	chr2	7109	255	17S116M452N107M	*	0	0	NH:i:1	HI:i:1	AS:i:223	nM:i:0
+1c1
+< chr2	7225	7676	1	1	1	0	1	107
+---
+> chr2	7225	7676	1	1	1	1	0	107
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	223.00
+>                        Number of splices: Total |	1
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c002957
+1,8c1,4
+< r1	73	chr1	22152	0	77S34M125N25M417N159M	*	0	0	NH:i:8	HI:i:1	AS:i:210	nM:i:0
+< r1	329	chr1	21852	0	77S34M425N25M417N159M	*	0	0	NH:i:8	HI:i:2	AS:i:209	nM:i:0
+< r1	329	chr1	21552	0	77S34M725N25M417N159M	*	0	0	NH:i:8	HI:i:3	AS:i:209	nM:i:0
+< r1	329	chr1	21252	0	77S34M1025N25M417N159M	*	0	0	NH:i:8	HI:i:4	AS:i:209	nM:i:0
+< r1	329	chr1	20952	0	77S34M1325N25M417N159M	*	0	0	NH:i:8	HI:i:5	AS:i:209	nM:i:0
+< r1	329	chr1	20652	0	77S34M1625N25M417N159M	*	0	0	NH:i:8	HI:i:6	AS:i:209	nM:i:0
+< r1	329	chr1	20352	0	77S34M1925N25M417N159M	*	0	0	NH:i:8	HI:i:7	AS:i:209	nM:i:0
+< r1	329	chr1	20052	0	77S34M2225N25M417N159M	*	0	0	NH:i:8	HI:i:8	AS:i:209	nM:i:0
+---
+> r0	73	chr1	14849	255	43M8465N27M	*	0	0	NH:i:1	HI:i:1	AS:i:67	nM:i:0
+> r0	133	*	0	0	*	chr1	14849	0	NH:i:0	HI:i:0	AS:i:67	nM:i:0	uT:A:4
+> r1	73	chr1	22152	255	77S34M125N25M417N159M	*	0	0	NH:i:1	HI:i:1	AS:i:210	nM:i:0
+> r1	133	*	0	0	*	chr1	22152	0	NH:i:0	HI:i:0	AS:i:210	nM:i:0	uT:A:4
+1c1,2
+< chr1	22336	22752	2	2	1	0	1	25
+---
+> chr1	14892	23356	2	2	0	1	0	27
+> chr1	22336	22752	2	2	1	1	0	25
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	2
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	144.00
+>                        Number of splices: Total |	3
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	2
+13,14c13,14
+<                Number of splices: Non-canonical |	0
+<                       Mismatch rate per base, % |	-nan%
+---
+>                Number of splices: Non-canonical |	1
+>                       Mismatch rate per base, % |	0.00%
+20,23c20,23
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	50.00%
+<         Number of reads mapped to too many loci |	1
+<              % of reads mapped to too many loci |	50.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+>         Number of reads mapped to too many loci |	0
+>              % of reads mapped to too many loci |	0.00%
+##### c003005
+1,2c1,4
+< r1	73	chr1	22258	3	78M117N43M301N115M	*	0	0	NH:i:2	HI:i:1	AS:i:232	nM:i:1
+< r1	329	chr1	22258	3	78M417N44M1D114M	*	0	0	NH:i:2	HI:i:2	AS:i:232	nM:i:0
+---
+> r0	73	chr1	14849	255	43M8465N27M	*	0	0	NH:i:1	HI:i:1	AS:i:67	nM:i:0
+> r0	133	*	0	0	*	chr1	14849	0	NH:i:0	HI:i:0	AS:i:67	nM:i:0	uT:A:4
+> r1	73	chr1	22258	255	78M417N44M1D114M	*	0	0	NH:i:1	HI:i:1	AS:i:232	nM:i:0
+> r1	133	*	0	0	*	chr1	22258	0	NH:i:0	HI:i:0	AS:i:232	nM:i:0	uT:A:4
+1,3c1,2
+< chr1	22336	22452	2	2	0	0	1	43
+< chr1	22336	22752	2	2	1	0	1	44
+< chr1	22496	22796	2	2	0	0	1	43
+---
+> chr1	14892	23356	2	2	0	1	0	27
+> chr1	22336	22752	2	2	1	1	0	44
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	2
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	153.00
+>                        Number of splices: Total |	2
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	2
+14,16c14,16
+<                       Mismatch rate per base, % |	-nan%
+<                          Deletion rate per base |	0.00%
+<                         Deletion average length |	0.00
+---
+>                       Mismatch rate per base, % |	0.00%
+>                          Deletion rate per base |	0.33%
+>                         Deletion average length |	1.00
+20,23c20,23
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	50.00%
+<         Number of reads mapped to too many loci |	1
+<              % of reads mapped to too many loci |	50.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+>         Number of reads mapped to too many loci |	0
+>              % of reads mapped to too many loci |	0.00%
+##### c003085
+1,2c1,2
+< r0	73	chr1	22258	3	78M117N43M301N115M	*	0	0	NH:i:2	HI:i:1	AS:i:232	nM:i:1
+< r0	329	chr1	22258	3	78M417N44M1D114M	*	0	0	NH:i:2	HI:i:2	AS:i:232	nM:i:0
+---
+> r0	73	chr1	22258	255	78M417N44M1D114M	*	0	0	NH:i:1	HI:i:1	AS:i:232	nM:i:0
+> r0	133	*	0	0	*	chr1	22258	0	NH:i:0	HI:i:0	AS:i:232	nM:i:0	uT:A:4
+1,3c1
+< chr1	22336	22452	2	2	0	0	1	43
+< chr1	22336	22752	2	2	1	0	1	44
+< chr1	22496	22796	2	2	0	0	1	43
+---
+> chr1	22336	22752	2	2	1	1	0	44
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	236.00
+>                        Number of splices: Total |	1
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	1
+14,16c14,16
+<                       Mismatch rate per base, % |	-nan%
+<                          Deletion rate per base |	0.00%
+<                         Deletion average length |	0.00
+---
+>                       Mismatch rate per base, % |	0.00%
+>                          Deletion rate per base |	0.42%
+>                         Deletion average length |	1.00
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c003277
+1,2c1,2
+< r0	153	chr1	11904	3	33S34M590N150M	*	0	0	NH:i:2	HI:i:1	AS:i:184	nM:i:0
+< r0	409	chr1	6346	3	15S21M5540N31M590N150M	*	0	0	NH:i:2	HI:i:2	AS:i:183	nM:i:9
+---
+> r0	101	*	0	0	*	chr1	11904	0	NH:i:0	HI:i:0	AS:i:184	nM:i:0	uT:A:4
+> r0	153	chr1	11904	255	33S34M590N150M	*	0	0	NH:i:1	HI:i:1	AS:i:184	nM:i:0
+1,2c1
+< chr1	6367	11906	1	1	0	0	1	21
+< chr1	11938	12527	1	1	1	0	1	34
+---
+> chr1	11938	12527	1	1	1	1	0	34
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	184.00
+>                        Number of splices: Total |	1
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c003280
+1,2c1,2
+< r0	73	chr1	21041	3	15M2928N85M	*	0	0	NH:i:2	HI:i:1	AS:i:85	nM:i:6
+< r0	329	chr1	4434	3	15M19535N85M	*	0	0	NH:i:2	HI:i:2	AS:i:84	nM:i:6
+---
+> r0	73	chr1	21041	255	15M2928N85M	*	0	0	NH:i:1	HI:i:1	AS:i:85	nM:i:6
+> r0	133	*	0	0	*	chr1	21041	0	NH:i:0	HI:i:0	AS:i:85	nM:i:6	uT:A:4
+1,2c1
+< chr1	4449	23983	1	1	0	0	1	15
+< chr1	21056	23983	1	1	0	0	1	15
+---
+> chr1	21056	23983	1	1	0	1	0	15
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	100.00
+>                        Number of splices: Total |	1
+10c10
+<                        Number of splices: GT/AG |	0
+---
+>                        Number of splices: GT/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	6.00%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c003313
+1c1,2
+< r0	89	chr1	11964	255	7S54M124N97M158N162M	*	0	0	NH:i:1	HI:i:1	AS:i:315	nM:i:0
+---
+> r0	83	chr1	12182	255	101S57M158N162M	=	12182	-377	NH:i:1	HI:i:1	AS:i:231	nM:i:0
+> r0	163	chr1	12182	255	12M	=	12182	377	NH:i:1	HI:i:1	AS:i:231	nM:i:0
+1,2c1
+< chr1	12018	12141	0	0	1	1	0	54
+< chr1	12239	12396	1	3	1	1	0	97
+---
+> chr1	12239	12396	1	3	1	1	0	57
+7,9c7,9
+<                           Average mapped length |	313.00
+<                        Number of splices: Total |	2
+<             Number of splices: Annotated (sjdb) |	2
+---
+>                           Average mapped length |	231.00
+>                        Number of splices: Total |	1
+>             Number of splices: Annotated (sjdb) |	1
+13c13
+<                Number of splices: Non-canonical |	1
+---
+>                Number of splices: Non-canonical |	0
+##### c003330
+0a1,2
+> r0	73	chr1	14849	255	43M8465N27M	*	0	0	NH:i:1	HI:i:1	AS:i:67	nM:i:0
+> r0	133	*	0	0	*	chr1	14849	0	NH:i:0	HI:i:0	AS:i:67	nM:i:0	uT:A:4
+0a1
+> chr1	14892	23356	2	2	0	1	0	27
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	70.00
+>                        Number of splices: Total |	1
+10c10
+<                        Number of splices: GT/AG |	0
+---
+>                        Number of splices: GT/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+22,23c22,23
+<         Number of reads mapped to too many loci |	1
+<              % of reads mapped to too many loci |	100.00%
+---
+>         Number of reads mapped to too many loci |	0
+>              % of reads mapped to too many loci |	0.00%
+##### c003337
+0a1,2
+> r0	101	*	0	0	*	chr1	17686	0	NH:i:0	HI:i:0	AS:i:280	nM:i:7	uT:A:4
+> r0	153	chr1	17686	255	283M5395N14M23S	*	0	0	NH:i:1	HI:i:1	AS:i:280	nM:i:7
+0a1
+> chr1	17969	23363	1	1	0	1	0	14
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	297.00
+>                        Number of splices: Total |	1
+10c10
+<                        Number of splices: GT/AG |	0
+---
+>                        Number of splices: GT/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	2.36%
+22,23c22,23
+<         Number of reads mapped to too many loci |	1
+<              % of reads mapped to too many loci |	100.00%
+---
+>         Number of reads mapped to too many loci |	0
+>              % of reads mapped to too many loci |	0.00%
+##### c003430
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c003499
+0a1
+> r0	69	*	0	0	*	KI270728.1	3494	0	NH:i:0	HI:i:0	AS:i:281	nM:i:0	uT:A:4
+##### c003500
+1,2c1,2
+< r0	73	chr1	1472	3	64M24N66M	*	0	0	NH:i:2	HI:i:1	AS:i:122	nM:i:3
+< r0	329	chr1	1472	3	66M24N64M	*	0	0	NH:i:2	HI:i:2	AS:i:122	nM:i:1
+---
+> r0	73	chr1	1472	255	66M24N64M	*	0	0	NH:i:1	HI:i:1	AS:i:122	nM:i:1
+> r0	133	*	0	0	*	chr1	1472	0	NH:i:0	HI:i:0	AS:i:122	nM:i:1	uT:A:4
+1c1
+< chr1	1536	1559	1	1	0	0	1	64
+---
+> chr1	1538	1561	1	3	0	1	0	64
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	130.00
+>                        Number of splices: Total |	1
+11c11
+<                        Number of splices: GC/AG |	0
+---
+>                        Number of splices: GC/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.77%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c003501
+1,3c1,4
+< r1	73	chr1	7957	1	20S20M1628N280M	*	0	0	NH:i:3	HI:i:1	AS:i:289	nM:i:0
+< r1	329	chr1	6188	1	10S17M1759N13M1628N280M	*	0	0	NH:i:3	HI:i:2	AS:i:289	nM:i:5
+< r1	329	chr1	3239	1	12S8M4710N20M1628N280M	*	0	0	NH:i:3	HI:i:3	AS:i:289	nM:i:0
+---
+> r0	73	chr1	14849	255	43M8465N27M	*	0	0	NH:i:1	HI:i:1	AS:i:67	nM:i:0
+> r0	133	*	0	0	*	chr1	14849	0	NH:i:0	HI:i:0	AS:i:67	nM:i:0	uT:A:4
+> r1	73	chr1	3239	255	12S8M4710N20M1628N280M	*	0	0	NH:i:1	HI:i:1	AS:i:289	nM:i:0
+> r1	133	*	0	0	*	chr1	3239	0	NH:i:0	HI:i:0	AS:i:289	nM:i:0	uT:A:4
+1c1
+< chr1	6205	7963	2	2	0	0	1	13
+---
+> chr1	14892	23356	2	2	0	1	0	27
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	2
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	189.00
+>                        Number of splices: Total |	3
+10c10
+<                        Number of splices: GT/AG |	0
+---
+>                        Number of splices: GT/AG |	1
+13,14c13,14
+<                Number of splices: Non-canonical |	0
+<                       Mismatch rate per base, % |	-nan%
+---
+>                Number of splices: Non-canonical |	2
+>                       Mismatch rate per base, % |	0.00%
+20,23c20,23
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	50.00%
+<         Number of reads mapped to too many loci |	1
+<              % of reads mapped to too many loci |	50.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+>         Number of reads mapped to too many loci |	0
+>              % of reads mapped to too many loci |	0.00%
+##### c003505
+1,2c1,4
+< r1	153	chr1	10002	3	304M16S	*	0	0	NH:i:2	HI:i:1	AS:i:302	nM:i:0
+< r1	409	chr1	10002	3	300M5509N12M8S	*	0	0	NH:i:2	HI:i:2	AS:i:301	nM:i:0
+---
+> r0	73	chr1	14849	255	43M8465N27M	*	0	0	NH:i:1	HI:i:1	AS:i:67	nM:i:0
+> r0	133	*	0	0	*	chr1	14849	0	NH:i:0	HI:i:0	AS:i:67	nM:i:0	uT:A:4
+> r1	101	*	0	0	*	chr1	10002	0	NH:i:0	HI:i:0	AS:i:302	nM:i:0	uT:A:4
+> r1	153	chr1	10002	255	304M16S	*	0	0	NH:i:1	HI:i:1	AS:i:302	nM:i:0
+1c1
+< chr1	10302	15810	1	5	0	0	1	12
+---
+> chr1	14892	23356	2	2	0	1	0	27
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	2
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	187.00
+>                        Number of splices: Total |	1
+10c10
+<                        Number of splices: GT/AG |	0
+---
+>                        Number of splices: GT/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+20,23c20,23
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	50.00%
+<         Number of reads mapped to too many loci |	1
+<              % of reads mapped to too many loci |	50.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+>         Number of reads mapped to too many loci |	0
+>              % of reads mapped to too many loci |	0.00%
+##### c003514
+1,2c1,2
+< r0	153	chr1	1671	3	63M9513N37M	*	0	0	NH:i:2	HI:i:1	AS:i:91	nM:i:3
+< r0	409	chr1	1671	3	65M9513N35M	*	0	0	NH:i:2	HI:i:2	AS:i:91	nM:i:1
+---
+> r0	101	*	0	0	*	chr1	1671	0	NH:i:0	HI:i:0	AS:i:91	nM:i:1	uT:A:4
+> r0	153	chr1	1671	255	65M9513N35M	*	0	0	NH:i:1	HI:i:1	AS:i:91	nM:i:1
+1c1
+< chr1	1734	11246	1	1	0	0	1	37
+---
+> chr1	1736	11248	1	3	0	1	0	35
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	100.00
+>                        Number of splices: Total |	1
+11c11
+<                        Number of splices: GC/AG |	0
+---
+>                        Number of splices: GC/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	1.00%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c003606
+1,2c1,2
+< r0	73	chrM	829	3	34M21N141M	*	0	0	NH:i:2	HI:i:1	AS:i:163	nM:i:5
+< r0	329	chrM	829	3	41M21N134M	*	0	0	NH:i:2	HI:i:2	AS:i:163	nM:i:1
+---
+> r0	73	chrM	829	255	41M21N134M	*	0	0	NH:i:1	HI:i:1	AS:i:163	nM:i:1
+> r0	133	*	0	0	*	chrM	829	0	NH:i:0	HI:i:0	AS:i:163	nM:i:1	uT:A:4
+1d0
+< chrM	863	883	1	1	0	0	1	34
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	175.00
+>                        Number of splices: Total |	1
+13,14c13,14
+<                Number of splices: Non-canonical |	0
+<                       Mismatch rate per base, % |	-nan%
+---
+>                Number of splices: Non-canonical |	1
+>                       Mismatch rate per base, % |	0.57%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c003621
+1,3c1,2
+< r0	73	chr1	2582	1	100M	*	0	0	NH:i:3	HI:i:1	AS:i:98	nM:i:0
+< r0	329	chr1	15082	1	100M	*	0	0	NH:i:3	HI:i:2	AS:i:98	nM:i:0
+< r0	329	chr1	11082	1	61M8000N39M	*	0	0	NH:i:3	HI:i:3	AS:i:97	nM:i:0
+---
+> r0	73	chr1	15082	255	100M	*	0	0	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+> r0	133	*	0	0	*	chr1	15082	0	NH:i:0	HI:i:0	AS:i:98	nM:i:0	uT:A:4
+5,7c5,7
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	100.00
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c003655
+1,3c1,2
+< r0	73	chr1	2588	1	125M	*	0	0	NH:i:3	HI:i:1	AS:i:123	nM:i:0
+< r0	329	chr1	15088	1	125M	*	0	0	NH:i:3	HI:i:2	AS:i:123	nM:i:0
+< r0	329	chr1	11088	1	55M8000N70M	*	0	0	NH:i:3	HI:i:3	AS:i:122	nM:i:0
+---
+> r0	73	chr1	15088	255	125M	*	0	0	NH:i:1	HI:i:1	AS:i:123	nM:i:0
+> r0	133	*	0	0	*	chr1	15088	0	NH:i:0	HI:i:0	AS:i:123	nM:i:0	uT:A:4
+5,7c5,7
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	125.00
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c003685
+1,2c1,2
+< r0	137	ctg19	2	3	92M9S	*	0	0	NH:i:2	HI:i:1	AS:i:90	nM:i:0
+< r0	393	ctg19	2	3	91M5D3M120N7M	*	0	0	NH:i:2	HI:i:2	AS:i:89	nM:i:0
+---
+> r0	69	*	0	0	*	ctg19	2	0	NH:i:0	HI:i:0	AS:i:90	nM:i:0	uT:A:4
+> r0	137	ctg19	2	255	92M9S	*	0	0	NH:i:1	HI:i:1	AS:i:90	nM:i:0
+5,7c5,7
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	92.00
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c004279
+##### c004283
+##### c004286
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004287
+##### c004376
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004377
+##### c004381
+##### c004382
+##### c004393
+##### c004415
+1,2c1
+< r0	16	chr1	42	3	50M20S	*	0	0	NH:i:2	HI:i:1	AS:i:47	nM:i:1
+< r0	272	chr1	42	3	65M5S	*	0	0	NH:i:2	HI:i:2	AS:i:47	nM:i:8
+---
+> r0	16	chr1	42	255	65M5S	*	0	0	NH:i:1	HI:i:1	AS:i:47	nM:i:8
+5,7c5,7
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	65.00
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	12.31%
+20,21c20,21
+<         Number of reads mapped to multiple loci |	1
+<              % of reads mapped to multiple loci |	100.00%
+---
+>         Number of reads mapped to multiple loci |	0
+>              % of reads mapped to multiple loci |	0.00%
+##### c004419
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004421
+##### c004437
+##### c004488
+0a1
+> r0	0	chr2	436	255	26M4D131M292N150M13S	*	0	0	NH:i:1	HI:i:1	AS:i:297	nM:i:0
+0a1
+> chr2	597	888	1	1	1	1	0	131
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	307.00
+>                        Number of splices: Total |	1
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	1
+14,16c14,16
+<                       Mismatch rate per base, % |	-nan%
+<                          Deletion rate per base |	0.00%
+<                         Deletion average length |	0.00
+---
+>                       Mismatch rate per base, % |	0.00%
+>                          Deletion rate per base |	1.30%
+>                         Deletion average length |	4.00
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%

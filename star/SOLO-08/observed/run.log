@@ -1,0 +1,6 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=104
+rustar exit=0
+Only in out/rustar/Solo.out: Barcodes.stats
+Only in out/rustar/Solo.out: Gene

@@ -1,0 +1,10 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+grep: out/star/Aligned.out.sam: binary file matches
+0a1
+> 1	16	chr1	7251	255	60M	*	0	0	AGATTAGCGTATAACCGATAAACTGATATACAGNNAANNTGTCTCGCTAGTCATGCCGTG	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:55	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory

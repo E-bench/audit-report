@@ -1,0 +1,85 @@
+{
+ "id": "GTF-03",
+ "title": "Attribute syntax: STAR replaces ; = TAB and \" by spaces and searches ' tag value'; rustar splits at ';' and at the first space",
+ "area": "input file: gtf",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar's attribute parser is narrower than STAR's (same mechanism as Y3-6, other triggers)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387750",
+ "other_bugs_in_input": [],
+ "difference": "differs: `idx/transcriptInfo.tab` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [
+   "GTF-01",
+   "GTF-02",
+   "GTF-04",
+   "GTF-05",
+   "GTF-06",
+   "GTF-07",
+   "GTF-08",
+   "GTF-09",
+   "GTF-10",
+   "GTF-11",
+   "GTF-12",
+   "GTF-13",
+   "GTF-14",
+   "GTF-15",
+   "GTF-16"
+  ],
+  "removed_by_other_fixes": [
+   "GTF-01",
+   "GTF-02",
+   "GTF-04",
+   "GTF-05",
+   "GTF-06",
+   "GTF-07",
+   "GTF-08",
+   "GTF-09",
+   "GTF-10",
+   "GTF-11",
+   "GTF-12",
+   "GTF-13",
+   "GTF-14",
+   "GTF-16"
+  ]
+ },
+ "distinct_bug": "GTF-01",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `idx/transcriptInfo.tab` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

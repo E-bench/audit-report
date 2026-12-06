@@ -1,0 +1,47 @@
+[DEBUG-SEED r0] FWD piece=0+100 istart=0 pos=0 advance=12 seed(len=12 sa=10775-10776)
+[DEBUG-SEED r0] FWD piece=0+100 istart=0 pos=12 advance=7 seed(len=7 sa=12421-12422)
+[DEBUG-SEED r0] FWD piece=0+100 istart=0 pos=19 advance=80 seed(len=80 sa=6110-6111)
+[DEBUG-SEED r0] FWD piece=0+100 istart=1 pos=33 advance=66 seed(len=66 sa=6497-6498)
+[DEBUG-SEED r0] FWD piece=0+100 istart=2 pos=66 advance=33 seed(len=33 sa=125-126)
+[DEBUG-SEED r0] RC piece=0+100 istart=0 pos=0 advance=7 seed(len=7 sa=7363-7366)
+[DEBUG-SEED r0] RC piece=0+100 istart=0 pos=7 advance=80 seed(len=80 sa=5-6)
+[DEBUG-SEED r0] RC piece=0+100 istart=0 pos=87 advance=5 seed(len=5 sa=1044-1057)
+[DEBUG-SEED r0] RC piece=0+100 istart=0 pos=92 advance=8 seed(len=8 sa=6509-6510)
+[DEBUG-SEED r0] RC piece=0+100 istart=1 pos=33 advance=54 seed(len=54 sa=12545-12546)
+[DEBUG-SEED r0] RC piece=0+100 istart=1 pos=87 advance=5 seed(len=5 sa=1044-1057)
+[DEBUG-SEED r0] RC piece=0+100 istart=1 pos=92 advance=8 seed(len=8 sa=6509-6510)
+[DEBUG-SEED r0] RC piece=0+100 istart=2 pos=66 advance=21 seed(len=21 sa=8302-8303)
+[DEBUG-SEED r0] RC piece=0+100 istart=2 pos=87 advance=5 seed(len=5 sa=1044-1057)
+[DEBUG-SEED r0] RC piece=0+100 istart=2 pos=92 advance=8 seed(len=8 sa=6509-6510)
+[DEBUG r0] Seeds: 11 seeds, 25 total SA positions, read_len=100
+  11 seeds total: 5 L→R (sparse), 6 R→L (sparse)
+  seed[0]: read_pos=0, len=12, n_loci=1, search_rc=false, sa=[10775,10776)
+  seed[1]: read_pos=0, len=8, n_loci=1, search_rc=true, sa=[6509,6510)
+  seed[2]: read_pos=8, len=5, n_loci=13, search_rc=true, sa=[1044,1057)
+  seed[3]: read_pos=12, len=7, n_loci=1, search_rc=false, sa=[12421,12422)
+  seed[4]: read_pos=13, len=80, n_loci=1, search_rc=true, sa=[5,6)
+  seed[5]: read_pos=13, len=54, n_loci=1, search_rc=true, sa=[12545,12546)
+  seed[6]: read_pos=13, len=21, n_loci=1, search_rc=true, sa=[8302,8303)
+  seed[7]: read_pos=19, len=80, n_loci=1, search_rc=false, sa=[6110,6111)
+  seed[8]: read_pos=33, len=66, n_loci=1, search_rc=false, sa=[6497,6498)
+  seed[9]: read_pos=66, len=33, n_loci=1, search_rc=false, sa=[125,126)
+  seed[10]: read_pos=93, len=7, n_loci=3, search_rc=true, sa=[7363,7366)
+[DEBUG r0] Clusters: 2 clusters
+  cluster[0]: chr=ctg5, is_reverse=false, seeds=1, anchor_bin=0
+    wa[0]: read_pos=93, len=7, genome_pos=5342 (ctg5:223), n_rep=3, is_anchor=true
+  cluster[1]: chr=ctg1, is_reverse=true, seeds=1, anchor_bin=0
+    wa[0]: read_pos=93, len=7, genome_pos=1107 (ctg1:84), n_rep=3, is_anchor=true
+[DEBUG-STITCH r0] 1 WA entries (is_reverse=false, stitch_as_fwd=false)
+  wa[0]: read_pos=93, sa_pos=5342, genome_pos=5342, length=7, anchor=true, mate=2
+[DEBUG-STITCH r0] Recursion done: 1 working transcripts, 3 recursions
+[DEBUG r0] Cluster[0]: 1 transcripts from DP
+  transcript[0]: chr=ctg5:5342-5349 (+) score=6 mm=0 junctions=0 cigar=93S7M
+[DEBUG-STITCH r0] 1 WA entries (is_reverse=true, stitch_as_fwd=true)
+  wa[0]: read_pos=0, sa_pos=1107, genome_pos=1107, length=7, anchor=true, mate=2
+[DEBUG-STITCH r0] Recursion done: 1 working transcripts, 3 recursions
+[DEBUG r0] Cluster[1]: 1 transcripts from DP
+  transcript[0]: chr=ctg1:1107-1114 (-) score=6 mm=0 junctions=0 cigar=7M93S
+[DEBUG r0] mappedFilter on trBest: Some(TooShort)
+[DEBUG r0] Final: 2 transcripts, n_for_mapq=2
+  FINAL[0]: chr=ctg5:5342-5349 (+) score=6 mm=0 junctions=0 cigar=93S7M
+  FINAL[1]: chr=ctg1:1107-1114 (-) score=6 mm=0 junctions=0 cigar=7M93S

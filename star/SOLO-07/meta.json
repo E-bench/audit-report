@@ -1,0 +1,46 @@
+{
+ "id": "SOLO-07",
+ "title": "GeneFull_Ex50pAS and GeneFull_ExonOverIntron not implemented in rustar (exit 2)",
+ "area": "STARsolo",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar (missing feature)",
+ "parameters": "--soloFeatures GeneFull_Ex50pAS",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c388668",
+ "other_bugs_in_input": [
+  "ALN-01"
+ ],
+ "difference": "differs: exit: STAR ok, ok, rustar ok, error exit",
+ "fix": [],
+ "fix_check": null,
+ "distinct_bug": "SOLO-07",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  }
+ },
+ "run": "./run.sh"
+}

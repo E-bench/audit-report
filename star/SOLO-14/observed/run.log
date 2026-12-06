@@ -1,0 +1,64 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+diff -r out/star/Solo.out/Gene/Features.stats out/rustar/Solo.out/Gene/Features.stats
+1,2c1,2
+<                                         noUnmapped              0
+<                                        noNoFeature              0
+---
+>                                         noUnmapped              1
+>                                        noNoFeature              1
+7,9c7,9
+<                                         yesWLmatch              3
+<                                 yessubWLmatchExact              2
+<                        yessubWLmatch_UniqueFeature              3
+---
+>                                         yesWLmatch              1
+>                                 yessubWLmatchExact              1
+>                        yessubWLmatch_UniqueFeature              1
+diff -r out/star/Solo.out/Gene/filtered/matrix.mtx out/rustar/Solo.out/Gene/filtered/matrix.mtx
+4c4
+< 4 1 1
+---
+> 1 1 1
+diff -r out/star/Solo.out/Gene/raw/matrix.mtx out/rustar/Solo.out/Gene/raw/matrix.mtx
+4c4
+< 4 10 1
+---
+> 1 10 1
+diff -r out/star/Solo.out/Gene/raw/UniqueAndMult-EM.mtx out/rustar/Solo.out/Gene/raw/UniqueAndMult-EM.mtx
+4c4
+< 4 10 1
+---
+> 1 10 1
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+3c3
+< Sequencing Saturation,0.666667
+---
+> Sequencing Saturation,0
+6,9c6,9
+< Reads Mapped to Genome: Unique+Multiple,1
+< Reads Mapped to Genome: Unique,0.333333
+< Reads Mapped to Gene: Unique+Multiple Gene,1
+< Reads Mapped to Gene: Unique Gene,1
+---
+> Reads Mapped to Genome: Unique+Multiple,0.666667
+> Reads Mapped to Genome: Unique,0
+> Reads Mapped to Gene: Unique+Multiple Gene,0.333333
+> Reads Mapped to Gene: Unique Gene,0.333333
+11c11
+< Unique Reads in Cells Mapped to Gene,3
+---
+> Unique Reads in Cells Mapped to Gene,1
+13,14c13,14
+< Mean Reads per Cell,3
+< Median Reads per Cell,3
+---
+> Mean Reads per Cell,1
+> Median Reads per Cell,1
+Only in out/star/Solo.out/Velocyto: filtered
+diff -r out/star/Solo.out/Velocyto/Summary.csv out/rustar/Solo.out/Velocyto/Summary.csv
+6,7c6,7
+< Reads Mapped to Genome: Unique+Multiple,1
+< Reads Mapped to Genome: Unique,0.333333

@@ -1,0 +1,7 @@
+	/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --readQualityScoreBase 64 --genomeDir out/star/idx --outFileNamePrefix out/star/
+	STAR version: 2.7.11b   compiled: 2026-11-14T16:37:56-05:00 node1923.oscar.ccv.brown.edu:/oscar/scratch/zli532/star_rustar_fuzz/build/star_ref
+Nov 17 21:28:30 ..... started STAR run
+Nov 17 21:28:30 ..... loading genome
+Nov 17 21:28:30 ..... started mapping
+Nov 17 21:28:30 ..... finished mapping
+Nov 17 21:28:30 ..... finished successfully

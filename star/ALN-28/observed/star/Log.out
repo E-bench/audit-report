@@ -1,0 +1,40 @@
+STAR version=2.7.11b
+STAR compilation time,server,dir=2026-11-14T16:37:56-05:00 node1923.oscar.ccv.brown.edu:/oscar/scratch/zli532/star_rustar_fuzz/build/star_ref
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --outSJtype None --outFilterType BySJout --genomeDir out/star/idx --outFileNamePrefix out/star/
+##### Initial USER parameters from Command Line:
+outFileNamePrefix                 out/star/
+###### All USER parameters from Command Line:
+runMode                       alignReads        ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+outSAMtype                    SAM        ~RE-DEFINED
+readFilesIn                   reads_1.fq        ~RE-DEFINED
+outSJtype                     None        ~RE-DEFINED
+outFilterType                 BySJout     ~RE-DEFINED
+genomeDir                     out/star/idx     ~RE-DEFINED
+outFileNamePrefix             out/star/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           alignReads   
+runThreadN                        1
+genomeDir                         out/star/idx
+readFilesIn                       reads_1.fq   
+outFileNamePrefix                 out/star/
+outSAMtype                        SAM   
+outSJtype                         None   
+outFilterType                     BySJout
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode alignReads      --runThreadN 1   --genomeDir out/star/idx   --readFilesIn reads_1.fq      --outFileNamePrefix out/star/   --outSAMtype SAM      --outSJtype None      --outFilterType BySJout
+----------------------------------------
+
+Number of fastq files for each mate = 1
+ParametersSolo: --soloCellFilterType CellRanger2.2 filtering parameters:  3000 0.99 10
+
+EXITING because of FATAL input ERROR: --outFilterType BySJout requires --outSJtype Standard
+SOLUTION: --outFilterType Normal    OR   --outFilterType BySJout --outSJtype Standard
+
+Nov 17 21:28:30 ...... FATAL ERROR, exiting

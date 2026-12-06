@@ -1,0 +1,56 @@
+{
+ "id": "SOLO-15",
+ "title": "MultiGeneUMI_CR: STAR skips a multi-gene UMI that is a corrected UMI of the cell unique-gene reads; the existing SOLO-03 patch covers MultiGeneUMI and MultiGeneUMI_All only",
+ "area": "STARsolo",
+ "status": "known",
+ "known_ids": [
+  "Y13-6"
+ ],
+ "side_at_fault": "rustar differs from STAR",
+ "parameters": "--soloUMIfiltering MultiGeneUMI_CR --soloUMIdedup 1MM_CR with --soloMultiMappers",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c459614",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Solo.out/Gene/raw/UniqueAndMult-Uniform.mtx` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "SOLO-15",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Solo.out/Gene/raw/UniqueAndMult-Uniform.mtx` differs; `Solo.out/SJ/Features.stats` differs; `Solo.out/SJ/Summary.csv` differs; `Solo.out/SJ/raw/matrix.mtx` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Solo.out/Gene/raw/UniqueAndMult-Uniform.mtx` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

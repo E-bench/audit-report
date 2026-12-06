@@ -1,0 +1,63 @@
+######## c192211
+c192211 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+1,6d0
+< r0	163	chr1	11784	1	3S6M10472N..32	=	11784	14050	ATGATCATGC..242	IIIIIIIIII..242	NH:i:3	HI:i:1	AS:i:371	nM:i:2
+< r0	339	chr1	11784	1	3S6M10472N..32	=	11784	-14050	ATGATCATGC..242	IIIIIIIIII..242	NH:i:3	HI:i:2	AS:i:370	nM:i:2
+< r0	339	chr1	3371	1	3S6M18885N..32	=	3371	-22463	ATGATCATGC..242	IIIIIIIIII..242	NH:i:3	HI:i:3	AS:i:370	nM:i:2
+< r0	419	chr1	11784	1	3S6M10472N74M417N106M53S	=	11784	14050	ATGATCATGC..242	IIIIIIIIII..242	NH:i:3	HI:i:2	AS:i:370	nM:i:2
+< r0	419	chr1	3371	1	3S6M18885N..32	=	3371	22463	ATGATCATGC..242	IIIIIIIIII..242	NH:i:3	HI:i:3	AS:i:370	nM:i:2
+< r0	83	chr1	11784	1	3S6M10472N..32	=	11784	-14050	ATGATCATGC..242	IIIIIIIIII..242	NH:i:3	HI:i:1	AS:i:371	nM:i:2
+--- SJ.out.tab (STAR < > rustar)
+1d0
+< chr1	22336	22752	2	2	1	0	1	74
+--- Log.final.out
+20,21c20,21
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+---
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+27,28c27,28
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+---
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c365589
+c365589 star exit=0 rustar exit=0 | SAME
+######## c365618
+c365618 star exit=0 rustar exit=0 | SAME
+######## c192166
+c192166 star exit=124 rustar exit=0 | Aligned.out.sam Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+0a1,2
+> r0	147	ctg5	328	255	100M	=	178	-250	GAACCGTATG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+> r0	99	ctg5	178	255	100M	=	328	250	GGGGTTCATC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+--- Log.final.out: star missing, rustar present
+######## c192167
+c192167 star exit=0 rustar exit=0 | SAME
+######## c192163
+c192163 star exit=103 rustar exit=1 | Aligned.out.sam
+--- Aligned.out.sam (STAR < > rustar)
+0a1,16
+> r0	147	ctg10	188	0	2M18S	=	101	-89	AAAAAAAAAAAAAAAAAAAA	IIIIIIIIIIIIIIIIIIII	NH:i:8	HI:i:1	AS:i:51	nM:i:0
+> r0	355	ctg10	101	0	51M	=	188	89	CAAACGATAA..51	IIIIIIIIII..51	NH:i:8	HI:i:2	AS:i:51	nM:i:0
+> r0	355	ctg10	101	0	51M	=	214	115	CAAACGATAA..51	IIIIIIIIII..51	NH:i:8	HI:i:3	AS:i:51	nM:i:0
+> r0	355	ctg10	101	0	51M	=	214	115	CAAACGATAA..51	IIIIIIIIII..51	NH:i:8	HI:i:4	AS:i:51	nM:i:0
+> r0	355	ctg10	101	0	51M	=	222	123	CAAACGATAA..51	IIIIIIIIII..51	NH:i:8	HI:i:5	AS:i:51	nM:i:0
+> r0	355	ctg10	101	0	51M	=	222	123	CAAACGATAA..51	IIIIIIIIII..51	NH:i:8	HI:i:6	AS:i:51	nM:i:0
+> r0	355	ctg10	101	0	51M	=	229	130	CAAACGATAA..51	IIIIIIIIII..51	NH:i:8	HI:i:7	AS:i:51	nM:i:0
+> r0	355	ctg10	101	0	51M	=	229	130	CAAACGATAA..51	IIIIIIIIII..51	NH:i:8	HI:i:8	AS:i:51	nM:i:0
+> r0	403	ctg10	188	0	18S2M	=	101	-89	AAAAAAAAAAAAAAAAAAAA	IIIIIIIIIIIIIIIIIIII	NH:i:8	HI:i:2	AS:i:51	nM:i:0
+> r0	403	ctg10	214	0	18S2M	=	101	-115	AAAAAAAAAAAAAAAAAAAA	IIIIIIIIIIIIIIIIIIII	NH:i:8	HI:i:4	AS:i:51	nM:i:0
+> r0	403	ctg10	214	0	2M18S	=	101	-115	AAAAAAAAAAAAAAAAAAAA	IIIIIIIIIIIIIIIIIIII	NH:i:8	HI:i:3	AS:i:51	nM:i:0
+> r0	403	ctg10	222	0	18S2M	=	101	-123	AAAAAAAAAAAAAAAAAAAA	IIIIIIIIIIIIIIIIIIII	NH:i:8	HI:i:6	AS:i:51	nM:i:0
+> r0	403	ctg10	222	0	2M18S	=	101	-123	AAAAAAAAAAAAAAAAAAAA	IIIIIIIIIIIIIIIIIIII	NH:i:8	HI:i:5	AS:i:51	nM:i:0
+> r0	403	ctg10	229	0	18S2M	=	101	-130	AAAAAAAAAAAAAAAAAAAA	IIIIIIIIIIIIIIIIIIII	NH:i:8	HI:i:8	AS:i:51	nM:i:0
+> r0	403	ctg10	229	0	2M18S	=	101	-130	AAAAAAAAAAAAAAAAAAAA	IIIIIIIIIIIIIIIIIIII	NH:i:8	HI:i:7	AS:i:51	nM:i:0
+> r0	99	ctg10	101	0	51M	=	188	89	CAAACGATAA..51	IIIIIIIIII..51	NH:i:8	HI:i:1	AS:i:51	nM:i:0
+--- Log.final.out: star missing, rustar missing
+Error: alignment error: EXITING because of FATAL error: too many pieces pere read
+EXITING because of FATAL error: too many pieces pere read
+Nov 15 00:54:08 ...... FATAL ERROR, exiting

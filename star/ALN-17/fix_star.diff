@@ -1,0 +1,65 @@
+diff -ruN a/source/ReadAlign.cpp b/source/ReadAlign.cpp
+--- a/source/ReadAlign.cpp
++++ b/source/ReadAlign.cpp
+@@ -28,19 +28,19 @@
+         splitR[0]=new uint[P.maxNsplit]; splitR[1]=new uint[P.maxNsplit]; splitR[2]=new uint[P.maxNsplit];
+         //alignments
+         PC=new uiPC[P.seedPerReadNmax];
+-        WC=new uiWC[P.alignWindowsPerReadNmax];
+-        nWA=new uint[P.alignWindowsPerReadNmax];
+-        nWAP=new uint[P.alignWindowsPerReadNmax];
+-        WALrec=new uint[P.alignWindowsPerReadNmax];
+-        WlastAnchor=new uint[P.alignWindowsPerReadNmax];
++        WC=new uiWC[P.alignWindowsPerReadNmax+1];
++        nWA=new uint[P.alignWindowsPerReadNmax+1];
++        nWAP=new uint[P.alignWindowsPerReadNmax+1];
++        WALrec=new uint[P.alignWindowsPerReadNmax+1];
++        WlastAnchor=new uint[P.alignWindowsPerReadNmax+1];
+     
+-        WA=new uiWA*[P.alignWindowsPerReadNmax];
+-        for (uint ii=0;ii<P.alignWindowsPerReadNmax;ii++)
++        WA=new uiWA*[P.alignWindowsPerReadNmax+1];
++        for (uint ii=0;ii<P.alignWindowsPerReadNmax+1;ii++)
+             WA[ii]=new uiWA[P.seedPerWindowNmax];
+         WAincl = new bool [P.seedPerWindowNmax];        
+ 
+         #ifdef COMPILE_FOR_LONG_READS
+-        swWinCov = new uint[P.alignWindowsPerReadNmax];
++        swWinCov = new uint[P.alignWindowsPerReadNmax+1];
+         scoreSeedToSeed = new intScore [P.seedPerWindowNmax*(P.seedPerWindowNmax+1)/2];
+         scoreSeedBest = new intScore [P.seedPerWindowNmax];
+         scoreSeedBestInd = new uint [P.seedPerWindowNmax];
+@@ -51,7 +51,7 @@
+ 
+     //aligns a.k.a. transcripts
+     trAll = new Transcript**[P.alignWindowsPerReadNmax+1];
+-    nWinTr = new uint[P.alignWindowsPerReadNmax];
++    nWinTr = new uint[P.alignWindowsPerReadNmax+1];
+     trArray = new Transcript[P.alignTranscriptsPerReadNmax];
+     trArrayPointer =  new Transcript*[P.alignTranscriptsPerReadNmax];
+     for (uint ii=0;ii<P.alignTranscriptsPerReadNmax;ii++)
+diff -ruN a/source/ReadAlign_assignAlignToWindow.cpp b/source/ReadAlign_assignAlignToWindow.cpp
+--- a/source/ReadAlign_assignAlignToWindow.cpp
++++ b/source/ReadAlign_assignAlignToWindow.cpp
+@@ -7,7 +7,8 @@
+ 
+     uint iW=winBin[aStr][a1>>P.winBinNbits];
+ 
+-    if (iW==uintWinBinMax || (!aAnchor && aLength < WALrec[iW]) ) return; //alignment does not belong to any window, or it's shorter than rec-length
++    if (iW==uintWinBinMax || iW>=nW) return; //alignment does not belong to any window, or to the slot of the window that reached --alignWindowsPerReadNmax (its counters are not initialized)
++    if (!aAnchor && aLength < WALrec[iW]) return; //it's shorter than rec-length
+ 
+     //check if this alignment overlaps with any other alignment in the window, record the longest of the two
+     {//do not check for overlap if this is an sj-align
+diff -ruN a/source/ReadAlign_createExtendWindowsWithAlign.cpp b/source/ReadAlign_createExtendWindowsWithAlign.cpp
+--- a/source/ReadAlign_createExtendWindowsWithAlign.cpp	2026-11-15 00:44:39
++++ b/source/ReadAlign_createExtendWindowsWithAlign.cpp	2026-11-15 00:44:39
+@@ -68,7 +68,7 @@
+             WC[iWin][WC_gEnd]=WC[iWin][WC_gStart]=aBin;
+             ++nW;
+             if (nW>=P.alignWindowsPerReadNmax) {
+-                nW=P.alignWindowsPerReadNmax-1;
++                nW=P.alignWindowsPerReadNmax>0 ? P.alignWindowsPerReadNmax-1 : 0; //slot nW holds the window that reached the limit; it is not a usable window
+                 return EXIT_createExtendWindowsWithAlign_TOO_MANY_WINDOWS; //too many windows, do not record TODO: record a marker
+             };
+         } else {//record windows after merging

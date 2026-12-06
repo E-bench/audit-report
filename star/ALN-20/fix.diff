@@ -1,0 +1,23 @@
+diff -ruN a/src/params/mod.rs b/src/params/mod.rs
+--- a/src/params/mod.rs
++++ b/src/params/mod.rs
+@@ -2052,6 +2052,19 @@
+                      or SortedByCoordinate",
+                 ));
+             }
++            // `ParametersChimeric_initialize.cpp:90-97`: with merging of overlapping
++            // mates the old detector (--chimMultimapNmax 0) only writes WithinBAM.
++            if params.pe_overlap_nbases_min > 0
++                && params.chim_multimap_nmax == 0
++                && params.chim_out_junctions()
++            {
++                return Err(command.error(
++                    ErrorKind::InvalidValue,
++                    "--chimMultimapNmax 0 (default old chimeric detection) and \
++                     --peOverlapNbasesMin > 0 (merging overlapping mates) presently only works \
++                     with --chimOutType WithinBAM",
++                ));
++            }
+         }
+ 
+         // Unknown --quantMode values are fatal, as in STAR

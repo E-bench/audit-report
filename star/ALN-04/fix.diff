@@ -1,0 +1,19 @@
+diff -ru a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs
++++ b/src/align/stitch.rs
+@@ -998,6 +998,15 @@
+                     .min()
+                     .unwrap_or(usize::MAX);
+ 
++                // STAR (ReadAlign_assignAlignToWindow.cpp:70-80): when the full
++                // window holds anchors only, WALrec stays at Lread+1 and the read
++                // is dropped (MARKER_TOO_MANY_ANCHORS_PER_WINDOW, nW=0), whether
++                // the incoming seed is an anchor or not.
++                if min_non_anchor_len == usize::MAX {
++                    too_many_anchors = true;
++                    break 'outer;
++                }
++
+                 // Update persistent threshold
+                 window.wa_lrec = min_non_anchor_len;
+ 

@@ -1,0 +1,8 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)

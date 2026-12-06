@@ -1,0 +1,6 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=102
+rustar exit=2
+--- Aligned.out.sam (STAR < > rustar)
+grep: out/rustar/Aligned.out.sam: No such file or directory

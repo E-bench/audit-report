@@ -1,0 +1,162 @@
+diff -ruN a/src/chimeric/detect.rs b/src/chimeric/detect.rs
+--- a/src/chimeric/detect.rs	2026-11-14 14:19:54
++++ b/src/chimeric/detect.rs	2026-11-15 00:34:40
+@@ -288,14 +288,6 @@
+         self.fwd.len()
+     }
+ 
+-    /// `readLengthPairOriginal`.
+-    fn pair_len(&self) -> usize {
+-        if self.paired {
+-            self.read_length[0] + self.read_length[1] + 1
+-        } else {
+-            self.read_length[0]
+-        }
+-    }
+ }
+ 
+ /// STAR's `trAll`, plus what `multMapSelect` derived from it.
+@@ -437,13 +429,28 @@
+ /// CIGAR with a `p` operation for the gap between mates, negative when the
+ /// mates overlap.
+ fn cigar_p(tr: &WinTr, read: &ChimRead) -> String {
++    cigar_p_lengths(tr, read.paired, read.read_length)
++}
++
++/// `cigar_p` with the mate lengths given explicitly. STAR takes them from
++/// `readLengthOriginal` / `readLengthPairOriginal`, the lengths before
++/// clipping, while the exon coordinates are those of the clipped read
++/// (`ReadAlign_outputTranscriptCIGARp.cpp:13,25-26,55`). The clip lengths are
++/// unsigned there and wrap when the clipped coordinates do not fit the original
++/// lengths (paired-end reads); the wrapped value is printed as it is.
++fn cigar_p_lengths(tr: &WinTr, paired: bool, read_length: [usize; 2]) -> String {
+     use std::fmt::Write;
+     let mut s = String::new();
+-    let left = if read.paired { tr.str_ as usize } else { 0 };
+-    let rl = read.read_length[left];
++    let left = if paired { tr.str_ as usize } else { 0 };
++    let rl = read_length[left];
++    let pair_len = if paired {
++        read_length[0] + read_length[1] + 1
++    } else {
++        read_length[0]
++    };
+     let e0 = tr.exons[0];
+-    let trim_l = e0.r - if e0.r < rl { 0 } else { rl + 1 };
+-    if trim_l > 0 {
++    let trim_l = (e0.r as u64).wrapping_sub(if e0.r < rl { 0 } else { rl as u64 + 1 });
++    if trim_l != 0 {
+         let _ = write!(s, "{trim_l}S");
+     }
+     for ii in 0..tr.exons.len() {
+@@ -453,13 +460,13 @@
+             if c.g >= p_end {
+                 let gap_g = c.g - p_end;
+                 if tr.canon_sj[ii - 1] == SJ_MATE_GAP {
+-                    let s1 = rl - (p.r + p.l);
+-                    let s2 = c.r - (rl + 1);
+-                    if s1 > 0 {
++                    let s1 = (rl as u64).wrapping_sub((p.r + p.l) as u64);
++                    let s2 = (c.r as u64).wrapping_sub(rl as u64 + 1);
++                    if s1 != 0 {
+                         let _ = write!(s, "{s1}S");
+                     }
+                     let _ = write!(s, "{gap_g}p");
+-                    if s2 > 0 {
++                    if s2 != 0 {
+                         let _ = write!(s, "{s2}S");
+                     }
+                 } else {
+@@ -481,12 +488,27 @@
+         let _ = write!(s, "{}M", tr.exons[ii].l);
+     }
+     let last = tr.last();
+-    let end = if last.r < rl { rl } else { read.pair_len() };
+-    let trim_r = end as i64 - (last.r + last.l) as i64;
+-    if trim_r > 0 {
++    let end = if last.r < rl { rl } else { pair_len };
++    let trim_r = (end as u64).wrapping_sub((last.r + last.l) as u64);
++    if trim_r != 0 {
+         let _ = write!(s, "{trim_r}S");
+     }
+     s
++}
++
++/// Rewrite the two CIGAR columns of a chimera's junction line with the mate
++/// lengths before clipping (`--clip5pNbases`, `--clip3pNbases`, adapter
++/// clipping), as STAR prints them. `paired` is whether the run is paired-end
++/// (STAR: `P.readFilesIn.size()>1`), also when one mate is clipped to nothing.
++pub fn junction_cigars_original_lengths(
++    chim: &mut ChimericAlignment,
++    original_length: [usize; 2],
++    paired: bool,
++) {
++    if let (Some(j), Some(b)) = (chim.junction_line.as_mut(), chim.bam.as_ref()) {
++        j.donor_cigar = cigar_p_lengths(&b.tr[0], paired, original_length);
++        j.acceptor_cigar = cigar_p_lengths(&b.tr[1], paired, original_length);
++    }
+ }
+ 
+ /// STAR's chimeric strand code for a transcript in `chimericDetectionOld`:
+diff -ruN a/src/chimeric/mod.rs b/src/chimeric/mod.rs
+--- a/src/chimeric/mod.rs
++++ b/src/chimeric/mod.rs
+@@ -15,7 +15,9 @@
+ mod segment;
+ 
+ pub use bam::{ChimReadInput, build_chimeric_bam_records};
+-pub use detect::{ChimBam, ChimRead, WinTr, chimeric_detection};
++pub use detect::{
++    ChimBam, ChimRead, WinTr, chimeric_detection, junction_cigars_original_lengths,
++};
+ pub use output::ChimericJunctionWriter;
+ pub use segment::{ChimericAlignment, ChimericSegment, ExonSpan, JunctionLine, MultimapInfo};
+ 
+diff -ruN a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -2062,6 +2062,17 @@
+                     // Collect chimeric alignments if enabled
+                     if params.chim_segment_min > 0 && stage2.is_none() {
+                         chimeric_alns.extend(chimeric_results);
++                        // Chimeric.out.junction CIGARs count soft clips against
++                        // the read length before clipping (STAR: readLengthOriginal).
++                        if clip5p + clip3p > 0 {
++                            for c in &mut chimeric_alns {
++                                crate::chimeric::junction_cigars_original_lengths(
++                                    c,
++                                    [read.sequence.len(), 0],
++                                    false,
++                                );
++                            }
++                        }
+                         if !chimeric_alns.is_empty() {
+                             stats.record_chimeric();
+                         }
+@@ -3706,11 +3717,25 @@
+                     }?;
+                     // The chimeric alignments of a held read were output in the
+                     // first stage.
+-                    let pe_chimeric = if stage2.is_some() {
++                    let mut pe_chimeric = if stage2.is_some() {
+                         Vec::new()
+                     } else {
+                         pe_chimeric
+                     };
++                    // Chimeric.out.junction CIGARs count soft clips against the
++                    // mate lengths before clipping (STAR: readLengthOriginal).
++                    if m1_clip5p + m1_clip3p + m2_clip5p + m2_clip3p > 0 {
++                        for c in &mut pe_chimeric {
++                            crate::chimeric::junction_cigars_original_lengths(
++                                c,
++                                [
++                                    paired_read.mate1.sequence.len(),
++                                    paired_read.mate2.sequence.len(),
++                                ],
++                                true,
++                            );
++                        }
++                    }
+ 
+                     // --chimOutType WithinBAM: the chimera replaces the read's
+                     // alignments and STAR returns before outputAlignments

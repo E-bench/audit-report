@@ -1,0 +1,32 @@
+[2026-11-18T02:28:37Z INFO  rustar_aligner] rustar-aligner 0.2.0
+[2026-11-18T02:28:37Z INFO  rustar_aligner] 32fbbc1 - linux/x86-64 (baseline) - built 2026-11-14T21:20:29Z
+[2026-11-18T02:28:37Z INFO  rustar_aligner] CPU: AVX2 SSE4.2 POPCNT detected
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Use the x86-64-v3 build for better performance.
+[2026-11-18T02:28:37Z INFO  rustar_aligner] runMode: genomeGenerate
+[2026-11-18T02:28:37Z INFO  rustar_aligner] runThreadN: 1
+[2026-11-18T02:28:37Z INFO  rustar_aligner] genomeDir: out/rustar/idx
+[2026-11-18T02:28:37Z INFO  rustar_aligner] genomeFastaFiles: ["genome.fa"]
+[2026-11-18T02:28:37Z WARN  rustar_aligner] --limitGenomeGenerateRAM 33285996544 accepted but not enforced; rustar manages genome-generation memory independently
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Building genome index (streaming SA + on-the-fly SAindex)...
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Loading FASTA files...
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Loaded 3 chromosomes, total padded genome size: 786432 bytes
+[2026-11-18T02:28:37Z WARN  rustar_aligner::quant::transcriptome] quantMode TranscriptomeSAM: transcript G5.t1 has inconsistent chromosome/strand across exons — skipping
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Transcriptome index built from GTF: 0 transcripts, 0 genes
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Extracted 1 annotated junctions from GTF
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Built Gsj buffer: 1 junctions × 99 bytes = 99 bytes
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Extended genome with sjdb: n_genome = 786531 (pre-sjdb 786432)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Junction database initialized: 1 annotated junctions
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Writing genome files to out/rustar/idx...
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Streaming SA to out/rustar/idx/SA (gstrand_bit=32, word_length=33, nbases=4)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Building suffix array...
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::sa_build] sa_build: counted 7 per-segment sentinels (alphabet max = 12)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::sa_build] sa_build: 50196 entries after ACGT + sparse-d=1 filter
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::sa_build] sa_build: using segmented arm (default; alphabet_max=12, 7 segments)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::sa_build] sa_build: invoking caps-sa segmented filter path (text len 1573062, 8 non-spacer segments, no spacer-free copy)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Suffix array streamed to disk: 50196 entries
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Building SAindex in parallel from on-disk SA...
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::sa_index] Building SA index in parallel: nbases=4, num_indices=340, n_entries=50196, isa_step=196, threads=1
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] SA index built: nbases=4, 340 indices
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Wrote transcriptome index files: 0 transcripts, 0 genes
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index] Wrote sjdb files: 1 junctions
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Genome generation complete!

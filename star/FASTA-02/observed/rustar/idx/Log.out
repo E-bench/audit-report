@@ -1,0 +1,30 @@
+STAR version=0.2.0
+STAR compilation time,server,dir=2026-11-17T21:28:33-05:00 :
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode genomeGenerate --runThreadN 1 --genomeSAindexNbases 4 --genomeFastaFiles raw.fa --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+###### All USER parameters from Command Line:
+runMode                       genomeGenerate     ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+genomeSAindexNbases           4     ~RE-DEFINED
+genomeFastaFiles              raw.fa     ~RE-DEFINED
+genomeDir                     out/rustar/idx     ~RE-DEFINED
+outFileNamePrefix             out/rustar/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           genomeGenerate
+runThreadN                        1
+genomeSAindexNbases               4
+genomeFastaFiles                  raw.fa
+genomeDir                         out/rustar/idx
+outFileNamePrefix                 out/rustar/
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode genomeGenerate --runThreadN 1 --genomeSAindexNbases 4 --genomeFastaFiles raw.fa --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+----------------------------------------
+
+Nov 17 21:28:33 ... starting to generate Genome files
+Nov 17 21:28:33 ..... finished successfully
+DONE: Genome generation, EXITING

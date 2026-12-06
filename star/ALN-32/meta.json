@@ -1,0 +1,56 @@
+{
+ "id": "ALN-32",
+ "title": "AllBestScore clears 0x100 after --outSAMflagOR has set it; STAR applies AND/OR last",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "Y5-3"
+ ],
+ "side_at_fault": "rustar bug",
+ "parameters": "outSAMflagOR + outSAMprimaryFlag",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c324733",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-32",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

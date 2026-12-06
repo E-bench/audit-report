@@ -1,0 +1,39 @@
+diff -ru a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs	2026-11-14 22:42:10
++++ b/src/align/read_align.rs	2026-11-14 22:42:10
+@@ -866,6 +866,10 @@
+                 };
+ 
+                 any_transcript = true;
++                // Both halves were finalized with the combined transcript's
++                // accumulated mismatch count as their starting point; the pair's
++                // nM is their sum, so keep the shared part in mate 1 only.
++                t2.n_mismatch = t2.n_mismatch.saturating_sub(wt.n_mismatch);
+                 if stitch_is_reverse {
+                     t1.is_reverse = true;
+                     t2.is_reverse = false;
+diff -ru a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs	2026-11-14 22:42:10
++++ b/src/align/stitch.rs	2026-11-14 22:42:10
+@@ -2200,7 +2200,12 @@
+     let adjusted_score = wt.score + left_extend.max_score + right_extend.max_score;
+ 
+     // Count mismatches — MUST be called BEFORE CIGAR reversal
+-    let n_mismatch = count_mismatches(
++    // STAR reports trA.nMM as accumulated while stitching and extending
++    // (stitchAlignToTranscript.cpp:176-193,319; stitchWindowAligns.cpp:46,69),
++    // not a recount over the final blocks: a mismatch that was counted in a
++    // gap fill stays counted when a later junction scan moves that base to
++    // the other exon.
++    let _recount = count_mismatches(
+         read_seq,
+         &final_cigar,
+         adjusted_genome_start,
+@@ -2208,6 +2213,7 @@
+         index,
+         cluster.is_reverse,
+     );
++    let n_mismatch = wt.n_mismatch + left_extend.n_mismatch + right_extend.n_mismatch;
+ 
+     // Reverse CIGAR for reverse strand
+     if cluster.is_reverse {

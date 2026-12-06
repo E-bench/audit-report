@@ -1,0 +1,59 @@
+diff --git a/src/align/read_align.rs b/src/align/read_align.rs
+index 3b1ab9a..a238518 100644
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -320,6 +320,20 @@ fn align_read_inner(
+         }
+     }
+ 
++    // STAR (ReadAlign_mapOneRead.cpp:100-103): a read shorter than
++    // --outFilterMatchNmin is not stitched at all (`nW=0`): it is "unmapped:
++    // other" with trBest = trInit (AS 0, nM 0), not "too short". The seed search
++    // runs before the test, so its errors are still raised above.
++    if mapped_filter && (read_seq.len() as u64) < u64::from(params.out_filter_match_nmin) {
++        return Ok((
++            Vec::new(),
++            Vec::new(),
++            0,
++            Some(UnmappedReason::Other),
++            BestTr::default(),
++        ));
++    }
++
+     if seeds.is_empty() {
+         if debug_read {
+             eprintln!("[DEBUG {read_name}] No seeds found — unmapped");
+@@ -774,6 +788,20 @@ pub fn align_paired_read(
+         s.mate_id = u8::from(s.read_pos >= len1);
+     }
+ 
++    // STAR (ReadAlign_mapOneRead.cpp:100-103): `Lread < outFilterMatchNmin`
++    // (Lread = len1 + len2 + 1 for a pair) means no stitching: `nW=0`,
++    // "unmapped: other", trBest = trInit, and no chimeric detection
++    // (trBest->rLength is 0).
++    if (combined_len as u64) < u64::from(params.out_filter_match_nmin) {
++        return Ok((
++            Vec::new(),
++            Vec::new(),
++            0,
++            Some(UnmappedReason::Other),
++            BestTr::default(),
++        ));
++    }
++
+     // Cluster combined seeds using the combined read length
+     let clusters = cluster_seeds(&combined_seeds, index, params, combined_len, debug_pe);
+ 
+@@ -1085,7 +1113,11 @@ pub fn align_paired_read(
+             m2rc_slice,
+             params.pe_overlap_nbases_min,
+             params.pe_overlap_mmp,
+-        ) {
++        )
++        // peMergeRA->mapOneRead() applies the same `Lread < outFilterMatchNmin`
++        // test to the merged read: `nW=0`, the pair alignment is kept.
++        .filter(|m| (m.merged.len() as u64) >= u64::from(params.out_filter_match_nmin))
++        {
+             // STAR's peMergeRA->mapOneRead() is a FIND step: it locates windows on the
+             // merged read WITHOUT the read-length quality gates (mappedFilter runs later,
+             // at the PE level, on the reconstructed pair — ReadAlign_oneRead.cpp:87-91).

@@ -1,0 +1,95 @@
+diff --git a/src/io/sam.rs b/src/io/sam.rs
+index 23744b7..68379ed 100644
+--- a/src/io/sam.rs
++++ b/src/io/sam.rs
+@@ -535,8 +535,9 @@ impl SamWriter {
+ 
+     /// One of several single-mate alignments of a pair (STAR `trMult` of
+     /// single-mate transcripts): `hit_index` is its rank in output order (HI),
+-    /// `is_primary` clears/sets the secondary flag. The unmapped mate's record is
+-    /// kept for the first alignment only.
++    /// `is_primary` clears/sets the secondary flag. Returns the mapped mate's
++    /// record followed by the unmapped mate's (when `--outSAMunmapped` is not
++    /// None); the caller picks what STAR's writeSAM emits.
+     #[allow(clippy::too_many_arguments)]
+     pub fn build_half_mapped_records_multi(
+         read_name: &str,
+@@ -572,11 +573,20 @@ impl SamWriter {
+             params,
+             n_for_mapq,
+         )?;
+-        if hit_index > 0 {
+-            records.retain(|r| !r.flags().is_unmapped());
+-        }
++        // STAR writes the mapped mate's record first and the unmapped mate's
++        // record after it, whichever mate is mapped (ReadAlign_outputAlignments.cpp:
++        // 170-181 and 216-219). The caller decides which of the two it emits.
++        records.sort_by_key(|r| r.flags().is_unmapped());
++        let keep_pairs =
++            params.out_sam_unmapped == crate::params::OutSamUnmapped::WithinKeepPairs;
+         for rec in &mut records {
+             if rec.flags().is_unmapped() {
++                // --outSAMunmapped Within KeepPairs: the unmapped mate is written
++                // with every alignment and carries 0x100 next to a non-primary one
++                // (ReadAlign_outputTranscriptSAM.cpp:30-32).
++                if keep_pairs && !is_primary {
++                    set_secondary(rec, true);
++                }
+                 continue;
+             }
+             if params.out_sam_attributes.contains(SamAttributes::HI) {
+diff --git a/src/lib.rs b/src/lib.rs
+index 5b13039..276f89b 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -3939,6 +3939,18 @@ fn align_reads_paired_end<W: AlignmentWriter + ?Sized>(
+                             } => mapped_transcript.output_rank,
+                             PairedAlignmentResult::BothMapped(_) => u32::MAX,
+                         });
++                        // STAR's writeSAM (ReadAlign_outputAlignments.cpp:168-219):
++                        // the first min(outSAMmultNmax, nTr) alignments are written;
++                        // with KeepPairs each is followed by the unmapped mate's
++                        // record; without it the unmapped mate is written once,
++                        // after the loop, from trBest, and that does not depend on
++                        // how many alignments were written (none with
++                        // --outSAMmultNmax 0).
++                        let n_write = usize::try_from(params.out_sam_mult_nmax)
++                            .map_or(order.len(), |n| n.min(order.len()));
++                        let keep_pairs = params.out_sam_unmapped
++                            == crate::params::OutSamUnmapped::WithinKeepPairs;
++                        let mut unmapped_of_best = None;
+                         for (hit_index, &i) in order.iter().enumerate() {
+                             let PairedAlignmentResult::HalfMapped {
+                                 mapped_transcript,
+@@ -3947,6 +3959,9 @@ fn align_reads_paired_end<W: AlignmentWriter + ?Sized>(
+                             else {
+                                 continue;
+                             };
++                            if hit_index >= n_write && (keep_pairs || i != 0) {
++                                continue;
++                            }
+                             let records = SamWriter::build_half_mapped_records_multi(
+                                 &out_read_name,
+                                 &paired_read.mate1.sequence,
+@@ -3966,9 +3981,20 @@ fn align_reads_paired_end<W: AlignmentWriter + ?Sized>(
+                                 i == 0,
+                             )?;
+                             for record in records {
+-                                buffer.push(record);
++                                if !record.flags().is_unmapped() {
++                                    if hit_index < n_write {
++                                        buffer.push(record);
++                                    }
++                                } else if keep_pairs {
++                                    buffer.push(record);
++                                } else if i == 0 {
++                                    unmapped_of_best = Some(record);
++                                }
+                             }
+                         }
++                        if let Some(record) = unmapped_of_best {
++                            buffer.push(record);
++                        }
+                     } else if both_mapped.len() <= max_multimaps {
+                         // Both-mapped pairs (within multimap limit)
+                         // Extract PairedAlignments for the existing build_paired_records

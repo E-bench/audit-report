@@ -1,0 +1,52 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+diff -r out/star/Solo.out/Velocyto/Features.stats out/rustar/Solo.out/Velocyto/Features.stats
+10,11c10,11
+<                                    yesCellBarcodes              0
+<                                            yesUMIs              0
+---
+>                                    yesCellBarcodes              1
+>                                            yesUMIs              1
+diff -r out/star/Solo.out/Velocyto/filtered/ambiguous.mtx out/rustar/Solo.out/Velocyto/filtered/ambiguous.mtx
+3c3,4
+< 8 1 0
+---
+> 8 1 1
+> 4 1 0
+diff -r out/star/Solo.out/Velocyto/filtered/spliced.mtx out/rustar/Solo.out/Velocyto/filtered/spliced.mtx
+3c3,4
+< 8 1 0
+---
+> 8 1 1
+> 4 1 1
+diff -r out/star/Solo.out/Velocyto/filtered/unspliced.mtx out/rustar/Solo.out/Velocyto/filtered/unspliced.mtx
+3c3,4
+< 8 1 0
+---
+> 8 1 1
+> 4 1 0
+diff -r out/star/Solo.out/Velocyto/raw/ambiguous.mtx out/rustar/Solo.out/Velocyto/raw/ambiguous.mtx
+3c3,4
+< 8 12 0
+---
+> 8 12 1
+> 4 10 0
+diff -r out/star/Solo.out/Velocyto/raw/spliced.mtx out/rustar/Solo.out/Velocyto/raw/spliced.mtx
+3c3,4
+< 8 12 0
+---
+> 8 12 1
+> 4 10 1
+diff -r out/star/Solo.out/Velocyto/raw/unspliced.mtx out/rustar/Solo.out/Velocyto/raw/unspliced.mtx
+3c3,4
+< 8 12 0
+---
+> 8 12 1
+> 4 10 0
+diff -r out/star/Solo.out/Velocyto/Summary.csv out/rustar/Solo.out/Velocyto/Summary.csv
+3c3
+< Sequencing Saturation,-nan
+---
+> Sequencing Saturation,-inf

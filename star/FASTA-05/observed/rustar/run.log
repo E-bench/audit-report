@@ -1,0 +1,12 @@
+[2026-11-18T02:28:32Z INFO  rustar_aligner] rustar-aligner 0.2.0
+[2026-11-18T02:28:32Z INFO  rustar_aligner] 32fbbc1 - linux/x86-64 (baseline) - built 2026-11-14T21:20:29Z
+[2026-11-18T02:28:32Z INFO  rustar_aligner] CPU: AVX2 SSE4.2 POPCNT detected
+[2026-11-18T02:28:32Z INFO  rustar_aligner] Use the x86-64-v3 build for better performance.
+[2026-11-18T02:28:32Z INFO  rustar_aligner] runMode: genomeGenerate
+[2026-11-18T02:28:32Z INFO  rustar_aligner] runThreadN: 1
+[2026-11-18T02:28:32Z INFO  rustar_aligner] genomeDir: out/rustar/idx
+[2026-11-18T02:28:32Z INFO  rustar_aligner] genomeFastaFiles: ["raw.fa"]
+[2026-11-18T02:28:32Z WARN  rustar_aligner] --limitGenomeGenerateRAM 33285996544 accepted but not enforced; rustar manages genome-generation memory independently
+[2026-11-18T02:28:32Z INFO  rustar_aligner] Building genome index (streaming SA + on-the-fly SAindex)...
+[2026-11-18T02:28:32Z INFO  rustar_aligner::index] Loading FASTA files...
+Error: FASTA parsing error: empty chromosome name at raw.fa:1

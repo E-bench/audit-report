@@ -1,0 +1,61 @@
+{
+ "id": "ALN-14",
+ "title": "Intron length limits applied to annotated junctions; STAR exempts sjdb-seed junctions from both limits and looks short gaps up in the annotation",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "F2"
+ ],
+ "side_at_fault": "rustar bug",
+ "parameters": "alignIntronMax, alignIntronMin",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c171305",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Aligned.out.sam`: only STAR 1, only rustar 0; `Chimeric.out.junction` differs; `Log.final.out`: % of chimeric reads: 0.00% (STAR) vs 100.00% (rustar); ...; `SJ.out.tab` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  },
+  {
+   "file": "fix_star.diff",
+   "side": "STAR",
+   "applies_to": "STAR 2.7.11b"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-14",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 0; `Chimeric.out.junction` differs; `Log.final.out`: % of chimeric reads: 0.00% (STAR) vs 100.00% (rustar); ...; `SJ.out.tab` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 0; `Chimeric.out.junction` differs; `Log.final.out`: % of chimeric reads: 0.00% (STAR) vs 100.00% (rustar); ...; `SJ.out.tab` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Log.final.out`: Deletion average length: 120.00 (STAR) vs 0.00 (rustar); ...",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

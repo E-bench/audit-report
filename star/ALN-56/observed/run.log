@@ -1,0 +1,8 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+./run.sh: line 9: 1320039 Floating point exception(core dumped) $STAR --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --seedSearchStartLmaxOverLread 0.01 --genomeDir out/star/idx --outFileNamePrefix out/star/ > out/star/run.log 2>&1
+star exit=136
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	0	chr1	9907	255	100M	*	0	0	CTAGGTACAGATTCACCTAAACAATGGCGCAGCAGTTCAACAGACTCGCAGACTCCACTCATGCTACCGAAAAATTGGTGATCTATAGGTCATGAGATAA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:98	nM:i:0

@@ -1,0 +1,42 @@
+diff -ru a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs	2026-11-14 22:42:10
++++ b/src/align/read_align.rs	2026-11-14 22:42:10
+@@ -1474,6 +1474,38 @@
+     // 2. Same chromosome (checked by caller)
+     // 3. Distance within alignMatesGapMax
+ 
++    // STAR's SAM writer (ReadAlign_outputTranscriptSAM.cpp:79-84) sets 0x2 only
++    // if the left mate does not start right of the other mate's start (soft
++    // clip allowed) and does not end right of its end (soft clip allowed).
++    {
++        use noodles::sam::alignment::record::cigar::op::Kind;
++        let (first, second) = if mate1_trans.is_reverse {
++            (mate2_trans, mate1_trans)
++        } else {
++            (mate1_trans, mate2_trans)
++        };
++        let left_clip = first
++            .cigar
++            .first()
++            .filter(|op| op.kind() == Kind::SoftClip)
++            .map_or(0, |op| op.len() as u64);
++        let right_clip = second
++            .cigar
++            .last()
++            .filter(|op| op.kind() == Kind::SoftClip)
++            .map_or(0, |op| op.len() as u64);
++        let first_last_end = first.exons.last().map_or(first.genome_end, |e| e.genome_end);
++        let second_first_start = second
++            .exons
++            .first()
++            .map_or(second.genome_start, |e| e.genome_start);
++        let second_last_end = second.exons.last().map_or(second.genome_end, |e| e.genome_end);
++        if first.genome_start > second_first_start + left_clip
++            || first_last_end > second_last_end + right_clip
++        {
++            return false;
++        }
++    }
+     if params.align_mates_gap_max == 0 {
+         return true; // Auto mode = unlimited
+     }

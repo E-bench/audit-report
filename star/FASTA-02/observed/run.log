@@ -1,0 +1,7 @@
+star exit=0
+rustar exit=0
+differs: chrLength.txt
+differs: chrNameLength.txt
+differs: Genome
+differs: genomeParameters.txt
+differs: Log.out

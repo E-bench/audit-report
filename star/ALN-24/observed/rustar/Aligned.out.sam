@@ -1,0 +1,23 @@
+@HD	VN:1.4
+@SQ	SN:ctg0	LN:60
+@SQ	SN:ctg1	LN:90
+@SQ	SN:ctg2	LN:150
+@SQ	SN:ctg3	LN:300
+@SQ	SN:ctg4	LN:450
+@SQ	SN:ctg5	LN:600
+@SQ	SN:ctg6	LN:900
+@SQ	SN:ctg7	LN:60
+@SQ	SN:ctg8	LN:90
+@SQ	SN:ctg9	LN:150
+@SQ	SN:ctg10	LN:300
+@SQ	SN:ctg11	LN:450
+@SQ	SN:ctg12	LN:600
+@SQ	SN:ctg13	LN:900
+@SQ	SN:ctg14	LN:60
+@SQ	SN:ctg15	LN:90
+@SQ	SN:ctg16	LN:150
+@SQ	SN:ctg17	LN:300
+@SQ	SN:ctg18	LN:450
+@SQ	SN:ctg19	LN:600
+@PG	ID:rustar-aligner	PN:rustar-aligner	VN:0.2.0	CL:/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --outFilterMatchNmin 100 --chimSegmentMin 12 --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+@CO	user command line: /users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --outFilterMatchNmin 100 --chimSegmentMin 12 --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/

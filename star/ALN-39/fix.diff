@@ -1,0 +1,32 @@
+diff -ru a/src/align/pe_overlap.rs b/src/align/pe_overlap.rs
+--- a/src/align/pe_overlap.rs	2026-11-14 22:49:51
++++ b/src/align/pe_overlap.rs	2026-11-14 22:49:51
+@@ -207,7 +207,9 @@
+     }
+ 
+     let genomic_span = exons.last().unwrap().genome_end - exons[0].genome_start;
+-    let final_score = (score + scorer.genomic_length_penalty(genomic_span)).max(0);
++    // No clamp: STAR scores the pair as one transcript, the caller removes
++    // this per-mate length term again.
++    let final_score = score + scorer.genomic_length_penalty(genomic_span);
+ 
+     (cigar_ops, final_score, n_mismatch, n_gap, n_junction)
+ }
+diff -ru a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs	2026-11-14 22:49:51
++++ b/src/align/read_align.rs	2026-11-14 22:49:51
+@@ -1097,8 +1097,12 @@
+                 };
+                 let m1_span = m1.genome_end - m1.genome_start;
+                 let m2_span = m2.genome_end - m2.genome_start;
+-                let combined_span =
+-                    m1.genome_end.max(m2.genome_end) - m1.genome_start.min(m2.genome_start);
++                // STAR Transcript::alignScore (Transcript_alignScore.cpp:54-57): the
++                // length term is taken from the first exon's start to the LAST
++                // exon's end in transcript order (left mate first), in unsigned
++                // arithmetic with max(1, .), not from the extent of the pair.
++                let (first, second) = if m1.is_reverse { (&m2, &m1) } else { (&m1, &m2) };
++                let combined_span = second.genome_end.wrapping_sub(first.genome_start);
+                 let combined_wt_score = (m1.score - scorer.genomic_length_penalty(m1_span))
+                     + (m2.score - scorer.genomic_length_penalty(m2_span))
+                     + scorer.genomic_length_penalty(combined_span);

@@ -1,0 +1,31 @@
+######## c172788 nmax 25
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=103 rustar exit=1 
+--- Aligned.out.sam (STAR < > rustar)
+Error: alignment error: EXITING because of FATAL error: too many pieces pere read
+EXITING because of FATAL error: too many pieces pere read
+Nov 14 23:10:10 ...... FATAL ERROR, exiting
+######## c172788 nmax 26
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c172788 nmax 27
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c172788 nmax 28
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c172788 nmax 29
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c172788 nmax 30
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out

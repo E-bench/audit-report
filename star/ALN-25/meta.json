@@ -1,0 +1,54 @@
+{
+ "id": "ALN-25",
+ "title": "With the limit 0 a read with one locus is counted as uniquely mapped in Log.final.out instead of too many loci (match arm order in record_alignment)",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar bug",
+ "parameters": "outFilterMultimapNmax",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c048209",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Log.final.out`: % of reads mapped to too many loci: 100.00% (STAR) vs 0.00% (rustar); ...",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-25",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Log.final.out`: % of reads mapped to too many loci: 100.00% (STAR) vs 0.00% (rustar); ...",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

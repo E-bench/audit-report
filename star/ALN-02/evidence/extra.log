@@ -1,0 +1,101 @@
+=========== RC-A4: --outFilterMultimapScoreRange 1000 --outFilterMultimapNmax 100000 (STAR_ref vs rustar_ALL6): SAM records per read
+c161098 star r0 NH:i:14
+c161098 star r0 pair 4
+c161098 star r0 single-mate 12
+c161098 star r1 NH:i:21
+c161098 star r1 pair 6
+c161098 star r1 single-mate 18
+c161098 star r2 NH:i:4
+c161098 star r2 pair 4
+c161098 star r2 single-mate 2
+c161098 rustar r0 NH:i:2
+c161098 rustar r0 pair 4
+c161098 rustar r1 NH:i:3
+c161098 rustar r1 pair 6
+c161098 rustar r2 NH:i:2
+c161098 rustar r2 pair 4
+c163067 star r0 NH:i:26
+c163067 star r0 pair 14
+c163067 star r0 single-mate 19
+c163067 star r1 NH:i:4
+c163067 star r1 pair 4
+c163067 star r1 single-mate 2
+c163067 rustar r0 NH:i:7
+c163067 rustar r0 pair 14
+=========== RC-A7: single values on paired-end cells (STAR_ref vs rustar_ref)
+c184743 --clip3pAfterAdapterNbases 50 : star exit=102 rustar exit=0 
+EXITING because of fatal PARAMETER error: --clip3pAfterAdapterNbases has to contain 2 values to match the number of mates.
+c186704 --clip5pAfterAdapterNbases 10 : star exit=102 rustar exit=0 
+EXITING because of fatal PARAMETER error: --clip5pAfterAdapterNbases has to contain 2 values to match the number of mates.
+c180831 --clip3pAdapterMMp 0.05 : star exit=0 rustar exit=0 
+c184743 --clip3pAfterAdapterNbases 0 : star exit=0 rustar exit=0 
+=========== RC-A3 / Y9-4: c162962 with --alignEndsType EndToEnd --outSAMunmapped Within, build allb
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	77	*	0	0	*	*	0	0	NH:i:0	HI:i:0	AS:i:0	nM:i:0	uT:A:0
+r0	141	*	0	0	*	*	0	0	NH:i:0	HI:i:0	AS:i:0	nM:i:0	uT:A:0
+r1	99	chr1	2356	255	19M9594N81M	=	12150	9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+r1	147	chr1	12150	255	15M	=	2356	-9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+rustar:
+r0	77	*	0	0	*	*	0	0	NH:i:0	HI:i:0	AS:i:0	nM:i:87	uT:A:1
+r0	141	*	0	0	*	*	0	0	NH:i:0	HI:i:0	AS:i:0	nM:i:87	uT:A:1
+r1	99	chr1	2356	255	19M9594N81M	=	12150	9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+r1	147	chr1	12150	255	15M	=	2356	-9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+<  Number of reads unmapped: too short |	0
+<  Number of reads unmapped: other |	1
+>  Number of reads unmapped: too short |	1
+>  Number of reads unmapped: other |	0
+=========== RC-A15: c000874, default parameters: builds y41, pairdedup, allb
+-- y41
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	83	chr1	2009	3	72M2917N12M16S	=	199	-4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	419	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+r0	339	chr1	2009	3	69M2924N8M23S	=	199	-4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+rustar:
+r0	83	chr1	2009	255	72M2917N12M16S	=	199	-4811	NH:i:1	HI:i:1	AS:i:166	nM:i:7
+r0	163	chr1	199	255	100M	=	2009	4811	NH:i:1	HI:i:1	AS:i:166	nM:i:7
+--- SJ.out.tab
+STAR:
+chr1	2081	4997	1	1	0	0	1	12
+rustar:
+chr1	2081	4997	1	1	0	1	0	12
+-- pairdedup
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	83	chr1	2009	3	72M2917N12M16S	=	199	-4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	419	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+r0	339	chr1	2009	3	69M2924N8M23S	=	199	-4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+rustar:
+r0	83	chr1	2009	3	72M2917N12M16S	=	199	-4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	163	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	339	chr1	2009	3	69M2924N8M23S	=	199	-4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+r0	419	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+-- allb
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	83	chr1	2009	3	72M2917N12M16S	=	199	-4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	419	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+r0	339	chr1	2009	3	69M2924N8M23S	=	199	-4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+rustar:
+r0	83	chr1	2009	3	72M2917N12M16S	=	199	-4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	163	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	339	chr1	2009	3	69M2924N8M23S	=	199	-4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+r0	419	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+=========== RC-A13: c163040 with other attribute lists (rustar_ref)
+-- --outSAMattributes Standard
+star exit=0 rustar exit=0 
+-- --outSAMattributes XS
+star exit=0 rustar exit=0 
+-- --outSAMattributes NH HI AS nM XS
+star exit=0 rustar exit=0 
+-- --outSAMattributes All XS
+star exit=102 rustar exit=2 
+done

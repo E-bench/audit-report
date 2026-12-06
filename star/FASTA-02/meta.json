@@ -1,0 +1,63 @@
+{
+ "id": "FASTA-02",
+ "title": "Byte >= 0x80 in a FASTA sequence line: STAR skips it, rustar stores an N",
+ "area": "input file: fasta",
+ "status": "known",
+ "known_ids": [
+  "Y12-1"
+ ],
+ "side_at_fault": "difference in strictness (STAR's skip is a side effect of signed char); rustar patch available",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387658",
+ "other_bugs_in_input": [],
+ "difference": "differs: `idx/chrLength.txt` differs; `idx/chrNameLength.txt` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [
+   "FASTA-01",
+   "FASTA-03",
+   "FASTA-04"
+  ],
+  "removed_by_other_fixes": [
+   "FASTA-03",
+   "FASTA-04"
+  ]
+ },
+ "distinct_bug": "FASTA-01",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `idx/chrLength.txt` differs; `idx/chrNameLength.txt` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

@@ -1,0 +1,58 @@
+{
+ "id": "ALN-13",
+ "title": "Best transcript score 0: STAR keeps trInit as trBest and sets nW=0 (unmapped: other, AS 0, nM 0); rustar reports too short with the mismatches of the score-0 transcript (variant b of Y9-4)",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "Y9-4"
+ ],
+ "side_at_fault": "rustar bug",
+ "parameters": "alignEndsType (any setting that leaves only score-0 transcripts); alignEndsType",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c158527",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2; `Log.final.out`: % of reads unmapped: other: 100.00% (STAR) vs 0.00% (rustar); ...",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [
+   "ALN-12"
+  ],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-12",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2; `Log.final.out`: % of reads unmapped: other: 100.00% (STAR) vs 0.00% (rustar); ...",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2; `Log.final.out`: % of reads unmapped: other: 100.00% (STAR) vs 0.00% (rustar); ...",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

@@ -1,0 +1,11 @@
+== align: 29 groups in the union
+   engine      groups    only     <=60s    <=600s   <=3600s  median_s  
+   afl             21       0         7        13        21       319  
+   hfuzz           25       3        11        15        25       151  
+   libafl          23       0         7         9        21      1418  
+   libfuzzer       20       1         6        10        20       654  
+   found by k engines: 1:4, 2:6, 3:3, 4:16
+== solo: 4 groups in the union
+   engine      groups    only     <=60s    <=600s   <=3600s  median_s  
+   afl              4       4         1         3         4       466  
+   found by k engines: 1:4

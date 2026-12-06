@@ -1,0 +1,56 @@
+{
+ "id": "ALN-49",
+ "title": "Non-canonical junction flushed left: rustar re-detects the motif (stitching and SJ.out.tab); STAR keeps non-canonical",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "Y2-1"
+ ],
+ "side_at_fault": "rustar bug",
+ "parameters": "scoreGapNoncan",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c339318",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1; `Log.final.out`: Number of splices: GT/AG: 0 (STAR) vs 1 (rustar); ...; `SJ.out.tab` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-49",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1; `Log.final.out`: Number of splices: GT/AG: 0 (STAR) vs 1 (rustar); ...; `SJ.out.tab` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

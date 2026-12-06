@@ -1,0 +1,46 @@
+STAR version=0.2.0
+STAR compilation time,server,dir=2026-11-17T21:28:40-05:00 :
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn cdna.fq barcode.fq --soloType CB_UMI_Simple --soloCBwhitelist whitelist.txt --soloFeatures Gene SJ --soloUMIfiltering MultiGeneUMI --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+##### Initial USER parameters from Command Line:
+outFileNamePrefix                out/rustar/
+###### All USER parameters from Command Line:
+runMode                       alignReads     ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+outSAMtype                    SAM     ~RE-DEFINED
+readFilesIn                   cdna.fq barcode.fq     ~RE-DEFINED
+soloType                      CB_UMI_Simple     ~RE-DEFINED
+soloCBwhitelist               whitelist.txt     ~RE-DEFINED
+soloFeatures                  Gene SJ     ~RE-DEFINED
+soloUMIfiltering              MultiGeneUMI     ~RE-DEFINED
+genomeDir                     out/rustar/idx     ~RE-DEFINED
+outFileNamePrefix             out/rustar/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           alignReads
+runThreadN                        1
+outSAMtype                        SAM
+readFilesIn                       cdna.fq barcode.fq
+soloType                          CB_UMI_Simple
+soloCBwhitelist                   whitelist.txt
+soloFeatures                      Gene SJ
+soloUMIfiltering                  MultiGeneUMI
+genomeDir                         out/rustar/idx
+outFileNamePrefix                 out/rustar/
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn cdna.fq barcode.fq --soloType CB_UMI_Simple --soloCBwhitelist whitelist.txt --soloFeatures Gene SJ --soloUMIfiltering MultiGeneUMI --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+----------------------------------------
+
+Number of real (reference) chromosomes= 2
+1	chr1	26000	0
+2	chr2	6000	262144
+Started loading the genome: Tue Nov 17 21:28:40 2026
+
+Finished loading the genome: Tue Nov 17 21:28:40 2026
+
+Nov 17 21:28:40 ..... finished mapping
+ALL DONE!

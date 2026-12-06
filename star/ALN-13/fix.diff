@@ -1,0 +1,41 @@
+diff --git a/src/align/read_align.rs b/src/align/read_align.rs
+index a238518..30f79ed 100644
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -536,6 +536,17 @@ fn align_read_inner(
+         score: t.score,
+         n_mm: t.n_mismatch,
+     });
++    // STAR (ReadAlign_stitchPieces.cpp:328-348): trBest starts as trInit (score 0)
++    // and a window transcript replaces it only with a greater score, so when no
++    // transcript scores above 0 trBest stays trInit and `nW` is set to 0: the
++    // read is "unmapped: other" with AS 0 and nM 0, and nothing is selected.
++    let best_tr = if best_tr.score <= 0 {
++        transcripts.clear();
++        chim_windows.clear();
++        BestTr::default()
++    } else {
++        best_tr
++    };
+ 
+     // STAR's multMapSelect (ReadAlign_multMapSelect.cpp): score range, then the
+     // output order and the primary.
+@@ -1346,6 +1357,18 @@ pub fn align_paired_read(
+         }
+     }
+     let best_tr = best_tr.map_or_else(BestTr::default, |(b, _)| b);
++    // STAR (ReadAlign_stitchPieces.cpp:328-348): when no window transcript scores
++    // above 0, trBest stays trInit and `nW` is set to 0: "unmapped: other" with
++    // AS 0 and nM 0, whatever the windows hold.
++    if best_tr.score <= 0 {
++        return Ok((
++            Vec::new(),
++            Vec::new(),
++            0,
++            Some(UnmappedReason::Other),
++            BestTr::default(),
++        ));
++    }
+ 
+     // No pair in the score range, but single-mate transcripts are: STAR's
+     // multMapSelect + mappedFilter over the single-mate transcripts. (A pool that

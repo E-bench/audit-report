@@ -1,0 +1,24 @@
+diff -ru a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs	2026-11-14 22:49:51
++++ b/src/align/read_align.rs	2026-11-14 22:49:51
+@@ -525,12 +525,18 @@
+ 
+     // STAR's multMapSelect (ReadAlign_multMapSelect.cpp): score range, then the
+     // output order and the primary.
+-    if !transcripts.is_empty() {
++    // The --peOverlapNbasesMin merged read (mapped_filter == false) gets no
++    // multMapSelect in STAR: every window transcript is converted back to a
++    // pair, in window order, and selected on the paired scores
++    // (ReadAlign_peOverlapMergeMap.cpp:266-305, ReadAlign_oneRead.cpp:87-89).
++    if !transcripts.is_empty() && mapped_filter {
+         let max_score = transcripts.iter().map(|t| t.score).max().unwrap_or(0);
+         let score_threshold = max_score - params.out_filter_multimap_score_range;
+         transcripts.retain(|t| t.score >= score_threshold);
+     }
+-    if params.out_multimapper_order == MultimapperOrder::Random {
++    if !mapped_filter {
++        // keep window order
++    } else if params.out_multimapper_order == MultimapperOrder::Random {
+         // Under Random, the tied top-score prefix is shuffled with a per-read seed
+         // (deterministic per read, so thread-count invariant).
+         transcripts.sort_by(|a, b| {

@@ -1,0 +1,57 @@
+{
+ "id": "SOLO-16",
+ "title": "Last printed digit of a UniqueAndMult value: the same sums are done in another order (and x/norm instead of x*(1/norm)); for a UMI with 3 or more genes STAR sums in the iteration order of a std::unordered_map",
+ "area": "STARsolo",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "neither (rounding); STAR output depends on the C++ library",
+ "parameters": "--soloMultiMappers Rescue or EM (found in two constructed stress cases only)",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "cS046",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Solo.out/Gene/raw/UniqueAndMult-EM.mtx` differs; `Solo.out/GeneFull/raw/UniqueAndMult-EM.mtx` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [
+   "SOLO-09",
+   "SOLO-11"
+  ],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "SOLO-09",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Solo.out/Gene/raw/UniqueAndMult-EM.mtx` differs; `Solo.out/GeneFull/raw/UniqueAndMult-EM.mtx` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Solo.out/Gene/raw/UniqueAndMult-EM.mtx` differs; `Solo.out/GeneFull/raw/UniqueAndMult-EM.mtx` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

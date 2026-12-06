@@ -1,0 +1,16 @@
+--- a/source/ReadAlignChunk_processChunks.cpp	2026-11-14 22:33:58
++++ b/source/ReadAlignChunk_processChunks.cpp	2026-11-14 22:33:58
+@@ -287,7 +287,12 @@
+     streamIn.getline(arrIn, DEF_readNameSeqLengthMax+1 );
+     lenIn = streamIn.gcount(); //=seqLength+1: includes \0 but not \n. We will replace \0 with \n
+     
+-    if ( int(arrIn[lenIn-2]) < 33 ) {//remove control char at the end if present
++    if (streamIn.eof() && !streamIn.fail())
++        ++lenIn; //last line of the file without \n: gcount() did not count a delimiter
++    if (lenIn==0)
++        return 0; //nothing was read
++    
++    if ( lenIn>=2 && int(arrIn[lenIn-2]) < 33 ) {//remove control char at the end if present. lenIn==1 is an empty line
+         --lenIn;
+     };
+     

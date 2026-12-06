@@ -1,0 +1,74 @@
+diff --git a/src/align/read_align.rs b/src/align/read_align.rs
+index e895cc5..d5bcb0b 100644
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -502,22 +502,11 @@ fn align_read_inner(
+     // Doing quality filters first is wrong: it can remove the high-scoring primary,
+     // leaving a lower-scoring secondary that then passes as the "best" alignment.
+ 
+-    // Deduplicate transcripts with identical genomic coordinates AND CIGAR,
+-    // PRESERVING discovery (window) order. STAR's primary tie-break falls back
+-    // to the earliest-discovered alignment, so we must not reorder here (the
+-    // old code sorted by coordinate, destroying that order).
+-    {
+-        let mut seen = std::collections::HashSet::new();
+-        transcripts.retain(|t| {
+-            seen.insert((
+-                t.chr_idx,
+-                t.genome_start,
+-                t.genome_end,
+-                t.is_reverse,
+-                t.cigar_string(),
+-            ))
+-        });
+-    }
++    // No deduplication across windows: STAR compares a new transcript only with
++    // those of its own window (blocksOverlap in stitchWindowAligns.cpp:267-275).
++    // Two windows that yield the same alignment (windows narrower than the read:
++    // small --winBinNbits, or a small --alignIntronMax / --alignMatesGapMax, which
++    // sets it) give two entries in trMult: NH counts both and both are written.
+ 
+     // STAR's `trBest` (ReadAlign_stitchPieces.cpp), over the transcripts in window
+     // order: greater score, or equal score and shorter genomic length. Its score
+@@ -1215,20 +1204,8 @@ pub fn align_paired_read(
+     // sort by position here: STAR's primary tie-break falls back to the
+     // earliest-discovered pair, so discovery order has to survive to the
+     // primary-selection sort below.
+-    {
+-        let mut seen = std::collections::HashSet::new();
+-        joint_pairs.retain(|p| {
+-            seen.insert((
+-                p.mate1_transcript.chr_idx,
+-                p.mate1_transcript.genome_start,
+-                p.mate1_transcript.is_reverse,
+-                p.mate1_transcript.cigar_string(),
+-                p.mate2_transcript.genome_start,
+-                p.mate2_transcript.is_reverse,
+-                p.mate2_transcript.cigar_string(),
+-            ))
+-        });
+-    }
++    // (Removed: STAR has no dedup across windows, see align_read_inner. The same
++    // pair found in two windows is reported twice.)
+ 
+     // Post-finalization mate2-exon-subset dedup.
+     {
+@@ -1384,17 +1361,7 @@ pub fn align_paired_read(
+     // holds both pairs and single-mate transcripts in range is still reported as
+     // pairs only.)
+     if joint_pairs.is_empty() && !single_mates.is_empty() {
+-        let mut seen = std::collections::HashSet::new();
+-        single_mates.retain(|(t, m1)| {
+-            seen.insert((
+-                *m1,
+-                t.chr_idx,
+-                t.genome_start,
+-                t.genome_end,
+-                t.is_reverse,
+-                t.cigar_string(),
+-            ))
+-        });
++        // No dedup across windows (STAR has none, see align_read_inner).
+         // Output order = window order; primary = trBest (first in the vector).
+         mult_map_order(
+             &mut single_mates,

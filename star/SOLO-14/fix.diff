@@ -1,0 +1,111 @@
+diff --git a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs
++++ b/src/solo/count.rs
+@@ -646,12 +650,34 @@
+                 // (`SoloFeature_collapseUMIall.cpp:250-265`).
+                 let mut read_info: Vec<(u32, crate::solo::ReadInfo)> = Vec::new();
+                 if record_read_info {
++                    // MultiGeneUMI (not with NoDedup): STAR overwrites the UMI
++                    // of a read whose UMI the filter removed from its gene
++                    // with -1 and leaves it out of the gene's UMI list, so the
++                    // corrections are computed among the UMIs that stay
++                    // (`SoloFeature_collapseUMIall.cpp:115-130, 190-199`).
++                    let drop_filtered =
++                        filtering == UmiFiltering::MultiGeneUmi && method != UmiDedup::NoDedup;
+                     let mut per_gene: HashMap<u32, HashMap<u64, u32>> = HashMap::default();
+                     for (&umi, genes) in &umi_genes {
++                        if drop_filtered {
++                            for (&gene, &rc) in filter_multi_gene_umi(genes, filtering) {
++                                *per_gene.entry(gene).or_default().entry(umi).or_insert(0) += rc;
++                            }
++                            continue;
++                        }
+                         for (&gene, &rc) in genes {
+                             *per_gene.entry(gene).or_default().entry(umi).or_insert(0) += rc;
+                         }
+                     }
++                    // MultiGeneUMI_CR: a read keeps its corrected UMI only if
++                    // that UMI is counted for the read's gene (`:250-268`).
++                    let cr_owned: Option<std::collections::HashSet<(u64, u32)>> = (filtering
++                        == UmiFiltering::MultiGeneUmiCr)
++                        .then(|| {
++                            multi_gene_umi_cr_winners(&umi_genes, umi_len)
++                                .into_iter()
++                                .collect()
++                        });
+                     let corrections: HashMap<u32, HashMap<u64, u64>> = per_gene
+                         .iter()
+                         .map(|(&gene, umis)| (gene, umi_correction_map(umis, method, umi_len)))
+@@ -661,11 +687,24 @@
+                         if r.read_index == crate::solo::NO_READ_INDEX {
+                             continue;
+                         }
+-                        let umi = corrections
++                        let mut umi = corrections
+                             .get(&r.gene)
+                             .and_then(|m| m.get(&r.umi))
+                             .copied()
+                             .unwrap_or(r.umi);
++                        if drop_filtered
++                            && !per_gene
++                                .get(&r.gene)
++                                .is_some_and(|m| m.contains_key(&r.umi))
++                        {
++                            umi = u64::MAX;
++                        }
++                        if cr_owned
++                            .as_ref()
++                            .is_some_and(|owned| !owned.contains(&(umi, r.gene)))
++                        {
++                            umi = u64::MAX;
++                        }
+                         read_info.push((r.read_index, crate::solo::ReadInfo { cb, umi }));
+                     }
+                 }
+@@ -1127,6 +1233,22 @@
+     umi_genes: &HashMap<u64, HashMap<u32, u32>>,
+     umi_len: usize,
+ ) -> Vec<(u32, u64)> {
++    let mut counts: HashMap<u32, u64> = HashMap::default();
++    for (_, winner) in multi_gene_umi_cr_winners(umi_genes, umi_len) {
++        *counts.entry(winner).or_insert(0) += 1;
++    }
++    let mut out: Vec<(u32, u64)> = counts.into_iter().filter(|&(_, c)| c > 0).collect();
++    out.sort_unstable_by_key(|&(g, _)| g);
++    out
++}
++
++/// The counted molecules of [`multi_gene_umi_cr_counts`]: each corrected UMI
++/// that is counted, with the gene that counts it (STAR's `geneUmiHash`,
++/// `SoloFeature_collapseUMIall.cpp:233-237`).
++fn multi_gene_umi_cr_winners(
++    umi_genes: &HashMap<u64, HashMap<u32, u32>>,
++    umi_len: usize,
++) -> Vec<(u64, u32)> {
+     // Regroup as gene → (raw UMI → reads); correction happens per gene.
+     let mut gene_umis: HashMap<u32, HashMap<u64, u32>> = HashMap::default();
+     for (&umi, genes) in umi_genes {
+@@ -1148,7 +1270,7 @@
+         }
+     }
+ 
+-    let mut counts: HashMap<u32, u64> = HashMap::default();
++    let mut winners: Vec<(u64, u32)> = Vec::new();
+     for (cu, genes) in &corrected {
+         // Condition 1: a strict maximum, ties lose.
+         let mut best = 0u32;
+@@ -1172,12 +1294,9 @@
+                 continue;
+             }
+         }
+-        *counts.entry(winner).or_insert(0) += 1;
++        winners.push((*cu, winner));
+     }
+-
+-    let mut out: Vec<(u32, u64)> = counts.into_iter().filter(|&(_, c)| c > 0).collect();
+-    out.sort_unstable_by_key(|&(g, _)| g);
+-    out
++    winners
+ }
+ 
+ /// Apply `--soloUMIfiltering` to the gene→read_count map of a single UMI,

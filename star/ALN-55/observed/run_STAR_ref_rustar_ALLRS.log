@@ -1,0 +1,12 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+./run.sh: line 9: 2359375 Segmentation fault      (core dumped) $STAR --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedSearchLmax 20 --seedSplitMin 1 --genomeDir out/star/idx --outFileNamePrefix out/star/ > out/star/run.log 2>&1
+star exit=139
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	73	chr1	5303	255	24M169N150M	*	0	0	AATAATGTGTCTGTTACTATCTACAGAAAGAGCTTGCGGCGGCTGACTTTTATATGCCATCAATTTGGACTGGCCTGTAAAGGCAGACTACAAGTGATCATCAAAGTTCAAAGTTAGCTCACGAAGATACTCTACTAGTCAATAGCGAGATTTATCGTCGTATCCAGAGTGGCT	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:174	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/star/SJ.out.tab: No such file or directory
+0a1
+> chr1	5327	5495	1	1	1	1	0	24

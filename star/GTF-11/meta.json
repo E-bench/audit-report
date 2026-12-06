@@ -1,0 +1,87 @@
+{
+ "id": "GTF-11",
+ "title": "Two exons of one transcript with the same start: exonInfo.tab lists them by end in STAR and in file order in rustar",
+ "area": "input file: gtf",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar (order of equal keys); harmless for well-formed files",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387738",
+ "other_bugs_in_input": [
+  "GTF-03"
+ ],
+ "difference": "differs: `idx/exonInfo.tab` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [
+   "GTF-01",
+   "GTF-02",
+   "GTF-03",
+   "GTF-04",
+   "GTF-05",
+   "GTF-06",
+   "GTF-07",
+   "GTF-08",
+   "GTF-09",
+   "GTF-10",
+   "GTF-12",
+   "GTF-13",
+   "GTF-14",
+   "GTF-15",
+   "GTF-16"
+  ],
+  "removed_by_other_fixes": [
+   "GTF-01",
+   "GTF-02",
+   "GTF-03",
+   "GTF-04",
+   "GTF-05",
+   "GTF-06",
+   "GTF-07",
+   "GTF-08",
+   "GTF-09",
+   "GTF-10",
+   "GTF-12",
+   "GTF-13",
+   "GTF-14",
+   "GTF-16"
+  ]
+ },
+ "distinct_bug": "GTF-01",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `idx/exonInfo.tab` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

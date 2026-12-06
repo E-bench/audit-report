@@ -1,0 +1,13 @@
+
+VCFtools - 0.1.18
+(C) Adam Auton and Anthony Marcketta 2009
+
+Parameters as interpreted:
+	--vcf /home/antigravity/E-bench/audit-report/vcftools/bugs/bcf-extra-format-subfields-oob/in.vcf
+	--out /tmp/nu_oob_test
+	--recode-bcf
+
+After filtering, kept 2 out of 2 Individuals
+Outputting BCF file...
+After filtering, kept 1 out of a possible 1 Sites
+Run Time = 0.00 seconds

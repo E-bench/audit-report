@@ -1,0 +1,54 @@
+{
+ "id": "ALN-35",
+ "title": "Single-mate alignments of a pair are not written by STAR's writeSAM rules: --outSAMmultNmax is ignored (records written with value 0, all loci with value 1), the unmapped mate's record comes before the mapped one when mate 2 is mapped, and KeepPairs is treated as Within. In 32fbbc1 already; unmasked by ALN-01 / ALN-08 / ALN-11",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar bug",
+ "parameters": "outSAMmultNmax, outSAMunmapped",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c047868",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Aligned.out.sam`: only STAR 0, only rustar 1",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-35",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Log.final.out`: % of reads unmapped: too short: 0.00% (STAR) vs 50.00% (rustar); ...; `SJ.out.tab` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Aligned.out.sam`: only STAR 0, only rustar 1",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

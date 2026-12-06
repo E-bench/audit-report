@@ -1,0 +1,29 @@
+# Bioinformatics Pipeline Fuzzing & Sanitizer Audit Reports
+
+Differential fuzzing, concolic execution, and sanitizer replay across four widely deployed genomics pipelines—alongside their high-throughput re-implementations—uncovered dozens of memory-safety violations, undefined behaviors, crashes, deadlocks, and silent output divergences. Two companion pipelines (`MAFFT` / `NuMAFFT` and `TRF` / `NuTRF`) showed no fuzzing-confirmed bugs or undefined behavior. Those two are omitted here.
+
+## Audited Pipelines
+
+| Folder | Original / Reference Tool | Re-implementation(s) | Fuzzers & Sanitizers Used | Confirmed Bugs, UBs & Divergences |
+|---|---|---|---|---|
+| [`bwa/`](bwa/) | `bwa` `0.7.19`, `bwa-mem2` `v2.2.1` / `v2.3` (`97978f9`) | `bwa-mem3` `v0.18.0`, `NuBWA` `1.0.0` | Randomized genome/read differential generators, difference-corpus replay, ASan, UBSan, Valgrind | **4,622** differential SAM cases (`bwa-mem2` tandem-repeat unmapped defect; `bwa-mem3 --compat=bwa-mem2` contract violations & option divergences); **5** stock `bwa-mem2` memory-safety/UB defects (`kswv512_16` `rowMax[-1]` heap OOB write, `mem_chain2aln_across_reads_V2` `realloc` UAF + uninitialized read, `F[ncol]` & SIMD padding uninitialized reads, `matchArray` pass-2 uninitialized slice & `enc_qdb` overflow) + **92** corpus aborts/timeouts |
+| [`expansionhunter/`](expansionhunter/) | `ExpansionHunter` `v5.0.0` (`9f5db1d`) | `NuExpansionHunter` (`96bdca4`, `7c738d5`) | `AFL++`, `AFL++ CmpLog`, `LibAFL`, `libFuzzer` (`-use_value_profile`), `honggfuzz`, ASan, UBSan | **8** confirmed bugs/UBs (4 upstream `v5.0.0` crashes/OOBs/deadlocks, 2 shared OOB/signed-overflow UBs, 2 `NuEH` defects including `memcpy(dst, NULL, 0)`) + **3** undefined-input / `htslib` crash & divergence witnesses |
+| [`star/`](star/) | `STAR` `2.7.11b` (`b1edc12`) | `rustar-aligner` (`32fbbc1`) | `AFL++`, `LibAFL`, `libFuzzer`, `honggfuzz`, `SymQEMU` concolic hybrid | **107** root causes (**<= 83** distinct bugs) distilled from **1,150,748** raw difference signatures (**8,459** equivalence classes): **26** upstream `STAR` defects (including `SOLO-01` uninitialized memory leak to `Summary.csv`, `SIGSEGV` OOB reads, division by zero, seed-array overflow), **3** shared defects (`GTF-15`, `ALN-53`), and **78** `rustar-aligner` panics/divergences |
+| [`vcftools/`](vcftools/) | `VCFtools` `0.1.17` (`1f87a83`) | `NuVCFtools` (`2b84214`, `Jiapeng-27`) | `libFuzzer` + ASan/UBSan (`1.51M` runs), seeded CLI differential fuzzers | **2** C++ memory-safety & silent-corruption bugs: heap OOB write (`SIGSEGV`) in `vcf_entry::parse_FORMAT()` during `--recode-bcf` when sample subfields exceed `FORMAT`, and truncated-row heap corruption (`9640286`) + silent cross-site stale genotype carry in `--recode` |
+
+## Highlighted Memory-Safety & Undefined-Behavior Findings
+
+Several defects corrupt heap state, leak uninitialized memory into scientific outputs, or trigger signed integer overflow on plausible biological inputs:
+
+- During paired-end mate rescue (`bwa/bwa-mem2-ub-and-crashes/long-mate-rescue-oob/`), rescue windows wider than `32,767` bp (such as `30 kb` mates under `-I 35000,1500,42000,28000`) narrow into a negative `int16_t nrow` inside `kswv512_16` and `kswv512_u8`. Stock `bwa-mem2` then writes the final row to `rowMax[-1]`, corrupting memory before the heap allocation.
+- Inside `mem_chain2aln_across_reads_V2` (`bwa/bwa-mem2-ub-and-crashes/realloc-dangling-pointer/`), growing the per-block seed-order buffer mid-read leaves stock `bwa-mem2` writing into freed memory through a stale pre-`realloc` pointer while later reading uninitialized entries from the replacement block; under `jemalloc`, two corpus witnesses abort immediately.
+- When a mapped SAM or BAM record carries `RNEXT = *` or an unrecognized mate contig (`mateContigId = -1`), `ExpansionHunter` `v5.0.0` (`expansionhunter/bugs/eh-genome-mask-out-of-bounds/`) queries `GenomeMask::mask_[-1]` prior to inspecting mate flags. Depending on heap layout, execution either faults with `SIGSEGV` or continues with garbage mask state.
+- Both `ExpansionHunter` `v5.0.0` and unpatched `NuExpansionHunter` read past the end of `VariantId` vectors when a locus defines fewer IDs than variants (`expansionhunter/bugs/variant-id-count-not-checked/`). On long alleles where `alleleLength + fragmentLength >= 46,340` bp (`expansionhunter/bugs/fragment-origins-int-overflow/`), squaring `numPossibleStarts` in 32-bit signed `int` arithmetic overflows and injects `NaN` into genotype log-likelihoods.
+- Under `STARsolo`'s default cell filter (`star/SOLO-01/`), runs that detect zero cells cause `STAR` `2.7.11b` to format uninitialized floats directly into `Summary.csv`; meanwhile, GTF exons starting past chromosome boundaries (`star/GTF-15/`) crash `STAR` with `SIGSEGV` and panic `rustar-aligner`.
+- Supplying extra colon-delimited sample subfields during `--recode-bcf` (`vcftools/bugs/bcf-extra-format-subfields-oob/`) causes `VCFtools` `0.1.17` (`vcf_entry.cpp:239`) to assign `std::string` objects past `format_matrix[ui]` (crashing with a write `SIGSEGV`), whereas `NuVCFtools` `0.1.18` completes cleanly.
+
+## Repository Conventions
+
+Each pipeline directory stands on its own. Every bug folder bundles minimal inputs (`in/`, `genome.fa`, `reads.fq`, `in.vcf`) with an executable `run.sh` that finishes in seconds on a laptop or build server. Reference outputs, exit statuses, and AddressSanitizer or UndefinedBehaviorSanitizer stack traces sit under `observed/` or `sanitizer-*.txt`. Patches are included wherever fixes were tested (`expansionhunter/patches/`, `star/patches/`, `star/dedup/`), accompanied by replay matrices showing which root causes collapse under a shared diff.
+
+See `bwa/README.md`, `expansionhunter/README.md`, `star/README.md`, and `vcftools/README.md` for build prerequisites and reproduction commands.

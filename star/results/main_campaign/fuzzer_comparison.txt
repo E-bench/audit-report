@@ -1,0 +1,37 @@
+== align: 655 groups in the union
+   engine      groups    only     <=60s    <=600s   <=3600s  median_s  known/new
+   afl            145       2        29        65       113       896  84/61
+   afl-blind      210      16        30        65       132      2047  127/83
+   hfuzz          539     261        54       165       385      1777  359/180
+   libafl         252      17        28        67       142      3176  143/109
+   libfuzzer      294      57        27        72       192      2310  169/125
+   found by k engines: 1:353, 2:99, 3:43, 4:40, 5:120
+== fasta: 18 groups in the union
+   engine      groups    only     <=60s    <=600s   <=3600s  median_s  known/new
+   afl             18       0        10        14        18        43  1/17
+   afl-blind       18       0        11        14        18        27  1/17
+   hfuzz           18       0        18        18        18         2  1/17
+   libfuzzer       18       0        14        15        17        13  1/17
+   found by k engines: 4:18
+== fastq: 26 groups in the union
+   engine      groups    only     <=60s    <=600s   <=3600s  median_s  known/new
+   afl             16       0        12        16        16        37  4/12
+   afl-blind       17       1        14        16        16        15  4/13
+   hfuzz           25       8        14        17        25         9  4/21
+   libfuzzer       17       0        12        14        16         2  4/13
+   found by k engines: 1:9, 2:1, 4:16
+== gtf: 57 groups in the union
+   engine      groups    only     <=60s    <=600s   <=3600s  median_s  known/new
+   afl             49       1        13        35        42       177  3/46
+   afl-blind       44       0        18        37        42        86  3/41
+   hfuzz           45       3        33        38        42        18  1/44
+   libfuzzer       48       2         9        28        48       501  2/46
+   found by k engines: 1:6, 2:7, 3:10, 4:34
+== solo: 6115 groups in the union
+   engine      groups    only     <=60s    <=600s   <=3600s  median_s  known/new
+   afl             73       0         6        11        35      4489  24/49
+   afl-blind      212       4         7        21       120      3377  81/131
+   hfuzz         5792    4386        23       343      3659      2729  4774/1018
+   libafl         500      22        11        18       166      5198  343/157
+   libfuzzer     1634     294         9       101       557      4805  1048/586
+   found by k engines: 1:4706, 2:925, 3:337, 4:91, 5:56

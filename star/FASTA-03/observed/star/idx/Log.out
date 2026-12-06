@@ -1,0 +1,62 @@
+STAR version=2.7.11b
+STAR compilation time,server,dir=2026-11-14T16:37:56-05:00 node1923.oscar.ccv.brown.edu:/oscar/scratch/zli532/star_rustar_fuzz/build/star_ref
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode genomeGenerate --runThreadN 1 --genomeSAindexNbases 4 --genomeFastaFiles raw.fa --genomeDir out/star/idx --outFileNamePrefix out/star/
+##### Initial USER parameters from Command Line:
+outFileNamePrefix                 out/star/
+###### All USER parameters from Command Line:
+runMode                       genomeGenerate        ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+genomeSAindexNbases           4     ~RE-DEFINED
+genomeFastaFiles              raw.fa        ~RE-DEFINED
+genomeDir                     out/star/idx     ~RE-DEFINED
+outFileNamePrefix             out/star/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           genomeGenerate   
+runThreadN                        1
+genomeDir                         out/star/idx
+genomeFastaFiles                  raw.fa   
+genomeSAindexNbases               4
+outFileNamePrefix                 out/star/
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode genomeGenerate      --runThreadN 1   --genomeDir out/star/idx   --genomeFastaFiles raw.fa      --genomeSAindexNbases 4   --outFileNamePrefix out/star/
+----------------------------------------
+
+Number of fastq files for each mate = 1
+ParametersSolo: --soloCellFilterType CellRanger2.2 filtering parameters:  3000 0.99 10
+Finished loading and checking parameters
+--genomeDir directory exists and will be overwritten: out/star/idx/
+Nov 17 21:28:33 ... starting to generate Genome files
+raw.fa : chr # 0  "" chrStart: 0
+Chromosome sequence lengths: 
+	1
+Genome sequence total length = 1
+Genome size with padding = 262144
+!!!!! WARNING: --genomeSAindexNbases 4 is too large for the genome size=1, which may cause seg-fault at the mapping step. Re-run genome generation with recommended --genomeSAindexNbases -1
+Estimated genome size with padding and SJs: total=genome+SJ=201262144 = 262144 + 201000000
+GstrandBit=32
+Number of SA indices: 2
+Nov 17 21:28:33 ... starting to sort Suffix Array. This may take a long time...
+Number of chunks: 1;   chunks size limit: 18599685304 bytes
+Nov 17 21:28:33 ... sorting Suffix Array chunks and saving them to disk...
+Writing 16 bytes into out/star/idx//SA_0 ; empty space on disk = 499751628800 bytes ... done
+Nov 17 21:28:33 ... loading chunks from disk, packing SA...
+Nov 17 21:28:33 ... finished generating suffix array
+Nov 17 21:28:33 ... generating Suffix Array index
+Nov 17 21:28:33 ... completed Suffix Array index
+Nov 17 21:28:33 ... writing Genome to disk ...
+Writing 262144 bytes into out/star/idx//Genome ; empty space on disk = 499751624704 bytes ... done
+SA size in bytes: 12
+Nov 17 21:28:33 ... writing Suffix Array to disk ...
+Writing 12 bytes into out/star/idx//SA ; empty space on disk = 499751362560 bytes ... done
+Nov 17 21:28:33 ... writing SAindex to disk
+Writing 8 bytes into out/star/idx//SAindex ; empty space on disk = 499751358464 bytes ... done
+Writing 40 bytes into out/star/idx//SAindex ; empty space on disk = 499751358464 bytes ... done
+Writing 1491 bytes into out/star/idx//SAindex ; empty space on disk = 499751358464 bytes ... done
+Nov 17 21:28:33 ..... finished successfully
+DONE: Genome generation, EXITING

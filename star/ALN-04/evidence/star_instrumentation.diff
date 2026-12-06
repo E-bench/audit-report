@@ -1,0 +1,92 @@
+--- a/source/ReadAlign_assignAlignToWindow.cpp	2026-11-14 14:19:52
++++ b/source/ReadAlign_assignAlignToWindow.cpp	2026-11-14 20:05:01
+@@ -75,6 +75,7 @@
+ 
+         if (WALrec[iW]==Lread+1) {//this could happen if there are too many anchors
+             mapMarker=MARKER_TOO_MANY_ANCHORS_PER_WINDOW;
++            if (getenv("STAR_DBG")) cerr << "DBG TOO_MANY_ANCHORS win=" << iW << " new r=" << aRstart << " len=" << aLength << " g=" << a1 << " anchor=" << aAnchor << " nrep=" << aNrep << "\n";
+             nW=0;
+             return;
+         };
+--- a/source/ReadAlign_mappedFilter.cpp	2026-11-14 14:19:52
++++ b/source/ReadAlign_mappedFilter.cpp	2026-11-14 20:05:01
+@@ -17,5 +17,6 @@
+         unmapType=3;
+     };
+ 
++    if (getenv("STAR_DBG")) cerr << "DBG FILTER unmapType=" << unmapType << " nW=" << nW << " nTr=" << nTr << " best score=" << trBest->maxScore << " nMatch=" << trBest->nMatch << " nMM=" << trBest->nMM << " rLength=" << trBest->rLength << " Lread=" << Lread << " mapMarker=" << mapMarker << "\n";
+     return;
+ };
+\ No newline at end of file
+--- a/source/ReadAlign_multMapSelect.cpp	2026-11-14 14:19:52
++++ b/source/ReadAlign_multMapSelect.cpp	2026-11-14 20:05:01
+@@ -91,5 +91,7 @@
+         };
+     };
+     
+-    //TODO re-point trBest to the primary one. This should not make a difference in the output
++    if (getenv("STAR_DBG")) {
++        for (uint iTr=0; iTr<nTr; iTr++) cerr << "DBG MULT " << iTr << " chr=" << trMult[iTr]->Chr << " str=" << trMult[iTr]->Str << " g=" << trMult[iTr]->gStart << " score=" << trMult[iTr]->maxScore << " gLen=" << trMult[iTr]->gLength << " nEx=" << trMult[iTr]->nExons << " primary=" << trMult[iTr]->primaryFlag << " isBest=" << (trMult[iTr]==trBest) << "\n";
++    };
+ };
+--- a/source/ReadAlign_stitchPieces.cpp	2026-11-14 14:19:52
++++ b/source/ReadAlign_stitchPieces.cpp	2026-11-14 20:05:01
+@@ -261,6 +261,15 @@
+         nW=0;
+         return;
+     #endif
++    static int starDbg = getenv("STAR_DBG") ? 1 : 0;
++    if (starDbg) {
++        cerr << "DBG READ " << readName << " Lread=" << Lread << " nP=" << nP << " nW=" << nW << " nWall=" << nWall << " mapMarker=" << mapMarker << "\n";
++        for (uint iP=0;iP<nP;iP++) cerr << "DBG PC " << iP << " r=" << PC[iP][PC_rStart] << " len=" << PC[iP][PC_Length] << " dir=" << PC[iP][PC_Dir] << " nrep=" << PC[iP][PC_Nrep] << " frag=" << PC[iP][PC_iFrag] << " sa=" << PC[iP][PC_SAstart] << "\n";
++        for (uint iW=0;iW<nWall;iW++) {
++            cerr << "DBG WIN " << iW << " chr=" << WC[iW][WC_Chr] << " str=" << WC[iW][WC_Str] << " bins=" << WC[iW][WC_gStart] << "-" << WC[iW][WC_gEnd] << " nWA=" << nWA[iW] << " WALrec=" << WALrec[iW] << "\n";
++            for (uint ia=0; ia<nWA[iW]; ia++) cerr << "DBG   WA " << ia << " r=" << WA[iW][ia][WA_rStart] << " len=" << WA[iW][ia][WA_Length] << " g=" << WA[iW][ia][WA_gStart] << " nrep=" << WA[iW][ia][WA_Nrep] << " anchor=" << WA[iW][ia][WA_Anchor] << " frag=" << WA[iW][ia][WA_iFrag] << " sjA=" << (long long) WA[iW][ia][WA_sjA] << "\n";
++        };
++    };
+     //generate transcript for each window, choose the best
+     trBest =trInit; //initialize next/best
+     uint iW1=0;//index of non-empty windows
+@@ -321,6 +330,7 @@
+         stitchWindowAligns(0, nWA[iW], 0, WAincl, 0, 0, trA, Lread, WA[iW], R[trA.roStr==0 ? 0:2], mapGen, P, trAll[iW1], nWinTr+iW1, this);
+     #endif
+ 
++        if (starDbg) cerr << "DBG WINDONE " << iW << " nWinTr=" << nWinTr[iW1] << "\n";
+         if (nWinTr[iW1]==0) {
+             continue;
+         };
+--- a/source/stitchWindowAligns.cpp	2026-11-14 14:19:52
++++ b/source/stitchWindowAligns.cpp	2026-11-14 20:05:01
+@@ -241,6 +241,12 @@
+ 
+         trA.maxScore=Score;
+ 
++        static int starDbg = getenv("STAR_DBG") ? 1 : 0;
++        if (starDbg) {
++            cerr << "DBG   FIN score=" << Score << " gLen=" << trA.gLength << " nMM=" << trA.nMM << " win0=" << wTr[0]->maxScore << " ex=";
++            for (uint iex=0;iex<trA.nExons;iex++) cerr << "[" << trA.exons[iex][EX_R] << "," << trA.exons[iex][EX_G] << "," << trA.exons[iex][EX_L] << "]" << (iex+1<trA.nExons ? (int) trA.canonSJ[iex] : 0) << " ";
++            cerr << "\n";
++        };
+         // transcript has been finalized, compare the score and record
+         if (       Score+P.outFilterMultimapScoreRange >= wTr[0]->maxScore \
+                 || ( trA.iFrag>=0 && Score+P.outFilterMultimapScoreRange >= RA->maxScoreMate[trA.iFrag] ) \
+@@ -272,9 +278,11 @@
+                 uint uOld=wTr[iTr]->mappedLength-nOverlap;
+ 
+                 if (uNew==0 && Score < wTr[iTr]->maxScore) {//new transript is a subset of the old ones
++                    if (starDbg) cerr << "DBG     SUBSET_OF " << iTr << "\n";
+                     break;
+                 } else if (uOld==0) {//old transcript is a subset of the new one, remove old transcript
+                     Transcript *pTr=wTr[iTr];
++                    if (starDbg) cerr << "DBG     REMOVE_OLD " << iTr << "\n";
+                     for  (uint ii=iTr+1;ii<*nWinTr;ii++) wTr[ii-1]=wTr[ii]; //shift transcripts
+                     (*nWinTr)--;
+                     wTr[*nWinTr]=pTr;
+@@ -295,6 +303,7 @@
+                 };
+                 wTr[iTr]=pTr; //the new transcript pointer is now at *nWinTr+1, move it into the iTr
+                 *(wTr[iTr])=trA;
++                if (starDbg) cerr << "DBG     REC at=" << iTr << " n=" << *nWinTr << "\n";
+                 if (*nWinTr<P.alignTranscriptsPerWindowNmax) {
+                     (*nWinTr)++; //increment number of transcripts per window;
+                 } else {

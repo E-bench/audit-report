@@ -1,0 +1,32 @@
+diff --git a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs
++++ b/src/solo/count.rs
+@@ -1033,14 +1111,24 @@
+                          nnz: &mut [usize]|
+          -> Result<(), Error> {
+             let mols = cell_molecules(cb, mptr);
++            // STAR writes one entry for every gene with a unique count and
++            // for every gene of a multi-gene molecule, whatever its value: a
++            // gene that gets a share of 0 (PropUnique, EM) is written as 0
++            // (`SoloFeature_outputResults.cpp:181-223`). A gene with unique
++            // counts only is written as the integer count.
++            let multi_genes: std::collections::HashSet<u32> =
++                mols.iter().flatten().copied().collect();
+             for (k, &m) in methods.iter().enumerate() {
+                 let counts = distribute_multi(m, u, &mols);
+-                let mut entries: Vec<(u32, f64)> =
+-                    counts.into_iter().filter(|&(_, v)| v > 1e-9).collect();
++                let mut entries: Vec<(u32, f64)> = counts.into_iter().collect();
+                 entries.sort_unstable_by_key(|&(g, _)| g);
+                 for (g, v) in entries {
+-                    writeln!(writers[k], "{} {} {}", g + 1, cb + 1, fmt_real(v))
+-                        .map_err(|e| Error::io(e, dir))?;
++                    if multi_genes.contains(&g) {
++                        writeln!(writers[k], "{} {} {}", g + 1, cb + 1, fmt_real(v))
++                    } else {
++                        writeln!(writers[k], "{} {} {}", g + 1, cb + 1, v as u64)
++                    }
++                    .map_err(|e| Error::io(e, dir))?;
+                     nnz[k] += 1;
+                 }
+             }

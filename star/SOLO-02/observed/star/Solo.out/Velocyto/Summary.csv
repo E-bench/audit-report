@@ -1,0 +1,9 @@
+Number of Reads,3
+Reads With Valid Barcodes,1
+Sequencing Saturation,-inf
+Q30 Bases in CB+UMI,1
+Q30 Bases in RNA read,1
+Reads Mapped to Genome: Unique+Multiple,1
+Reads Mapped to Genome: Unique,0.666667
+Reads Mapped to Velocyto: Unique+Multiple Velocyto,NoMulti
+Reads Mapped to Velocyto: Unique Velocyto,0

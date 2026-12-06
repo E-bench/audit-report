@@ -1,0 +1,32 @@
+diff -ru a/src/junction/sjdb_insert.rs b/src/junction/sjdb_insert.rs
+--- a/src/junction/sjdb_insert.rs	2026-11-14 22:43:57
++++ b/src/junction/sjdb_insert.rs	2026-11-14 22:43:57
+@@ -527,20 +527,22 @@
+     let mut gsj = vec![GSJ_SPACING; junctions.len() * sjdb_length];
+ 
+     for (i, pj) in junctions.iter().enumerate() {
+-        let donor_start = pj
+-            .original_start()
+-            .checked_sub(overhang as u64)
+-            .ok_or_else(|| sjdb_bounds_err(pj, overhang, "donor underflows"))?;
++        // STAR (sjdbPrepare.cpp:205-211) copies G[sjdbStart-sjdbOverhang ..]; for a
++        // junction closer than sjdbOverhang to the start of the genome that
++        // reads the padding in front of G, which holds GENOME_spacingChar.
++        let start = pj.original_start();
++        let pad = (overhang as u64).saturating_sub(start) as usize;
++        let donor_start = start.saturating_sub(overhang as u64);
+         let acceptor_start = pj.original_end() + 1;
+ 
+         let d0 = donor_start as usize;
+         let a0 = acceptor_start as usize;
+-        if d0 + overhang > forward.len() || a0 + overhang > forward.len() {
++        if d0 + overhang - pad > forward.len() || a0 + overhang > forward.len() {
+             return Err(sjdb_bounds_err(pj, overhang, "flank overruns genome"));
+         }
+ 
+         let base = i * sjdb_length;
+-        gsj[base..base + overhang].copy_from_slice(&forward[d0..d0 + overhang]);
++        gsj[base + pad..base + overhang].copy_from_slice(&forward[d0..d0 + overhang - pad]);
+         gsj[base + overhang..base + 2 * overhang].copy_from_slice(&forward[a0..a0 + overhang]);
+         // base + 2*overhang = trailing spacer, already initialized.
+     }

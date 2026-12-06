@@ -1,0 +1,47 @@
+[2026-11-18T02:28:37Z INFO  rustar_aligner] rustar-aligner 0.2.0
+[2026-11-18T02:28:37Z INFO  rustar_aligner] 32fbbc1 - linux/x86-64 (baseline) - built 2026-11-14T21:20:29Z
+[2026-11-18T02:28:37Z INFO  rustar_aligner] CPU: AVX2 SSE4.2 POPCNT detected
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Use the x86-64-v3 build for better performance.
+[2026-11-18T02:28:37Z INFO  rustar_aligner] runMode: alignReads
+[2026-11-18T02:28:37Z INFO  rustar_aligner] runThreadN: 1
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Starting read alignment...
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Using single-threaded mode
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Loading genome index from out/rustar/idx
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loading genome from out/rustar/idx...
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Genome version is compatible with current STAR
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loaded genome: 20 chromosomes, 21272 bytes
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loaded suffix array: 15068 entries
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loaded SA index: nbases=5, 1364 indices
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loaded sjdbInfo.txt: 8 junctions, sjdbOverhang=49
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loaded 8 annotated junctions from index sjdbInfo.txt
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loading transcriptome index files from out/rustar/idx
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Transcriptome index ready: 8 transcripts, 8 genes
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Loaded 20 chromosomes, 21272 bases
+[2026-11-18T02:28:37Z INFO  rustar_aligner::params] alignIntronMax=alignMatesGapMax=0, max intron ~= (2^winBinNbits)*winAnchorDistNbins=589824
+[2026-11-18T02:28:37Z INFO  rustar_aligner] STARsolo: soloType=CB_UMI_Simple — building barcode + gene context
+[2026-11-18T02:28:37Z INFO  rustar_aligner::solo] STARsolo: loading cell-barcode whitelist from whitelist.txt
+[2026-11-18T02:28:37Z INFO  rustar_aligner::solo] STARsolo: 12 whitelist barcodes loaded
+[2026-11-18T02:28:37Z INFO  rustar_aligner::quant] gene model: loaded from the genome index (out/rustar/idx/geneInfo.tab et al.)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::solo] STARsolo: 8 genes loaded
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Running single-pass alignment
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Writing SAM to out/rustar/Aligned.out.sam
+[2026-11-18T02:28:37Z INFO  rustar_aligner] STARsolo: cDNA reads from cdna.fq, barcode reads from barcode.fq
+[2026-11-18T02:28:37Z INFO  rustar_aligner] STARsolo: aligning cDNA reads and quantifying barcodes...
+[2026-11-18T02:28:37Z INFO  rustar_aligner] STARsolo: processed 3 reads...
+[2026-11-18T02:28:37Z INFO  rustar_aligner] STARsolo barcode stats: noNoAdapter=0 noNoUMI=0 noNoCB=0 noNinCB=0 noNinUMI=0 noUMIhomopolymer=0 noNoWLmatch=0 noTooManyMM=0 noTooManyWLmatches=0 yesWLmatchExact=3 yesOneWLmatchWithMM=0 yesMultWLmatchWithMM=0
+[2026-11-18T02:28:37Z INFO  rustar_aligner] STARsolo Gene: collected 2 resolved (CB,UMI,gene) records (0 deferred 1MM_multi)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::solo::count] STARsolo: wrote Gene/raw matrix (8 genes × 12 barcodes, 1 entries)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::solo::count] STARsolo: wrote Gene/filtered matrix (1 cells, 1 entries)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::solo::count] STARsolo: wrote Gene/Summary.csv
+[2026-11-18T02:28:37Z INFO  rustar_aligner::solo::count] STARsolo: wrote Velocyto/raw matrices (1 entries each)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::solo::count] STARsolo: wrote Velocyto/filtered matrices (1 cells, 1 entries each)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::stats] === Alignment Summary ===
+[2026-11-18T02:28:37Z INFO  rustar_aligner::stats] Number of input reads: 3
+[2026-11-18T02:28:37Z INFO  rustar_aligner::stats] Uniquely mapped reads: 2 (66.67%)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::stats] Multi-mapped reads: 1 (33.33%)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::stats] Unmapped reads: 0 (0.00%)
+[2026-11-18T02:28:37Z INFO  rustar_aligner::stats] Total mapped: 3 (100.00%)
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Wrote out/rustar/Log.final.out
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Wrote out/rustar/Log.out
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Wrote out/rustar/Log.progress.out
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Alignment complete!

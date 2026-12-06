@@ -1,0 +1,87 @@
+{
+ "id": "GTF-02",
+ "title": "Empty TAB column in an exon line: STAR's whitespace tokenizer shifts every following column",
+ "area": "input file: gtf",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "STAR (silently shifts the columns of a line with an empty field; such a line is malformed GTF, which asks for '.'); rustar reads the columns as written",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387728",
+ "other_bugs_in_input": [
+  "GTF-05"
+ ],
+ "difference": "differs: `idx/exonGeTrInfo.tab` differs; `idx/geneInfo.tab` differs; `idx/sjdbInfo.txt` differs; `idx/sjdbList.fromGTF.out.tab` differs; `idx/sjdbList.out.tab` differs; 1 more files",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [
+   "GTF-01",
+   "GTF-03",
+   "GTF-04",
+   "GTF-05",
+   "GTF-06",
+   "GTF-07",
+   "GTF-08",
+   "GTF-09",
+   "GTF-10",
+   "GTF-11",
+   "GTF-12",
+   "GTF-13",
+   "GTF-14",
+   "GTF-15",
+   "GTF-16"
+  ],
+  "removed_by_other_fixes": [
+   "GTF-01",
+   "GTF-03",
+   "GTF-04",
+   "GTF-05",
+   "GTF-06",
+   "GTF-07",
+   "GTF-08",
+   "GTF-09",
+   "GTF-10",
+   "GTF-11",
+   "GTF-12",
+   "GTF-13",
+   "GTF-14",
+   "GTF-16"
+  ]
+ },
+ "distinct_bug": "GTF-01",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `idx/exonGeTrInfo.tab` differs; `idx/geneInfo.tab` differs; `idx/sjdbInfo.txt` differs; `idx/sjdbList.fromGTF.out.tab` differs; `idx/sjdbList.out.tab` differs; 1 more files",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

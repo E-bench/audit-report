@@ -1,0 +1,83 @@
+STAR version=2.7.11b
+STAR compilation time,server,dir=2026-11-14T16:37:56-05:00 node1923.oscar.ccv.brown.edu:/oscar/scratch/zli532/star_rustar_fuzz/build/star_ref
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --genomeDir out/star/idx --outFileNamePrefix out/star/
+##### Initial USER parameters from Command Line:
+outFileNamePrefix                 out/star/
+###### All USER parameters from Command Line:
+runMode                       alignReads        ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+outSAMtype                    SAM        ~RE-DEFINED
+readFilesIn                   reads_1.fq        ~RE-DEFINED
+genomeDir                     out/star/idx     ~RE-DEFINED
+outFileNamePrefix             out/star/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           alignReads   
+runThreadN                        1
+genomeDir                         out/star/idx
+readFilesIn                       reads_1.fq   
+outFileNamePrefix                 out/star/
+outSAMtype                        SAM   
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode alignReads      --runThreadN 1   --genomeDir out/star/idx   --readFilesIn reads_1.fq      --outFileNamePrefix out/star/   --outSAMtype SAM   
+----------------------------------------
+
+Number of fastq files for each mate = 1
+ParametersSolo: --soloCellFilterType CellRanger2.2 filtering parameters:  3000 0.99 10
+Finished loading and checking parameters
+Reading genome generation parameters:
+### /users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode genomeGenerate      --runThreadN 1   --genomeDir out/star/idx   --genomeFastaFiles genome.fa      --genomeSAindexNbases 6   --outFileNamePrefix out/star/idx_   --sjdbGTFfile annotation.gtf   --sjdbOverhang 49
+### GstrandBit=32
+versionGenome                 2.7.4a     ~RE-DEFINED
+genomeType                    Full     ~RE-DEFINED
+genomeFastaFiles              genome.fa        ~RE-DEFINED
+genomeSAindexNbases           6     ~RE-DEFINED
+genomeChrBinNbits             18     ~RE-DEFINED
+genomeSAsparseD               1     ~RE-DEFINED
+genomeTransformType           None     ~RE-DEFINED
+genomeTransformVCF            -     ~RE-DEFINED
+sjdbOverhang                  49     ~RE-DEFINED
+sjdbFileChrStartEnd           -        ~RE-DEFINED
+sjdbGTFfile                   annotation.gtf     ~RE-DEFINED
+sjdbGTFchrPrefix              -     ~RE-DEFINED
+sjdbGTFfeatureExon            exon     ~RE-DEFINED
+sjdbGTFtagExonParentTranscripttranscript_id     ~RE-DEFINED
+sjdbGTFtagExonParentGene      gene_id     ~RE-DEFINED
+sjdbInsertSave                Basic     ~RE-DEFINED
+genomeFileSizes               527357   287829        ~RE-DEFINED
+Genome version is compatible with current STAR
+Number of real (reference) chromosomes= 2
+1	chr1	26000	0
+2	chr2	6000	262144
+--sjdbOverhang = 49 taken from the generated genome
+Started loading the genome: Tue Nov 17 21:28:28 2026
+
+Genome: size given as a parameter = 527357
+SA: size given as a parameter = 287829
+SAindex: size given as a parameter = 1
+Read from SAindex: pGe.gSAindexNbases=6  nSAi=5460
+nGenome=527357;  nSAbyte=287829
+GstrandBit=32   SA number of indices=69776
+Shared memory is not used for genomes. Allocated a private copy of the genome.
+Genome file size: 527357 bytes; state: good=1 eof=0 fail=0 bad=0
+Loading Genome ... done! state: good=1 eof=0 fail=0 bad=0; loaded 527357 bytes
+SA file size: 287829 bytes; state: good=1 eof=0 fail=0 bad=0
+Loading SA ... done! state: good=1 eof=0 fail=0 bad=0; loaded 287829 bytes
+Loading SAindex ... done: 23955 bytes
+Finished loading the genome: Tue Nov 17 21:28:28 2026
+
+Processing splice junctions database sjdbN=31,   pGe.sjdbOverhang=49 
+alignIntronMax=alignMatesGapMax=0, the max intron size will be approximately determined by (2^winBinNbits)*winAnchorDistNbins=589824
+Thread #0 end of input stream, nextChar=-1
+Completed: thread #0
+Nov 17 21:28:28 ..... finished mapping
+RAM after mapping:
+VmPeak:	  160036 kB; VmSize:	  160036 kB; VmHWM:	  105332 kB; VmRSS:	  105332 kB; 
+RAM after freeing genome index memory:
+VmPeak:	  160036 kB; VmSize:	  159236 kB; VmHWM:	  105332 kB; VmRSS:	  104864 kB; 
+ALL DONE!

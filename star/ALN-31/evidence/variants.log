@@ -1,0 +1,1189 @@
+=========== RC-A9 outFilterMultimapNmax
+#### c048209  [rustar_ref]  --outFilterMultimapNmax 0
+star exit=0 rustar exit=0 
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+<  Number of reads mapped to too many loci |	1
+<  % of reads mapped to too many loci |	100.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+#### c048209  [rustar_stats0]  --outFilterMultimapNmax 0
+star exit=0 rustar exit=0 
+#### c048209  [rustar_ref]  --outFilterMultimapNmax 1
+star exit=0 rustar exit=0 
+#### c048209  [rustar_stats0]  --outFilterMultimapNmax 1
+star exit=0 rustar exit=0 
+=========== RC-A5 alignMatesGapMax (pair span 119, gap < 0)
+#### c141499  [rustar_ref]  --alignMatesGapMax 1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	219.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+#### c141499  [rustar_ref]  --alignMatesGapMax 100
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+rustar:
+r0	81	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	161	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+#### c141499  [rustar_ref]  --alignMatesGapMax 118
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+rustar:
+r0	81	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	161	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+#### c141499  [rustar_ref]  --alignMatesGapMax 119
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+rustar:
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+#### c141499  [rustar_ref]  --alignMatesGapMax 120
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+rustar:
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+#### c141499  [rustar_f1]  --alignMatesGapMax 1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+rustar:
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+#### c141499  [rustar_f1]  --alignMatesGapMax 118
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+rustar:
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+=========== RC-A12 outSAMmultNmax
+#### c341450  [rustar_ref]  --outSAMmultNmax 1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	chr1	23933	3	23S77M	*	0	0	NH:i:2	HI:i:1	AS:i:75	nM:i:0
+rustar:
+r0	0	chr1	23933	3	23S77M	*	0	0	NH:i:1	HI:i:1	AS:i:75	nM:i:0
+#### c341450  [rustar_ref]  --outSAMmultNmax 2
+star exit=0 rustar exit=0 
+#### c341450  [rustar_ref]  --outSAMmultNmax -1
+star exit=0 rustar exit=0 
+#### c324802  [rustar_y41]  --outSAMmultNmax 1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:5	HI:i:1	AS:i:7	nM:i:0
+rustar:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:1	HI:i:1	AS:i:7	nM:i:0
+#### c324802  [rustar_y41]  --outSAMmultNmax 2
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:5	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg11	201	0	4S8M	*	0	0	NH:i:5	HI:i:2	AS:i:7	nM:i:0
+rustar:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:2	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg11	201	0	4S8M	*	0	0	NH:i:2	HI:i:2	AS:i:7	nM:i:0
+#### c324802  [rustar_y41]  --outSAMmultNmax 3
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:5	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg11	201	0	4S8M	*	0	0	NH:i:5	HI:i:2	AS:i:7	nM:i:0
+r0	256	ctg16	17	0	7M5S	*	0	0	NH:i:5	HI:i:3	AS:i:6	nM:i:0
+rustar:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:3	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg11	201	0	4S8M	*	0	0	NH:i:3	HI:i:2	AS:i:7	nM:i:0
+r0	256	ctg16	17	0	7M5S	*	0	0	NH:i:3	HI:i:3	AS:i:6	nM:i:0
+#### c324802  [rustar_y41]  --outSAMmultNmax 5
+star exit=0 rustar exit=0 
+#### c324802  [rustar_y41]  --outSAMmultNmax -1
+star exit=0 rustar exit=0 
+=========== RC-A14 outSAMattrIHstart
+#### c338129  [rustar_ref]  --outSAMattrIHstart 0
+star exit=0 rustar exit=0 
+#### c338129  [rustar_ref]  --outSAMattrIHstart 2147483646
+star exit=0 rustar exit=0 
+#### c338129  [rustar_ref]  --outSAMattrIHstart 2147483647
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	chr1	3682	3	12M	*	0	0	NH:i:2	HI:i:2147483647	AS:i:11	nM:i:0
+r0	256	chr1	1397	3	6M709N6M	*	0	0	NH:i:2	HI:i:2147483648	AS:i:10	nM:i:0
+rustar:
+r0	0	chr1	3682	3	12M	*	0	0	NH:i:2	HI:i:2147483647	AS:i:11	nM:i:0
+r0	256	chr1	1397	3	6M709N6M	*	0	0	NH:i:2	HI:i:-2147483648	AS:i:10	nM:i:0
+#### c338129  [rustar_ref]  --outSAMattrIHstart 2147483648
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	chr1	3682	3	12M	*	0	0	NH:i:2	HI:i:2147483648	AS:i:11	nM:i:0
+r0	256	chr1	1397	3	6M709N6M	*	0	0	NH:i:2	HI:i:2147483649	AS:i:10	nM:i:0
+rustar:
+r0	0	chr1	3682	3	12M	*	0	0	NH:i:2	HI:i:-2147483648	AS:i:11	nM:i:0
+r0	256	chr1	1397	3	6M709N6M	*	0	0	NH:i:2	HI:i:-2147483647	AS:i:10	nM:i:0
+#### c338129  [rustar_ref]  --outSAMattrIHstart 4294967295
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	chr1	3682	3	12M	*	0	0	NH:i:2	HI:i:4294967295	AS:i:11	nM:i:0
+r0	256	chr1	1397	3	6M709N6M	*	0	0	NH:i:2	HI:i:4294967296	AS:i:10	nM:i:0
+rustar:
+r0	0	chr1	3682	3	12M	*	0	0	NH:i:2	HI:i:-1	AS:i:11	nM:i:0
+r0	256	chr1	1397	3	6M709N6M	*	0	0	NH:i:2	HI:i:0	AS:i:10	nM:i:0
+#### c338129  [rustar_y159]  --outSAMattrIHstart 2147483647
+star exit=0 rustar exit=0 
+#### c338129  [rustar_y159]  --outSAMattrIHstart 4294967295
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	chr1	3682	3	12M	*	0	0	NH:i:2	HI:i:4294967295	AS:i:11	nM:i:0
+r0	256	chr1	1397	3	6M709N6M	*	0	0	NH:i:2	HI:i:4294967296	AS:i:10	nM:i:0
+rustar:
+r0	0	chr1	3682	3	12M	*	0	0	NH:i:2	HI:i:4294967295	AS:i:11	nM:i:0
+r0	256	chr1	1397	3	6M709N6M	*	0	0	NH:i:2	HI:i:0	AS:i:10	nM:i:0
+=========== RC-A10 outFilterMultimapScoreRange
+#### c156125  [rustar_ref]  --outFilterMultimapScoreRange 1
+star exit=0 rustar exit=0 
+#### c156125  [rustar_ref]  --outFilterMultimapScoreRange 100
+star exit=0 rustar exit=0 
+#### c156125  [rustar_ref]  --outFilterMultimapScoreRange 137
+star exit=0 rustar exit=0 
+#### c156125  [rustar_ref]  --outFilterMultimapScoreRange 138
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	318	-59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+rustar:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:5	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:5	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:5	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:5	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:5	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:5	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:5	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:5	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:5	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:5	HI:i:5	AS:i:29	nM:i:0
+#### c156125  [rustar_ref]  --outFilterMultimapScoreRange 157
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	318	-59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+rustar:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	59	NH:i:6	HI:i:6	AS:i:-19	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	318	-59	NH:i:6	HI:i:6	AS:i:-19	nM:i:0
+#### c156125  [rustar_ref]  --outFilterMultimapScoreRange 158
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	318	-59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+rustar:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	59	NH:i:6	HI:i:6	AS:i:-19	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	318	-59	NH:i:6	HI:i:6	AS:i:-19	nM:i:0
+#### c156125  [rustar_ref]  --outFilterMultimapScoreRange 1000
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	318	-59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+rustar:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	59	NH:i:6	HI:i:6	AS:i:-19	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	318	-59	NH:i:6	HI:i:6	AS:i:-19	nM:i:0
+=========== RC-A6 alignWindowsPerReadNmax (y41 build, then winmax build)
+#### c344638  [rustar_y41]  --alignWindowsPerReadNmax 1
+star exit=101 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+rustar:
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+--- SJ.out.tab
+STAR:
+rustar:
+ctg18	112	231	2	2	1	1	0	9
+>  Number of input reads |	2
+>  Average input read length |	184
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	50.00%
+>  Average mapped length |	91.00
+>  Number of splices: Total |	1
+>  Number of splices: Annotated (sjdb) |	1
+>  Number of splices: GT/AG |	1
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	0.00%
+>  Deletion average length |	0.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c344638  [rustar_y41]  --alignWindowsPerReadNmax 2
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+--- SJ.out.tab
+STAR:
+ctg18	112	231	2	2	1	1	0	9
+rustar:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	50.00%
+<  Average mapped length |	91.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	158.50
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+<  Deletion rate per base |	0.00%
+<  Deletion average length |	0.00
+>  Deletion rate per base |	4.10%
+>  Deletion average length |	13.00
+<  Number of reads unmapped: too short |	1
+<  % of reads unmapped: too short |	50.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+#### c344638  [rustar_y41]  --alignWindowsPerReadNmax 3
+star exit=0 rustar exit=0 
+#### c344638  [rustar_y41]  --alignWindowsPerReadNmax 4
+star exit=139 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+--- SJ.out.tab
+STAR:
+rustar:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+>  Number of input reads |	2
+>  Average input read length |	184
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	158.50
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	4.10%
+>  Deletion average length |	13.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c344638  [rustar_y41]  --alignWindowsPerReadNmax 5
+star exit=139 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+--- SJ.out.tab
+STAR:
+rustar:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+>  Number of input reads |	2
+>  Average input read length |	184
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	158.50
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	4.10%
+>  Deletion average length |	13.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c344638  [rustar_y41]  --alignWindowsPerReadNmax 10
+star exit=139 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+--- SJ.out.tab
+STAR:
+rustar:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+>  Number of input reads |	2
+>  Average input read length |	184
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	158.50
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	4.10%
+>  Deletion average length |	13.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c344638  [rustar_winmax]  --alignWindowsPerReadNmax 1
+star exit=101 rustar exit=0 
+>  Number of input reads |	2
+>  Average input read length |	184
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	0.00%
+>  Deletion average length |	0.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	2
+>  % of reads unmapped: other |	100.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c344638  [rustar_winmax]  --alignWindowsPerReadNmax 2
+star exit=0 rustar exit=0 
+#### c344638  [rustar_winmax]  --alignWindowsPerReadNmax 3
+star exit=0 rustar exit=0 
+#### c344638  [rustar_winmax]  --alignWindowsPerReadNmax 4
+star exit=139 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+--- SJ.out.tab
+STAR:
+rustar:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+>  Number of input reads |	2
+>  Average input read length |	184
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	158.50
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	4.10%
+>  Deletion average length |	13.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c344638  [rustar_winmax]  --alignWindowsPerReadNmax 5
+star exit=139 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+--- SJ.out.tab
+STAR:
+rustar:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+>  Number of input reads |	2
+>  Average input read length |	184
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	158.50
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	4.10%
+>  Deletion average length |	13.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c344638  [rustar_winmax]  --alignWindowsPerReadNmax 10
+star exit=139 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+--- SJ.out.tab
+STAR:
+rustar:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+>  Number of input reads |	2
+>  Average input read length |	184
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	158.50
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	4.10%
+>  Deletion average length |	13.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c163032  [rustar_winmax]  --alignWindowsPerReadNmax 1
+star exit=101 rustar exit=0 
+>  Number of input reads |	2
+>  Average input read length |	100
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	0.00%
+>  Deletion average length |	0.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	2
+>  % of reads unmapped: other |	100.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c163032  [rustar_winmax]  --alignWindowsPerReadNmax 2
+star exit=0 rustar exit=0 
+#### c163032  [rustar_winmax]  --alignWindowsPerReadNmax 3
+star exit=0 rustar exit=0 
+#### c163032  [rustar_winmax]  --alignWindowsPerReadNmax 4
+star exit=139 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+rustar:
+r0	0	ctg4	24	255	88M120N6M6S	*	0	0	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+--- SJ.out.tab
+STAR:
+rustar:
+ctg4	112	231	1	1	1	1	0	6
+>  Number of input reads |	2
+>  Average input read length |	100
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	50.00%
+>  Average mapped length |	94.00
+>  Number of splices: Total |	1
+>  Number of splices: Annotated (sjdb) |	1
+>  Number of splices: GT/AG |	1
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	0.00%
+>  Deletion average length |	0.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c163032  [rustar_winmax]  --alignWindowsPerReadNmax 10
+star exit=0 rustar exit=0 
+#### c361086  [rustar_winmax]  --alignWindowsPerReadNmax 1
+star exit=139 rustar exit=0 
+>  Number of input reads |	1
+>  Average input read length |	100
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	0.00%
+>  Deletion average length |	0.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	1
+>  % of reads unmapped: other |	100.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c361086  [rustar_winmax]  --alignWindowsPerReadNmax 3
+star exit=0 rustar exit=0 
+#### c361086  [rustar_winmax]  --alignWindowsPerReadNmax 4
+star exit=0 rustar exit=0 
+#### c361086  [rustar_winmax]  --alignWindowsPerReadNmax 10
+star exit=0 rustar exit=0 
+#### c188700  [rustar_winmax]  --alignWindowsPerReadNmax 1
+star exit=139 rustar exit=0 
+>  Number of input reads |	1
+>  Average input read length |	200
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+>  Number of splices: GC/AG |	0
+>  Number of splices: AT/AC |	0
+>  Number of splices: Non-canonical |	0
+>  Deletion rate per base |	0.00%
+>  Deletion average length |	0.00
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+>  Number of reads mapped to too many loci |	0
+>  % of reads mapped to too many loci |	0.00%
+>  Number of reads unmapped: too many mismatches |	0
+>  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	1
+>  % of reads unmapped: other |	100.00%
+>  Number of chimeric reads |	0
+>  % of chimeric reads |	0.00%
+#### c188700  [rustar_winmax]  --alignWindowsPerReadNmax 2
+star exit=0 rustar exit=0 
+#### c188700  [rustar_winmax]  --alignWindowsPerReadNmax 3
+star exit=0 rustar exit=0 
+#### c188700  [rustar_winmax]  --alignWindowsPerReadNmax 10
+star exit=0 rustar exit=0 
+=========== RC-A2 alignEndsType values
+#### c154616  [rustar_ref]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	chr1	17530	255	100M	=	17680	250	NH:i:1	HI:i:1	AS:i:194	nM:i:2
+r0	147	chr1	17680	255	100M	=	17530	-250	NH:i:1	HI:i:1	AS:i:194	nM:i:2
+rustar:
+r0	99	chr1	17530	255	100M	=	17680	250	NH:i:1	HI:i:1	AS:i:195	nM:i:2
+r0	147	chr1	17680	255	100M	=	17530	-250	NH:i:1	HI:i:1	AS:i:195	nM:i:2
+#### c154616  [rustar_e2eh1]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+#### c154616  [rustar_ref]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	chr1	17530	255	100M	=	17680	250	NH:i:1	HI:i:1	AS:i:194	nM:i:2
+r0	147	chr1	17680	255	100M	=	17530	-250	NH:i:1	HI:i:1	AS:i:194	nM:i:2
+rustar:
+r0	99	chr1	17530	255	100M	=	17680	250	NH:i:1	HI:i:1	AS:i:195	nM:i:2
+r0	147	chr1	17680	255	100M	=	17530	-250	NH:i:1	HI:i:1	AS:i:195	nM:i:2
+#### c154616  [rustar_e2eh1]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+#### c154616  [rustar_ref]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+#### c154616  [rustar_e2eh1]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+#### c156471  [rustar_ref]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg19	449	3	6M1I93M	=	576	152	NH:i:2	HI:i:1	AS:i:118	nM:i:0
+r0	147	ctg19	576	3	25M	=	449	-152	NH:i:2	HI:i:1	AS:i:118	nM:i:0
+r0	355	ctg19	448	3	100M	=	576	153	NH:i:2	HI:i:2	AS:i:117	nM:i:3
+r0	403	ctg19	576	3	25M	=	448	-153	NH:i:2	HI:i:2	AS:i:117	nM:i:3
+rustar:
+r0	355	ctg19	448	3	100M	=	576	153	NH:i:2	HI:i:1	AS:i:118	nM:i:3
+r0	403	ctg19	576	3	25M	=	448	-153	NH:i:2	HI:i:1	AS:i:118	nM:i:3
+r0	99	ctg19	449	3	6M1I93M	=	576	152	NH:i:2	HI:i:2	AS:i:118	nM:i:0
+r0	147	ctg19	576	3	25M	=	449	-152	NH:i:2	HI:i:2	AS:i:118	nM:i:0
+#### c156471  [rustar_e2eh1]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+#### c156471  [rustar_ref]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg19	449	3	6M1I93M	=	576	152	NH:i:2	HI:i:1	AS:i:118	nM:i:0
+r0	147	ctg19	576	3	25M	=	449	-152	NH:i:2	HI:i:1	AS:i:118	nM:i:0
+r0	355	ctg19	448	3	100M	=	576	153	NH:i:2	HI:i:2	AS:i:117	nM:i:3
+r0	403	ctg19	576	3	25M	=	448	-153	NH:i:2	HI:i:2	AS:i:117	nM:i:3
+rustar:
+r0	355	ctg19	448	3	100M	=	576	153	NH:i:2	HI:i:1	AS:i:118	nM:i:3
+r0	403	ctg19	576	3	25M	=	448	-153	NH:i:2	HI:i:1	AS:i:118	nM:i:3
+r0	99	ctg19	449	3	6M1I93M	=	576	152	NH:i:2	HI:i:2	AS:i:118	nM:i:0
+r0	147	ctg19	576	3	25M	=	449	-152	NH:i:2	HI:i:2	AS:i:118	nM:i:0
+#### c156471  [rustar_e2eh1]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+#### c156471  [rustar_ref]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+#### c156471  [rustar_e2eh1]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+#### c160980  [rustar_ref]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+rustar:
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	69	*	0	0	*	chr2	4437	0	NH:i:0	HI:i:0	AS:i:154	nM:i:0	uT:A:4
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+#### c160980  [rustar_e2eh1]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+rustar:
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	69	*	0	0	*	chr2	4437	0	NH:i:0	HI:i:0	AS:i:154	nM:i:0	uT:A:4
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+#### c160980  [rustar_ref]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	10154	255	8M11908N30M113N62M	=	22325	12688	NH:i:1	HI:i:1	AS:i:191	nM:i:1
+r0	83	chr1	22325	255	11M417N89M	=	10154	-12688	NH:i:1	HI:i:1	AS:i:191	nM:i:1
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+rustar:
+r0	83	chr1	22325	255	11M417N89M	=	22062	-780	NH:i:1	HI:i:1	AS:i:194	nM:i:7
+r0	163	chr1	22062	255	38M113N62M	=	22325	780	NH:i:1	HI:i:1	AS:i:194	nM:i:7
+r1	69	*	0	0	*	chr2	4437	0	NH:i:0	HI:i:0	AS:i:154	nM:i:0	uT:A:4
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+--- SJ.out.tab
+STAR:
+chr1	22100	22212	2	2	1	1	0	30
+chr1	22336	22752	2	2	1	1	0	11
+chr2	4523	5177	2	2	1	1	0	68
+rustar:
+chr1	22100	22212	2	2	1	1	0	38
+chr1	22336	22752	2	2	1	1	0	11
+chr2	4523	5177	2	2	1	1	0	68
+<  Number of splices: Total |	4
+>  Number of splices: Total |	3
+<  Number of splices: Non-canonical |	1
+>  Number of splices: Non-canonical |	0
+#### c160980  [rustar_e2eh1]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	10154	255	8M11908N30M113N62M	=	22325	12688	NH:i:1	HI:i:1	AS:i:191	nM:i:1
+r0	83	chr1	22325	255	11M417N89M	=	10154	-12688	NH:i:1	HI:i:1	AS:i:191	nM:i:1
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+rustar:
+r0	83	chr1	22325	255	11M417N89M	=	10154	-12688	NH:i:1	HI:i:1	AS:i:191	nM:i:1
+r0	163	chr1	10154	255	8M11908N30M113N62M	=	22325	12688	NH:i:1	HI:i:1	AS:i:191	nM:i:1
+r1	69	*	0	0	*	chr2	4437	0	NH:i:0	HI:i:0	AS:i:154	nM:i:0	uT:A:4
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+#### c160980  [rustar_ref]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+rustar:
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	69	*	0	0	*	chr2	4437	0	NH:i:0	HI:i:0	AS:i:154	nM:i:0	uT:A:4
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+#### c160980  [rustar_e2eh1]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+rustar:
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	69	*	0	0	*	chr2	4437	0	NH:i:0	HI:i:0	AS:i:154	nM:i:0	uT:A:4
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+#### c161220  [rustar_ref]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22258	255	78M417N22M	=	22266	654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+r1	147	chr1	22266	255	8S70M417N159M	=	22258	-654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+rustar:
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22258	255	78M417N22M	=	22266	654	NH:i:1	HI:i:1	AS:i:323	nM:i:8
+r1	147	chr1	22266	255	8S70M417N159M	=	22258	-654	NH:i:1	HI:i:1	AS:i:323	nM:i:8
+#### c161220  [rustar_e2eh1]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22258	255	78M417N22M	=	22266	654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+r1	147	chr1	22266	255	8S70M417N159M	=	22258	-654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+rustar:
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22258	255	78M417N22M	=	22266	654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+r1	147	chr1	22266	255	8S70M417N159M	=	22258	-654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+#### c161220  [rustar_ref]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22062	3	38M113N62M	=	22255	215	NH:i:2	HI:i:1	AS:i:102	nM:i:10
+r0	83	chr1	22255	3	22M	=	22062	-215	NH:i:2	HI:i:1	AS:i:102	nM:i:10
+r0	419	chr1	18575	3	25M3487N13M113N62M	=	22255	3702	NH:i:2	HI:i:2	AS:i:101	nM:i:10
+r0	339	chr1	22255	3	22M	=	18575	-3702	NH:i:2	HI:i:2	AS:i:101	nM:i:10
+r1	99	chr1	22258	255	78M417N22M	=	22266	654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+r1	147	chr1	22266	255	8S70M417N159M	=	22258	-654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+rustar:
+r0	83	chr1	22255	255	22M	=	22062	-215	NH:i:1	HI:i:1	AS:i:107	nM:i:10
+r0	163	chr1	22062	255	38M113N62M	=	22255	215	NH:i:1	HI:i:1	AS:i:107	nM:i:10
+r1	99	chr1	22258	255	78M417N22M	=	22266	654	NH:i:1	HI:i:1	AS:i:323	nM:i:8
+r1	147	chr1	22266	255	8S70M417N159M	=	22258	-654	NH:i:1	HI:i:1	AS:i:323	nM:i:8
+--- SJ.out.tab
+STAR:
+chr1	18600	22086	2	2	0	0	1	13
+chr1	22100	22212	2	2	1	0	1	38
+chr1	22336	22752	2	2	1	1	0	70
+rustar:
+chr1	22100	22212	2	2	1	1	0	38
+chr1	22336	22752	2	2	1	1	0	70
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	50.00%
+<  Average mapped length |	329.00
+<  Number of splices: Total |	2
+<  Number of splices: Annotated (sjdb) |	2
+<  Number of splices: GT/AG |	2
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	225.50
+>  Number of splices: Total |	3
+>  Number of splices: Annotated (sjdb) |	3
+>  Number of splices: GT/AG |	3
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+#### c161220  [rustar_e2eh1]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22062	3	38M113N62M	=	22255	215	NH:i:2	HI:i:1	AS:i:102	nM:i:10
+r0	83	chr1	22255	3	22M	=	22062	-215	NH:i:2	HI:i:1	AS:i:102	nM:i:10
+r0	419	chr1	18575	3	25M3487N13M113N62M	=	22255	3702	NH:i:2	HI:i:2	AS:i:101	nM:i:10
+r0	339	chr1	22255	3	22M	=	18575	-3702	NH:i:2	HI:i:2	AS:i:101	nM:i:10
+r1	99	chr1	22258	255	78M417N22M	=	22266	654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+r1	147	chr1	22266	255	8S70M417N159M	=	22258	-654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+rustar:
+r0	83	chr1	22255	3	22M	=	22062	-215	NH:i:2	HI:i:1	AS:i:102	nM:i:10
+r0	163	chr1	22062	3	38M113N62M	=	22255	215	NH:i:2	HI:i:1	AS:i:102	nM:i:10
+r0	339	chr1	22255	3	22M	=	18575	-3702	NH:i:2	HI:i:2	AS:i:101	nM:i:10
+r0	419	chr1	18575	3	25M3487N13M113N62M	=	22255	3702	NH:i:2	HI:i:2	AS:i:101	nM:i:10
+r1	99	chr1	22258	255	78M417N22M	=	22266	654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+r1	147	chr1	22266	255	8S70M417N159M	=	22258	-654	NH:i:1	HI:i:1	AS:i:315	nM:i:8
+#### c161220  [rustar_ref]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22266	255	8S70M417N22M	=	22266	646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+r1	147	chr1	22266	255	8S70M417N159M	=	22266	-646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+rustar:
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22266	255	8S70M417N22M	=	22266	646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+r1	147	chr1	22266	255	8S70M417N159M	=	22266	-646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+#### c161220  [rustar_e2eh1]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22266	255	8S70M417N22M	=	22266	646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+r1	147	chr1	22266	255	8S70M417N159M	=	22266	-646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+rustar:
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22266	255	8S70M417N22M	=	22266	646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+r1	147	chr1	22266	255	8S70M417N159M	=	22266	-646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+#### c162962  [rustar_ref]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	153	chr1	1	3	108M13S	*	0	0	NH:i:2	HI:i:1	AS:i:106	nM:i:0
+r0	409	chr1	1	3	108M18344N13M	*	0	0	NH:i:2	HI:i:2	AS:i:105	nM:i:6
+r1	99	chr1	2356	255	19M9594N81M	=	12150	9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+r1	147	chr1	12150	255	15M	=	2356	-9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+rustar:
+r0	101	*	0	0	*	chr1	1	0	NH:i:0	HI:i:0	AS:i:106	nM:i:0	uT:A:4
+r0	153	chr1	1	255	108M13S	*	0	0	NH:i:1	HI:i:1	AS:i:106	nM:i:0
+--- SJ.out.tab
+STAR:
+chr1	109	18452	1	1	0	0	1	13
+chr1	2375	11968	1	1	0	1	0	19
+rustar:
+<  Average mapped length |	115.00
+<  Number of splices: Total |	1
+>  Average mapped length |	108.00
+>  Number of splices: Total |	0
+<  Number of splices: GT/AG |	1
+>  Number of splices: GT/AG |	0
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+<  Number of reads unmapped: too many mismatches |	0
+<  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too many mismatches |	1
+>  % of reads unmapped: too many mismatches |	50.00%
+#### c162962  [rustar_e2eh1]  --alignEndsType Extend5pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	153	chr1	1	3	108M13S	*	0	0	NH:i:2	HI:i:1	AS:i:106	nM:i:0
+r0	409	chr1	1	3	108M18344N13M	*	0	0	NH:i:2	HI:i:2	AS:i:105	nM:i:6
+r1	99	chr1	2356	255	19M9594N81M	=	12150	9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+r1	147	chr1	12150	255	15M	=	2356	-9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+rustar:
+r0	101	*	0	0	*	chr1	1	0	NH:i:0	HI:i:0	AS:i:106	nM:i:0	uT:A:4
+r0	153	chr1	1	255	108M13S	*	0	0	NH:i:1	HI:i:1	AS:i:106	nM:i:0
+r1	99	chr1	2356	255	19M9594N81M	=	12150	9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+r1	147	chr1	12150	255	15M	=	2356	-9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+--- SJ.out.tab
+STAR:
+chr1	109	18452	1	1	0	0	1	13
+chr1	2375	11968	1	1	0	1	0	19
+rustar:
+chr1	2375	11968	1	1	0	1	0	19
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	50.00%
+<  Average mapped length |	115.00
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	111.50
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+#### c162962  [rustar_ref]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	153	chr1	1	255	108M18344N13M	*	0	0	NH:i:1	HI:i:1	AS:i:105	nM:i:6
+r1	99	chr1	2356	255	19M9594N81M	=	12150	9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+r1	147	chr1	12150	255	15M	=	2356	-9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+rustar:
+r0	101	*	0	0	*	chr1	1	0	NH:i:0	HI:i:0	AS:i:105	nM:i:6	uT:A:4
+r0	153	chr1	1	255	108M18344N13M	*	0	0	NH:i:1	HI:i:1	AS:i:105	nM:i:6
+--- SJ.out.tab
+STAR:
+chr1	109	18452	1	1	0	1	0	13
+chr1	2375	11968	1	1	0	1	0	19
+rustar:
+chr1	109	18452	1	1	0	1	0	13
+<  Uniquely mapped reads number |	2
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	118.00
+<  Number of splices: Total |	2
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	50.00%
+>  Average mapped length |	121.00
+>  Number of splices: Total |	1
+<  Number of splices: GT/AG |	2
+>  Number of splices: GT/AG |	1
+<  Number of reads unmapped: too many mismatches |	0
+<  % of reads unmapped: too many mismatches |	0.00%
+>  Number of reads unmapped: too many mismatches |	1
+>  % of reads unmapped: too many mismatches |	50.00%
+#### c162962  [rustar_e2eh1]  --alignEndsType Extend5pOfReads12
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	153	chr1	1	255	108M18344N13M	*	0	0	NH:i:1	HI:i:1	AS:i:105	nM:i:6
+r1	99	chr1	2356	255	19M9594N81M	=	12150	9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+r1	147	chr1	12150	255	15M	=	2356	-9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+rustar:
+r0	101	*	0	0	*	chr1	1	0	NH:i:0	HI:i:0	AS:i:105	nM:i:6	uT:A:4
+r0	153	chr1	1	255	108M18344N13M	*	0	0	NH:i:1	HI:i:1	AS:i:105	nM:i:6
+r1	99	chr1	2356	255	19M9594N81M	=	12150	9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+r1	147	chr1	12150	255	15M	=	2356	-9809	NH:i:1	HI:i:1	AS:i:92	nM:i:10
+#### c162962  [rustar_ref]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	153	chr1	1	3	108M13S	*	0	0	NH:i:2	HI:i:1	AS:i:106	nM:i:0
+r0	409	chr1	1	3	108M18344N13M	*	0	0	NH:i:2	HI:i:2	AS:i:105	nM:i:6
+r1	99	chr1	335	255	14S6M11629N80M	=	12150	11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+r1	147	chr1	12150	255	15M	=	335	-11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+rustar:
+r0	101	*	0	0	*	chr1	1	0	NH:i:0	HI:i:0	AS:i:106	nM:i:0	uT:A:4
+r0	153	chr1	1	255	108M13S	*	0	0	NH:i:1	HI:i:1	AS:i:106	nM:i:0
+r1	99	chr1	335	255	14S6M11629N80M	=	12150	11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+r1	147	chr1	12150	255	15M	=	335	-11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+--- SJ.out.tab
+STAR:
+chr1	109	18452	1	1	0	0	1	13
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	50.00%
+<  Average mapped length |	101.00
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	104.50
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+#### c162962  [rustar_e2eh1]  --alignEndsType Extend3pOfRead1
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	153	chr1	1	3	108M13S	*	0	0	NH:i:2	HI:i:1	AS:i:106	nM:i:0
+r0	409	chr1	1	3	108M18344N13M	*	0	0	NH:i:2	HI:i:2	AS:i:105	nM:i:6
+r1	99	chr1	335	255	14S6M11629N80M	=	12150	11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+r1	147	chr1	12150	255	15M	=	335	-11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+rustar:
+r0	101	*	0	0	*	chr1	1	0	NH:i:0	HI:i:0	AS:i:106	nM:i:0	uT:A:4
+r0	153	chr1	1	255	108M13S	*	0	0	NH:i:1	HI:i:1	AS:i:106	nM:i:0
+r1	99	chr1	335	255	14S6M11629N80M	=	12150	11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+r1	147	chr1	12150	255	15M	=	335	-11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+--- SJ.out.tab
+STAR:
+chr1	109	18452	1	1	0	0	1	13
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	50.00%
+<  Average mapped length |	101.00
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	104.50
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+done

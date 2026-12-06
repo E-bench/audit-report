@@ -1,0 +1,39 @@
+diff -ruN a/src/io/sam.rs b/src/io/sam.rs
+--- a/src/io/sam.rs
++++ b/src/io/sam.rs
+@@ -213,7 +213,7 @@
+                 read_qual,
+                 genome,
+                 mapq,
+-                max_output,    // NH = number of reported alignments
++                n_alignments,  // NH = number of loci (STAR: nTrOutSAM), not of records written
+                 hit_index + 1, // 1-based
+                 params.out_sam_attr_ih_start,
+                 attrs,
+@@ -363,7 +363,7 @@
+                 aligned_qual,
+                 genome,
+                 mapq,
+-                max_output,    // NH = number of reported alignments
++                n_alignments,  // NH = number of loci (STAR: nTrOutSAM), not of records written
+                 hit_index + 1, // 1-based
+                 params.out_sam_attr_ih_start,
+                 attrs,
+@@ -482,7 +482,7 @@
+                     paired_aln.insert_size,
+                     params,
+                 ),
+-                max_output, // NH = number of reported alignments
++                n_alignments, // NH = number of loci (STAR: nTrOutSAM), not of records written
+                 hit_index,
+                 params.out_sam_attr_ih_start,
+                 combined_score,
+@@ -513,7 +513,7 @@
+                     -paired_aln.insert_size, // Negative for mate2 (mode 1 default)
+                     params,
+                 ),
+-                max_output, // NH = number of reported alignments
++                n_alignments, // NH = number of loci (STAR: nTrOutSAM), not of records written
+                 hit_index,
+                 params.out_sam_attr_ih_start,
+                 combined_score,

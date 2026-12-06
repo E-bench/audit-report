@@ -1,0 +1,57 @@
+diff -ruN a/src/io/sam.rs b/src/io/sam.rs
+--- a/src/io/sam.rs
++++ b/src/io/sam.rs
+@@ -645,7 +645,7 @@
+         if attrs.contains(SamAttributes::HI) {
+             data.insert(
+                 Tag::HIT_INDEX,
+-                Value::from(params.out_sam_attr_ih_start as i32),
++                hi_value(0, params.out_sam_attr_ih_start),
+             );
+         }
+         if attrs.contains(SamAttributes::AS) {
+@@ -860,7 +860,7 @@
+             // `--outSAMattrIHstart` shifts the whole sequence (0 = CellRanger convention).
+             data.insert(
+                 Tag::HIT_INDEX,
+-                Value::from(hit_idx as i32 + params.out_sam_attr_ih_start as i32),
++                hi_value(hit_idx, params.out_sam_attr_ih_start),
+             );
+             maybe_insert_rg_tag(&mut record, rg_id);
+ 
+@@ -1417,6 +1417,17 @@
+     order.into_iter().map(move |i| (i == 0, &items[i]))
+ }
+ 
++/// `HI` as STAR prints it: the unsigned sum `iTrOut + outSAMattrIHstart`
++/// (`ReadAlign_outputTranscriptSAM.cpp:284`). Values up to `i32::MAX` keep the
++/// signed type used so far; larger ones are written unsigned instead of wrapping.
++fn hi_value(hit0: usize, ih_start: u32) -> Value {
++    let hi = hit0 as u64 + u64::from(ih_start);
++    match i32::try_from(hi) {
++        Ok(v) => Value::from(v),
++        Err(_) => Value::from(hi as u32),
++    }
++}
++
+ /// Set or clear the SECONDARY flag.
+ fn set_secondary(record: &mut RecordBuf, secondary: bool) {
+     let mut flags = record.flags();
+@@ -1613,7 +1624,7 @@
+     if attrs.contains(SamAttributes::HI) {
+         data.insert(
+             Tag::HIT_INDEX,
+-            Value::from(hit_index as i32 - 1 + ih_start as i32),
++            hi_value(hit_index - 1, ih_start),
+         );
+     }
+     if attrs.contains(SamAttributes::AS) {
+@@ -2005,7 +2016,7 @@
+     if attrs.contains(SamAttributes::HI) {
+         data.insert(
+             Tag::HIT_INDEX,
+-            Value::from(hit_index as i32 - 1 + ih_start as i32),
++            hi_value(hit_index - 1, ih_start),
+         );
+     }
+     if attrs.contains(SamAttributes::AS) {

@@ -1,0 +1,42 @@
+diff -ru a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs	2026-11-14 20:05:42
++++ b/src/align/stitch.rs	2026-11-14 20:14:13
+@@ -1932,7 +1932,10 @@
+ 
+     let (left_extend, right_extend) = if !original_is_reverse {
+         // Forward: extend left (5') first, then right (3')
+-        let left = if alignment_start > 0 && !no_left_ext {
++        // The stitcher already ran STAR's single Local extension pass on this
++        // transcript (stitch_recurse base case = stitchWindowAligns.cpp:35-81);
++        // only a forced end-to-end extension is left to do here.
++        let left = if alignment_start > 0 && !no_left_ext && extend_left_to_end {
+             extend_alignment(
+                 read_seq,
+                 alignment_start,
+@@ -1951,7 +1954,7 @@
+             zero_extend.clone()
+         };
+         let transcript_len_after_first = transcript_len + left.extend_len;
+-        let right = if alignment_end < read_seq.len() && !no_right_ext {
++        let right = if alignment_end < read_seq.len() && !no_right_ext && extend_right_to_end {
+             extend_alignment(
+                 read_seq,
+                 alignment_end,
+@@ -1972,7 +1975,7 @@
+         (left, right)
+     } else {
+         // Reverse: extend right (5') first, then left (3')
+-        let right = if alignment_end < read_seq.len() && !no_right_ext {
++        let right = if alignment_end < read_seq.len() && !no_right_ext && extend_right_to_end {
+             extend_alignment(
+                 read_seq,
+                 alignment_end,
+@@ -1991,7 +1994,7 @@
+             zero_extend.clone()
+         };
+         let transcript_len_after_first = transcript_len + right.extend_len;
+-        let left = if alignment_start > 0 && !no_left_ext {
++        let left = if alignment_start > 0 && !no_left_ext && extend_left_to_end {
+             extend_alignment(
+                 read_seq,
+                 alignment_start,

@@ -1,0 +1,35 @@
+diff -ru a/src/align/score.rs b/src/align/score.rs
+--- a/src/align/score.rs	2026-11-14 22:35:16
++++ b/src/align/score.rs	2026-11-14 22:35:16
+@@ -215,7 +215,7 @@
+         if annotated {
+             self.sjdb_score
+         } else {
+-            motif_score
++            self.score_gap + motif_score
+         }
+     }
+ 
+@@ -664,7 +664,9 @@
+     /// Score a splice junction based on motif
+     pub(crate) fn score_splice_junction(&self, motif: SpliceMotif) -> i32 {
+         match motif {
+-            SpliceMotif::GtAg | SpliceMotif::CtAc => self.score_gap,
++            // STAR jPen1: 0 for GT/AG; P.scoreGap is added once per unannotated
++            // junction after the scan (stitchAlignToTranscript.cpp:203,224).
++            SpliceMotif::GtAg | SpliceMotif::CtAc => 0,
+             SpliceMotif::GcAg | SpliceMotif::CtGc => self.score_gap_gcag,
+             SpliceMotif::AtAc | SpliceMotif::GtAt => self.score_gap_atac,
+             SpliceMotif::NonCanonical => self.score_gap_noncan,
+diff -ru a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs	2026-11-14 22:35:16
++++ b/src/align/stitch.rs	2026-11-14 22:35:16
+@@ -1615,7 +1615,7 @@
+             if is_annotated {
+                 d_score += scorer.sjdb_score;
+             } else {
+-                d_score += motif_score;
++                d_score += scorer.score_gap + motif_score;
+             }
+ 
+             new_wt.n_junction += 1;

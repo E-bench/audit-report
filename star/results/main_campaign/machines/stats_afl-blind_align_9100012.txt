@@ -1,0 +1,54 @@
+time=1794697063 elapsed=316 buckets=907
+saved_hangs=0 corpus_count=5801 edges_found=33481 saved_crashes=0 execs_per_sec=158.46 execs_done=46010 stability=1292.25 
+time=1794697363 elapsed=616 buckets=1487
+saved_hangs=0 corpus_count=6608 edges_found=34297 saved_crashes=0 execs_per_sec=155.25 execs_done=91766 stability=1296.35 
+time=1794697664 elapsed=917 buckets=1979
+saved_hangs=0 corpus_count=7053 edges_found=34844 saved_crashes=0 execs_per_sec=155.08 execs_done=137712 stability=1299.39 
+time=1794697964 elapsed=1217 buckets=2402
+saved_hangs=0 corpus_count=7341 edges_found=35045 saved_crashes=0 execs_per_sec=157.09 execs_done=186736 stability=1300.73 
+time=1794698264 elapsed=1517 buckets=2687
+saved_hangs=0 corpus_count=8540 edges_found=35979 saved_crashes=0 execs_per_sec=157.09 execs_done=234004 stability=1307.73 
+time=1794698565 elapsed=1818 buckets=3585
+saved_hangs=0 corpus_count=8983 edges_found=36248 saved_crashes=0 execs_per_sec=157.44 execs_done=281835 stability=1309.53 
+time=1794698865 elapsed=2118 buckets=4550
+saved_hangs=0 corpus_count=9211 edges_found=36396 saved_crashes=0 execs_per_sec=157.75 execs_done=329230 stability=1309.84 
+time=1794699166 elapsed=2419 buckets=5466
+saved_hangs=0 corpus_count=9333 edges_found=36510 saved_crashes=0 execs_per_sec=157.07 execs_done=374412 stability=1310.59 
+time=1794699466 elapsed=2719 buckets=6378
+saved_hangs=0 corpus_count=9457 edges_found=36606 saved_crashes=0 execs_per_sec=159.73 execs_done=428830 stability=1311.13 
+time=1794699767 elapsed=3020 buckets=7187
+saved_hangs=0 corpus_count=9562 edges_found=36628 saved_crashes=0 execs_per_sec=159.86 execs_done=477266 stability=1311.13 
+time=1794700067 elapsed=3320 buckets=8026
+saved_hangs=0 corpus_count=9868 edges_found=36870 saved_crashes=0 execs_per_sec=159.08 execs_done=522734 stability=1312.81 
+time=1794700368 elapsed=3621 buckets=8992
+saved_hangs=0 corpus_count=9947 edges_found=36879 saved_crashes=0 execs_per_sec=159.85 execs_done=573389 stability=1312.75 
+time=1794700668 elapsed=3921 buckets=9787
+saved_hangs=0 corpus_count=10020 edges_found=36914 saved_crashes=0 execs_per_sec=159.21 execs_done=618927 stability=1313.03 
+time=1794700969 elapsed=4222 buckets=10470
+saved_hangs=0 corpus_count=10128 edges_found=37024 saved_crashes=0 execs_per_sec=158.57 execs_done=664069 stability=1313.88 
+time=1794701270 elapsed=4523 buckets=11193
+saved_hangs=0 corpus_count=10317 edges_found=37064 saved_crashes=0 execs_per_sec=158.42 execs_done=711102 stability=1314.17 
+time=1794701570 elapsed=4823 buckets=11928
+saved_hangs=0 corpus_count=10362 edges_found=37075 saved_crashes=0 execs_per_sec=158.31 execs_done=758251 stability=1314.25 
+time=1794701871 elapsed=5124 buckets=12641
+saved_hangs=0 corpus_count=10417 edges_found=37083 saved_crashes=0 execs_per_sec=158.99 execs_done=809430 stability=1314.31 
+time=1794702172 elapsed=5425 buckets=13212
+saved_hangs=0 corpus_count=10535 edges_found=37118 saved_crashes=0 execs_per_sec=159.4 execs_done=859388 stability=1314.34 
+time=1794702473 elapsed=5726 buckets=13777
+saved_hangs=0 corpus_count=10570 edges_found=37122 saved_crashes=0 execs_per_sec=159.54 execs_done=907951 stability=1314.38 
+time=1794702774 elapsed=6027 buckets=14322
+saved_hangs=0 corpus_count=10614 edges_found=37139 saved_crashes=0 execs_per_sec=159.54 execs_done=955996 stability=1314.5 
+time=1794703074 elapsed=6327 buckets=14925
+saved_hangs=0 corpus_count=10681 edges_found=37212 saved_crashes=0 execs_per_sec=159.53 execs_done=1004042 stability=1315.04 
+time=1794703375 elapsed=6628 buckets=15847
+saved_hangs=0 corpus_count=10744 edges_found=37242 saved_crashes=0 execs_per_sec=159.49 execs_done=1051609 stability=1315.18 
+time=1794703676 elapsed=6929 buckets=16837
+saved_hangs=0 corpus_count=10828 edges_found=37262 saved_crashes=0 execs_per_sec=159.81 execs_done=1101865 stability=1315.07 
+time=1794703977 elapsed=7230 buckets=18573
+saved_hangs=0 corpus_count=11057 edges_found=37287 saved_crashes=0 execs_per_sec=159.43 execs_done=1147435 stability=1314.79 
+time=1794704278 elapsed=7531 buckets=19113
+saved_hangs=0 corpus_count=11121 edges_found=37300 saved_crashes=0 execs_per_sec=160.25 execs_done=1168778 stability=1314.88 
+time=1794704579 elapsed=7832 buckets=20272
+saved_hangs=0 corpus_count=11167 edges_found=37302 saved_crashes=0 execs_per_sec=160.56 execs_done=1174319 stability=1314.89 
+time=1794704580 elapsed=7833 buckets=20272
+saved_hangs=0 corpus_count=11168 edges_found=37302 saved_crashes=0 execs_per_sec=160.57 execs_done=1174462 stability=1314.89 

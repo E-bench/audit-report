@@ -1,0 +1,171 @@
+################ E3: RC-C4 (A = rustar_c4) against RC-D1 (B = rustar_f2); status is the comparison with STAR_ref (normalised)
+c227001: A: SAME || B: SAME || A==B: yes
+c006063: A: Log.final.out || B: Log.final.out || A==B: yes
+c004343: A: SAME || B: SAME || A==B: yes
+c004291: A: SAME || B: SAME || A==B: yes
+c229504: A: SAME || B: SAME || A==B: yes
+c002649: A: Log.final.out || B: Log.final.out || A==B: yes
+c006086: A: Log.final.out || B: Log.final.out || A==B: yes
+c229547: A: Log.final.out || B: Log.final.out || A==B: yes
+c171303: A: SAME || B: SAME || A==B: yes
+c355915: A: SAME || B: SAME || A==B: yes
+c171305: A: Log.final.out || B: Log.final.out || A==B: yes
+-- variants: --alignIntronMin / --alignIntronMax added to every F2 case
+c227001 --alignIntronMin 2000: A: SAME || B: SAME || A==B: yes
+c227001 --alignIntronMin 300: A: SAME || B: SAME || A==B: yes
+c227001 --alignIntronMax 50: A: SAME || B: SAME || A==B: yes
+c227001 --alignIntronMax 300: A: SAME || B: SAME || A==B: yes
+c006063 --alignIntronMin 2000: A: Log.final.out || B: Log.final.out || A==B: yes
+c006063 --alignIntronMin 300: A: Log.final.out || B: Log.final.out || A==B: yes
+c006063 --alignIntronMax 50: A: Log.final.out || B: Log.final.out || A==B: yes
+c006063 --alignIntronMax 300: A: Log.final.out || B: Log.final.out || A==B: yes
+c004343 --alignIntronMin 2000: A: SAME || B: SAME || A==B: yes
+c004343 --alignIntronMin 300: A: SAME || B: SAME || A==B: yes
+c004343 --alignIntronMax 50: A: SAME || B: SAME || A==B: yes
+c004343 --alignIntronMax 300: A: SAME || B: SAME || A==B: yes
+c004291 --alignIntronMin 2000: A: SAME || B: SAME || A==B: yes
+c004291 --alignIntronMin 300: A: SAME || B: SAME || A==B: yes
+c004291 --alignIntronMax 50: A: SAME || B: SAME || A==B: yes
+c004291 --alignIntronMax 300: A: SAME || B: SAME || A==B: yes
+c229504 --alignIntronMin 2000: A: SAME || B: SAME || A==B: yes
+c229504 --alignIntronMin 300: A: SAME || B: SAME || A==B: yes
+c229504 --alignIntronMax 50: A: SAME || B: SAME || A==B: yes
+c229504 --alignIntronMax 300: A: SAME || B: SAME || A==B: yes
+c002649 --alignIntronMin 2000: A: Log.final.out || B: Log.final.out || A==B: yes
+c002649 --alignIntronMin 300: A: Log.final.out || B: Log.final.out || A==B: yes
+c002649 --alignIntronMax 50: A: Log.final.out || B: Log.final.out || A==B: yes
+c002649 --alignIntronMax 300: A: Log.final.out || B: Log.final.out || A==B: yes
+c006086 --alignIntronMin 2000: A: Log.final.out || B: Log.final.out || A==B: yes
+c006086 --alignIntronMin 300: A: Log.final.out || B: Log.final.out || A==B: yes
+c006086 --alignIntronMax 50: A: Log.final.out || B: Log.final.out || A==B: yes
+c006086 --alignIntronMax 300: A: Log.final.out || B: Log.final.out || A==B: yes
+c229547 --alignIntronMin 2000: A: Log.final.out || B: Log.final.out || A==B: yes
+c229547 --alignIntronMin 300: A: Log.final.out || B: Log.final.out || A==B: yes
+c229547 --alignIntronMax 50: A: SAME || B: SAME || A==B: yes
+c229547 --alignIntronMax 300: A: Log.final.out || B: Log.final.out || A==B: yes
+c171303 --alignIntronMin 2000: A: SAME || B: SAME || A==B: yes
+c171303 --alignIntronMin 300: A: SAME || B: SAME || A==B: yes
+c171303 --alignIntronMax 50: A: SAME || B: SAME || A==B: yes
+c171303 --alignIntronMax 300: A: SAME || B: SAME || A==B: yes
+c355915 --alignIntronMin 2000: A: SAME || B: SAME || A==B: yes
+c355915 --alignIntronMin 300: A: SAME || B: SAME || A==B: yes
+c355915 --alignIntronMax 50: A: SAME || B: SAME || A==B: yes
+c355915 --alignIntronMax 300: A: SAME || B: SAME || A==B: yes
+c171305 --alignIntronMin 2000: A: Log.final.out || B: Log.final.out || A==B: yes
+c171305 --alignIntronMin 300: A: Log.final.out || B: Log.final.out || A==B: yes
+c171305 --alignIntronMax 50: A: SAME || B: SAME || A==B: yes
+c171305 --alignIntronMax 300: A: Log.final.out || B: Log.final.out || A==B: yes
+
+################ E1: RC-C6 (A = rustar_c6) against RC-D7 (B = rustar_y94a)
+c157253: A: SAME || B: SAME || A==B: yes
+c339951: A: SAME || B: SAME || A==B: yes
+c153409: A: SAME || B: SAME || A==B: yes
+c337911: A: SAME || B: SAME || A==B: yes
+c225372: A: SAME || B: SAME || A==B: yes
+c008107: A: Log.final.out || B: Log.final.out || A==B: yes
+-- peOverlap cases with --outFilterMatchNmin N added
+c008073 --outFilterMatchNmin 60: A: SAME || B: Aligned.out.sam Log.final.out || A==B: NO
+  STAR:
+  A:
+  B:
+    r0	147	ctg0	1	255	12M2D38M	=	1	-52	TCAATTGATACCCACGCTTCCAGCCTGGCTCGATCCTGATGAAGTAATGA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1
+    r0	99	ctg0	1	255	12M2D38M	=	1	52	TCAATTGATACCCACGCTTCCAGCCTGGCTCGATCCTGATGAAGTAATGA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	A
+   STARvsB 3,5c3,5
+   STARvsB <  Uniquely mapped reads number |	0
+   STARvsB <  Uniquely mapped reads % |	0.00%
+   STARvsB <  Average mapped length |	0.00
+   STARvsB ---
+   STARvsB >  Uniquely mapped reads number |	1
+   STARvsB >  Uniquely mapped reads % |	50.00%
+   STARvsB >  Average mapped length |	100.00
+c008073 --outFilterMatchNmin 80: A: SAME || B: Aligned.out.sam Log.final.out || A==B: NO
+  STAR:
+  A:
+  B:
+    r0	147	ctg0	1	255	12M2D38M	=	1	-52	TCAATTGATACCCACGCTTCCAGCCTGGCTCGATCCTGATGAAGTAATGA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1
+    r0	99	ctg0	1	255	12M2D38M	=	1	52	TCAATTGATACCCACGCTTCCAGCCTGGCTCGATCCTGATGAAGTAATGA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	A
+   STARvsB 3,5c3,5
+   STARvsB <  Uniquely mapped reads number |	0
+   STARvsB <  Uniquely mapped reads % |	0.00%
+   STARvsB <  Average mapped length |	0.00
+   STARvsB ---
+   STARvsB >  Uniquely mapped reads number |	1
+   STARvsB >  Uniquely mapped reads % |	50.00%
+   STARvsB >  Average mapped length |	100.00
+c008073 --outFilterMatchNmin 100: A: SAME || B: Aligned.out.sam Log.final.out || A==B: NO
+  STAR:
+  A:
+  B:
+    r0	147	ctg0	1	255	12M2D38M	=	1	-52	TCAATTGATACCCACGCTTCCAGCCTGGCTCGATCCTGATGAAGTAATGA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1
+    r0	99	ctg0	1	255	12M2D38M	=	1	52	TCAATTGATACCCACGCTTCCAGCCTGGCTCGATCCTGATGAAGTAATGA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	A
+   STARvsB 3,5c3,5
+   STARvsB <  Uniquely mapped reads number |	0
+   STARvsB <  Uniquely mapped reads % |	0.00%
+   STARvsB <  Average mapped length |	0.00
+   STARvsB ---
+   STARvsB >  Uniquely mapped reads number |	1
+   STARvsB >  Uniquely mapped reads % |	50.00%
+   STARvsB >  Average mapped length |	100.00
+c008070 --outFilterMatchNmin 80: A: SAME || B: Aligned.out.sam Log.final.out || A==B: NO
+  STAR:
+    r1	163	ctg18	305	255	75M	=	370	77	GGAAATATACGTGTACAATTGAGCAGTCGAGATGAGCCATATGAAACCCGGAGGATACACCAAATACGTTCCCGT	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+    r1	83	ctg18	370	255	12M	=	305	-77	CGTTCCCGTTGA	IIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:88	nM:i:6
+  A:
+    r1	163	ctg18	305	255	75M	=	370	77	GGAAATATACGTGTACAATTGAGCAGTCGAGATGAGCCATATGAAACCCGGAGGATACACCAAATACGTTCCCGT	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+    r1	83	ctg18	370	255	12M	=	305	-77	CGTTCCCGTTGA	IIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:88	nM:i:6
+  B:
+    r1	163	ctg18	305	255	72M1I2M	=	371	77	GGAAATATACGTGTACAATTGAGCAGTCGAGATGAGCCATATGAAACCCGGAGGATACACCAAATACGTTCCCGT	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+    r1	83	ctg18	371	255	6M1I5M	=	305	-77	CGTTCCCGTTGA	IIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:90	nM:i:0
+   STARvsB 5c5
+   STARvsB <  Average mapped length |	87.00
+   STARvsB ---
+   STARvsB >  Average mapped length |	85.00
+   STARvsB 12c12
+   STARvsB <  Mismatch rate per base, % |	6.90%
+   STARvsB ---
+   STARvsB >  Mismatch rate per base, % |	0.00%
+(lines are printed only where the two builds differ)
+
+################ E2: RC-C7 (A = rustar_c7) against RC-D8 (B = rustar_y94b)
+c008042: A: SAME || B: SAME || A==B: yes
+c158527: A: SAME || B: SAME || A==B: yes
+c341558: A: SAME || B: SAME || A==B: yes
+c153936: A: SAME || B: SAME || A==B: yes
+c338452: A: SAME || B: SAME || A==B: yes
+c162962: A: SAME || B: SAME || A==B: yes
+-- constructed pairs (mkreads.py on the genome of c162962): mates overlap in a stretch that mismatches the genome
+21 pairs
+== --alignEndsType EndToEnd --peOverlapNbasesMin 10
+A: Log.final.out || B: SAME || A==B: NO
+  STAR:
+  A:
+  B:
+   STARvsA 23,26c23,26
+   STARvsA <  Number of reads unmapped: too short |	21
+   STARvsA <  % of reads unmapped: too short |	100.00%
+   STARvsA <  Number of reads unmapped: other |	0
+   STARvsA <  % of reads unmapped: other |	0.00%
+   STARvsA ---
+   STARvsA >  Number of reads unmapped: too short |	20
+   STARvsA >  % of reads unmapped: too short |	95.24%
+== --alignEndsType EndToEnd --peOverlapNbasesMin 10 --peOverlapMMp 0.5
+A: Log.final.out || B: SAME || A==B: NO
+  STAR:
+  A:
+  B:
+   STARvsA 23,26c23,26
+   STARvsA <  Number of reads unmapped: too short |	21
+   STARvsA <  % of reads unmapped: too short |	100.00%
+   STARvsA <  Number of reads unmapped: other |	0
+   STARvsA <  % of reads unmapped: other |	0.00%
+   STARvsA ---
+   STARvsA >  Number of reads unmapped: too short |	20
+   STARvsA >  % of reads unmapped: too short |	95.24%
+== --alignEndsType EndToEnd --peOverlapNbasesMin 10 --outFilterMismatchNmax 999 --outFilterMismatchNoverLmax 1 --outFilterMismatchNoverReadLmax 1 --outFilterScoreMinOverLread 0 --outFilterMatchNminOverLread 0
+A: Aligned.out.sam SJ.out.tab Log.final.out || B: Aligned.out.sam SJ.out.tab Log.final.out || A==B: yes
+== --alignEndsType EndToEnd --peOverlapNbasesMin 10 --outSAMunmapped Within --outFilterMismatchNmax 999 --outFilterMismatchNoverLmax 1 --outFilterMismatchNoverReadLmax 1 --outFilterScoreMinOverLread 0 --outFilterMatchNminOverLread 0
+A: Aligned.out.sam SJ.out.tab Log.final.out || B: Aligned.out.sam SJ.out.tab Log.final.out || A==B: yes
+== --alignEndsType EndToEnd --outFilterMismatchNmax 999 --outFilterMismatchNoverLmax 1 --outFilterMismatchNoverReadLmax 1 --outFilterScoreMinOverLread 0 --outFilterMatchNminOverLread 0
+A: Aligned.out.sam SJ.out.tab Log.final.out || B: Aligned.out.sam SJ.out.tab Log.final.out || A==B: yes
+== --peOverlapNbasesMin 10 --outFilterMismatchNmax 999 --outFilterMismatchNoverLmax 1 --outFilterMismatchNoverReadLmax 1 --outFilterScoreMinOverLread 0 --outFilterMatchNminOverLread 0
+A: Aligned.out.sam Log.final.out || B: Aligned.out.sam Log.final.out || A==B: yes

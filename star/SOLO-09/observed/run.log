@@ -1,0 +1,64 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+diff -r out/star/Solo.out/Gene/Features.stats out/rustar/Solo.out/Gene/Features.stats
+1c1
+<                                         noUnmapped              0
+---
+>                                         noUnmapped              1
+3,4c3,4
+<                                       MultiFeature              2
+<                        subMultiFeatureMultiGenomic              2
+---
+>                                       MultiFeature              0
+>                        subMultiFeatureMultiGenomic              0
+7,11c7,11
+<                                         yesWLmatch              2
+<                                 yessubWLmatchExact              2
+<                        yessubWLmatch_UniqueFeature              0
+<                                    yesCellBarcodes              0
+<                                            yesUMIs              0
+---
+>                                         yesWLmatch              1
+>                                 yessubWLmatchExact              1
+>                        yessubWLmatch_UniqueFeature              1
+>                                    yesCellBarcodes              1
+>                                            yesUMIs              1
+Only in out/rustar/Solo.out/Gene: filtered
+diff -r out/star/Solo.out/Gene/raw/matrix.mtx out/rustar/Solo.out/Gene/raw/matrix.mtx
+3c3,4
+< 8 12 0
+---
+> 8 12 1
+> 7 10 1
+diff -r out/star/Solo.out/Gene/raw/UniqueAndMult-Uniform.mtx out/rustar/Solo.out/Gene/raw/UniqueAndMult-Uniform.mtx
+4c4
+< 4 10 1
+---
+> 7 10 1
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+3c3
+< Sequencing Saturation,-nan
+---
+> Sequencing Saturation,0
+6c6
+< Reads Mapped to Genome: Unique+Multiple,1
+---
+> Reads Mapped to Genome: Unique+Multiple,0.5
+8,20c8,20
+< Reads Mapped to Gene: Unique+Multiple Gene,1
+< Reads Mapped to Gene: Unique Gene,0
+< Estimated Number of Cells,0
+< Unique Reads in Cells Mapped to Gene,0
+< Fraction of Unique Reads in Cells,-nan
+< Mean Reads per Cell,0
+< Median Reads per Cell,0
+< UMIs in Cells,0
+< Mean UMI per Cell,0
+< Median UMI per Cell,0
+< Mean Gene per Cell,0
+< Median Gene per Cell,0
+< Total Gene Detected,0
+---
+> Reads Mapped to Gene: Unique+Multiple Gene,0.5

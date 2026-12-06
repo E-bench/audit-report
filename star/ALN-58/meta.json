@@ -1,0 +1,54 @@
+{
+ "id": "ALN-58",
+ "title": "--twopassMode Basic with --outSJtype None: STAR dereferences the unallocated chunkOutSJ in outputSJ after the first pass (SIGSEGV)",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "STAR defect",
+ "parameters": "twopassMode + outSJtype",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c188114",
+ "other_bugs_in_input": [],
+ "difference": "differs: exit: STAR ok, crash (signal 11), rustar ok, ok",
+ "fix": [
+  {
+   "file": "fix_star.diff",
+   "side": "STAR",
+   "applies_to": "STAR 2.7.11b"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-58",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, crash (signal 11), rustar ok, error exit",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: exit: STAR ok, crash (signal 11), rustar ok, ok",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: exit: STAR ok, crash (signal 11), rustar ok, ok",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

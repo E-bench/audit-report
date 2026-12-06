@@ -1,0 +1,13 @@
+diff -ru a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs	2026-11-14 22:35:16
++++ b/src/align/read_align.rs	2026-11-14 22:35:16
+@@ -760,6 +760,9 @@
+         s.read_pos += len1 + 1;
+     }
+     combined_seeds.extend(m2_seeds);
++    // STAR counts the stored pieces of the whole read, both mates
++    // (ReadAlign_storeAligns.cpp:44-51).
++    crate::align::seed::check_seed_per_read(combined_seeds.len(), params)?;
+     // mate_id: positions 0..len1 → mate1(0); positions len1+1.. → RC(mate2)(1).
+     for s in &mut combined_seeds {
+         s.mate_id = u8::from(s.read_pos >= len1);

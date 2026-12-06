@@ -1,0 +1,26 @@
+diff -ruN a/src/io/fastq.rs b/src/io/fastq.rs
+--- a/src/io/fastq.rs	2026-11-14 22:43:00
++++ b/src/io/fastq.rs	2026-11-14 22:43:00
+@@ -208,6 +208,22 @@
+                     })?
+                     .to_string();
+ 
++                // STAR `readLoad.cpp:65-70`: a quality string whose length differs from
++                // the sequence is a fatal input error. Without this check a shorter
++                // quality string panics in `clip_read` and a longer one fails only in
++                // the SAM writer (or not at all when the read stays unmapped).
++                if record.sequence().len() != record.quality_scores().len() {
++                    return Err(Error::from(std::io::Error::new(
++                        std::io::ErrorKind::InvalidData,
++                        format!(
++                            "FATAL ERROR in reads input: quality string length is not equal to sequence length (read name '{}': {} bases, {} qualities)",
++                            String::from_utf8_lossy(record.name()),
++                            record.sequence().len(),
++                            record.quality_scores().len()
++                        ),
++                    )));
++                }
++
+                 let sequence = record.sequence().iter().map(|&b| encode_base(b)).collect();
+ 
+                 let name = match self

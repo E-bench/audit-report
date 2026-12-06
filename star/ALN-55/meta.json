@@ -1,0 +1,54 @@
+{
+ "id": "ALN-55",
+ "title": "STAR's additional backward search of --seedSearchLmax is bounded by the read start: for a short piece after an N or the mate spacer the SAindex prefix is computed over that base and SAi is read out of bounds (SIGSEGV)",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "STAR defect",
+ "parameters": "seedSearchLmax + seedSplitMin",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c190301",
+ "other_bugs_in_input": [],
+ "difference": "differs: exit: STAR ok, crash (signal 11), rustar ok, ok",
+ "fix": [
+  {
+   "file": "fix_star.diff",
+   "side": "STAR",
+   "applies_to": "STAR 2.7.11b"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-55",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, crash (signal 11), rustar ok, ok",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: exit: STAR ok, crash (signal 11), rustar ok, ok",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: exit: STAR ok, crash (signal 11), rustar ok, ok",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

@@ -1,0 +1,54 @@
+{
+ "id": "SOLO-12",
+ "title": "A multi-gene read whose barcode is one mismatch from several whitelist entries is resolved by the posterior in STAR and dropped by rustar (matrix entries, yesWLmatch, noTooManyWLmatches)",
+ "area": "STARsolo",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar (missing case)",
+ "parameters": "--soloMultiMappers with a 1MM_multi barcode match type (default)",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c462338",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Solo.out/GeneFull/Features.stats` differs; `Solo.out/GeneFull/Summary.csv` differs; `Solo.out/GeneFull/raw/UniqueAndMult-PropUnique.mtx` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "SOLO-12",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Solo.out/GeneFull/Features.stats` differs; `Solo.out/GeneFull/Summary.csv` differs; `Solo.out/GeneFull/raw/UniqueAndMult-PropUnique.mtx` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Solo.out/GeneFull/Features.stats` differs; `Solo.out/GeneFull/Summary.csv` differs; `Solo.out/GeneFull/raw/UniqueAndMult-PropUnique.mtx` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

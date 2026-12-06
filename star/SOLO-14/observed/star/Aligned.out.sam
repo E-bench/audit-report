@@ -1,0 +1,30 @@
+@HD	VN:1.4
+@SQ	SN:ctg0	LN:60
+@SQ	SN:ctg1	LN:90
+@SQ	SN:ctg2	LN:150
+@SQ	SN:ctg3	LN:300
+@SQ	SN:ctg4	LN:450
+@SQ	SN:ctg5	LN:600
+@SQ	SN:ctg6	LN:900
+@SQ	SN:ctg7	LN:60
+@SQ	SN:ctg8	LN:90
+@SQ	SN:ctg9	LN:150
+@SQ	SN:ctg10	LN:300
+@SQ	SN:ctg11	LN:450
+@SQ	SN:ctg12	LN:600
+@SQ	SN:ctg13	LN:900
+@SQ	SN:ctg14	LN:60
+@SQ	SN:ctg15	LN:90
+@SQ	SN:ctg16	LN:150
+@SQ	SN:ctg17	LN:300
+@SQ	SN:ctg18	LN:450
+@SQ	SN:ctg19	LN:600
+@PG	ID:STAR	PN:STAR	VN:2.7.11b	CL:/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode alignReads      --runThreadN 1   --genomeDir out/star/idx   --readFilesIn cdna.fq   barcode.fq      --outFileNamePrefix out/star/   --outSAMtype SAM      --soloType CB_UMI_Simple   --soloCBwhitelist whitelist.txt      --soloFeatures Gene   Velocyto      --soloUMIfiltering MultiGeneUMI      --soloMultiMappers EM   
+@CO	user command line: /users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn cdna.fq barcode.fq --soloType CB_UMI_Simple --soloCBwhitelist whitelist.txt --soloFeatures Gene Velocyto --soloMultiMappers EM --soloUMIfiltering MultiGeneUMI --genomeDir out/star/idx --outFileNamePrefix out/star/
+r0	16	ctg11	30	255	12M	*	0	0	GGTAGGCTTACA	IIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:11	nM:i:0
+r1	16	ctg6	816	1	4S8M	*	0	0	GTCTGAAAGCTG	IIIIIIIIIIII	NH:i:3	HI:i:1	AS:i:7	nM:i:0
+r1	272	ctg6	611	1	10M2S	*	0	0	GTCTGAAAGCTG	IIIIIIIIIIII	NH:i:3	HI:i:2	AS:i:7	nM:i:1
+r1	272	ctg11	54	1	4S8M	*	0	0	GTCTGAAAGCTG	IIIIIIIIIIII	NH:i:3	HI:i:3	AS:i:7	nM:i:0
+r2	0	ctg4	92	1	11M1S	*	0	0	ATTATTGTCGAT	IIIIIIIIIIII	NH:i:3	HI:i:1	AS:i:8	nM:i:1
+r2	272	ctg18	141	1	4S8M	*	0	0	ATCGACAATAAT	IIIIIIIIIIII	NH:i:3	HI:i:2	AS:i:7	nM:i:0
+r2	272	ctg18	434	1	10M2S	*	0	0	ATCGACAATAAT	IIIIIIIIIIII	NH:i:3	HI:i:3	AS:i:7	nM:i:1

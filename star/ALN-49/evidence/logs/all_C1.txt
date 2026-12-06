@@ -1,0 +1,751 @@
+######## c000571
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1d0
+< r0	163	chr1	14476	255	313M1D7M	=	14786	347	ACCCCGTATC..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:346	nM:i:0
+2a2
+> r0	163	chr1	14476	255	313M1D7M	=	14786	347	ACCCCGTATC..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:346	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+15c15
+<  Deletion rate per base |	0.28%
+---
+>  Deletion rate per base |	0.56%
+######## c008092
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+15,16c15,16
+<  Deletion rate per base |	0.50%
+<  Deletion average length |	1.00
+---
+>  Deletion rate per base |	1.50%
+>  Deletion average length |	3.00
+27,30c27,30
+<  Number of reads unmapped: too short |	1
+<  % of reads unmapped: too short |	50.00%
+<  Number of reads unmapped: other |	0
+<  % of reads unmapped: other |	0.00%
+---
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: other |	1
+>  % of reads unmapped: other |	50.00%
+######## c008109
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c059671
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c059678
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1a2
+> r0	165	*	0	0	*	ctg5	27	0	AGAAGTCATC	IIIIIIIIII	NH:i:0	HI:i:0	AS:i:62	nM:i:0	uT:A:4
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c111553
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1d0
+< r0	163	ctg19	178	255	100M	=	328	250	ATTCTAGACC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+2a2
+> r0	163	ctg19	178	255	100M	=	328	250	ATTCTAGACC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c141816
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	97	chr1	12694	255	1M	=	12672	78	T	I	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+< r0	145	chr1	12672	255	100M	=	12694	-78	GAAGCCGCCG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+---
+> r0	99	chr1	12694	255	1M	=	12672	78	T	I	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+> r0	147	chr1	12672	255	100M	=	12694	-78	GAAGCCGCCG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c142098
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,4c1,4
+< r0	353	chr1	450	3	5M5S	=	446	1	TGGGGGTATG	IIIIIIIIII	NH:i:2	HI:i:1	AS:i:10	nM:i:0
+< r0	401	chr1	446	3	5M	=	450	-1	CGACT	IIIII	NH:i:2	HI:i:1	AS:i:10	nM:i:0
+< r0	161	chrM	951	3	1M4S	=	942	1	AGTCG	IIIII	NH:i:2	HI:i:2	AS:i:11	nM:i:0
+< r0	81	chrM	942	3	10M	=	951	-1	CATACCCCCA	IIIIIIIIII	NH:i:2	HI:i:2	AS:i:11	nM:i:0
+---
+> r0	83	chrM	942	3	10M	=	951	-1	CATACCCCCA	IIIIIIIIII	NH:i:2	HI:i:1	AS:i:10	nM:i:0
+> r0	163	chrM	951	3	1M4S	=	942	1	AGTCG	IIIII	NH:i:2	HI:i:1	AS:i:10	nM:i:0
+> r0	355	chr1	450	3	5M5S	=	446	1	TGGGGGTATG	IIIIIIIIII	NH:i:2	HI:i:2	AS:i:9	nM:i:0
+> r0	403	chr1	446	3	5M	=	450	-1	CGACT	IIIII	NH:i:2	HI:i:2	AS:i:9	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c142150
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	97	chr1	11731	255	50S270M	=	11433	0	TGCTGCCTAT..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:568	nM:i:0
+< r0	145	chr1	11433	255	298M22S	=	11731	-0	CTACGTGCAA..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:568	nM:i:0
+---
+> r0	99	chr1	11731	255	50S270M	=	11433	0	TGCTGCCTAT..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:566	nM:i:0
+> r0	147	chr1	11433	255	298M22S	=	11731	0	CTACGTGCAA..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:566	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+17,18c17,18
+<  Insertion rate per base |	12.50%
+<  Insertion average length |	71.00
+---
+>  Insertion rate per base |	0.00%
+>  Insertion average length |	0.00
+######## c142451
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	97	chr1	16423	255	100M	=	16423	1	AGGACCCGAG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:101	nM:i:0
+< r0	145	chr1	16423	255	1M	=	16423	-1	A	I	NH:i:1	HI:i:1	AS:i:101	nM:i:0
+---
+> r0	99	chr1	16423	255	100M	=	16423	1	AGGACCCGAG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+> r0	147	chr1	16423	255	1M	=	16423	-1	A	I	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c152298
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1c1
+< r0	0	chr1	17216	255	100M	*	0	0	CCAAACTAGG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+---
+> r0	0	chr1	17216	255	100M	*	0	0	CCAAACTAGG..100	**********..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c154313
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	163	chr1	6338	255	22M1068N78M	=	6338	1760	GTCTCCAATC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:308	nM:i:0
+< r0	83	chr1	6338	255	22M1068N115M487N68M	=	6338	-1760	GTCTCCAATC..205	IIIIIIIIII..205	NH:i:1	HI:i:1	AS:i:308	nM:i:0
+---
+> r0	83	chr1	6338	255	22M1068N115M487N68M	=	6338	1760	GTCTCCAATC..205	IIIIIIIIII..205	NH:i:1	HI:i:1	AS:i:308	nM:i:0
+> r0	163	chr1	6338	255	22M1068N78M	=	6338	-1760	GTCTCCAATC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:308	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c156289
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c156393
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+3,4c3,4
+< r0	355	chr1	7047	3	6S69M	=	7114	6387	TTGCGGATGA..75	IIIIIIIIII..75	NH:i:2	HI:i:2	AS:i:68	nM:i:0
+< r0	403	chr1	7114	3	2M6310N8M	=	7047	-6387	CATCATCCCA	IIIIIIIIII	NH:i:2	HI:i:2	AS:i:68	nM:i:0
+---
+> r0	355	chr1	7047	3	6S69M	=	7114	6387	TTGCGGATGA..75	IIIIIIIIII..75	NH:i:2	HI:i:2	AS:i:69	nM:i:0
+> r0	403	chr1	7114	3	2M6310N8M	=	7047	-6387	CATCATCCCA	IIIIIIIIII	NH:i:2	HI:i:2	AS:i:69	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c156425
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1d0
+< r0	163	chr1	9445	255	7S13M2722N80M	=	12310	2965	GGCCATCACA..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:183	nM:i:0
+2a2
+> r0	163	chr1	9445	255	7S13M2722N80M	=	12310	2965	GGCCATCACA..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:183	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c156449
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+0a1
+> chr1	6313	6400	2	2	0	1	0	150
+--- Log.final.out
+######## c156455
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	99	chr1	12539	255	33M449N214M219N73M	=	13513	1074	CTTGTCTACA..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:421	nM:i:0
+< r0	147	chr1	13513	255	100M	=	12539	-1074	TACATCTTCG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:421	nM:i:0
+---
+> r0	99	chr1	12539	255	33M449N214M219N73M	=	13513	1074	CTTGTCTACA..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:420	nM:i:0
+> r0	147	chr1	13513	255	100M	=	12539	-1074	TACATCTTCG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:420	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c156748
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	77	*	0	0	*	*	0	0	TTGTCCAACA..45	IIIIIIIIII..45	NH:i:0	HI:i:0	AS:i:58	nM:i:5	uT:A:1
+< r0	141	*	0	0	*	*	0	0	CATCAGCCCA..45	IIIIIIIIII..45	NH:i:0	HI:i:0	AS:i:58	nM:i:5	uT:A:1
+---
+> r0	77	*	0	0	*	*	0	0	TTGTCCAACA..45	IIIIIIIIII..45	NH:i:0	HI:i:0	AS:i:58	nM:i:10	uT:A:1
+> r0	141	*	0	0	*	*	0	0	CATCAGCCCA..45	IIIIIIIIII..45	NH:i:0	HI:i:0	AS:i:58	nM:i:10	uT:A:1
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c158512
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c158528
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	153	chr1	11471	3	109M16S	*	0	0	TTCTATCTCG..125	IIIIIIIIII..125	NH:i:2	HI:i:1	AS:i:107	nM:i:0
+< r0	409	chr1	11471	3	111M826N14M	*	0	0	TTCTATCTCG..125	IIIIIIIIII..125	NH:i:2	HI:i:2	AS:i:107	nM:i:8
+---
+> r0	101	*	0	0	*	chr1	11471	0	A	I	NH:i:0	HI:i:0	AS:i:107	nM:i:8	uT:A:4
+> r0	153	chr1	11471	255	111M826N14M	*	0	0	TTCTATCTCG..125	IIIIIIIIII..125	NH:i:1	HI:i:1	AS:i:107	nM:i:8
+--- SJ.out.tab (STAR < > rustar)
+1c1
+< chr1	11582	12407	1	1	0	0	1	14
+---
+> chr1	11582	12407	1	1	0	1	0	14
+--- Log.final.out
+5,8c5,8
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+<  Number of splices: Total |	0
+---
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	125.00
+>  Number of splices: Total |	1
+10c10
+<  Number of splices: GT/AG |	0
+---
+>  Number of splices: GT/AG |	1
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	6.40%
+20,21c20,21
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+---
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+######## c161200
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c161263
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1d0
+< r0	163	chr1	5142	3	26S6M2968N8M14174N38M417N159M	=	22812	17770	GACGTCGTGG..237	IIIIIIIIII..237	NH:i:2	HI:i:1	AS:i:2293	nM:i:0
+3c2
+< r0	419	chr1	5142	3	26S9M14316N5M2826N38M417N159M	=	22812	17770	GACGTCGTGG..237	IIIIIIIIII..237	NH:i:2	HI:i:2	AS:i:2293	nM:i:0
+---
+> r0	163	chr1	5142	3	26S6M2968N8M14174N38M417N159M	=	22812	17770	GACGTCGTGG..237	IIIIIIIIII..237	NH:i:2	HI:i:1	AS:i:2293	nM:i:0
+4a4
+> r0	419	chr1	5142	3	26S9M14316N5M2826N38M417N159M	=	22812	17770	GACGTCGTGG..237	IIIIIIIIII..237	NH:i:2	HI:i:2	AS:i:2293	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c161268
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,4c1,2
+< r0	73	chr1	4619	1	252M511N68M	*	0	0	CGCGACCGAG..320	IIIIIIIIII..320	NH:i:4	HI:i:1	AS:i:318	nM:i:0
+< r0	329	chr1	4619	1	252M6311N68M	*	0	0	CGCGACCGAG..320	IIIIIIIIII..320	NH:i:4	HI:i:2	AS:i:317	nM:i:0
+< r0	329	chr1	4619	1	252M10311N68M	*	0	0	CGCGACCGAG..320	IIIIIIIIII..320	NH:i:4	HI:i:3	AS:i:317	nM:i:0
+< r0	329	chr1	4619	1	252M14311N68M	*	0	0	CGCGACCGAG..320	IIIIIIIIII..320	NH:i:4	HI:i:4	AS:i:317	nM:i:0
+---
+> r0	73	chr1	4619	255	252M511N68M	*	0	0	CGCGACCGAG..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:318	nM:i:0
+> r0	133	*	0	0	*	chr1	4619	0	AAAAG	IIIII	NH:i:0	HI:i:0	AS:i:318	nM:i:0	uT:A:4
+--- SJ.out.tab (STAR < > rustar)
+1,4c1
+< chr1	4871	5381	2	2	0	0	1	68
+< chr1	4871	11181	2	2	0	0	1	68
+< chr1	4871	15181	2	2	0	0	1	68
+< chr1	4871	19181	2	2	0	0	1	68
+---
+> chr1	4871	5381	2	2	0	1	0	68
+--- Log.final.out
+5,8c5,8
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+<  Number of splices: Total |	0
+---
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	320.00
+>  Number of splices: Total |	1
+10c10
+<  Number of splices: GT/AG |	0
+---
+>  Number of splices: GT/AG |	1
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+20,21c20,21
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+---
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+######## c163079
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	99	chr2	591	255	6S6M292N24M23N17M612N47M	=	1565	1068	GGCCCTTCAC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:171	nM:i:0
+< r0	147	chr2	1565	255	6S94M	=	591	-1068	CCGCCTAGAC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:171	nM:i:0
+---
+> r0	99	chr2	888	255	11S20M23N20M612N49M	=	1565	771	GGCCCTTCAC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:171	nM:i:10
+> r0	147	chr2	1565	255	6S94M	=	888	-771	CCGCCTAGAC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:171	nM:i:10
+--- SJ.out.tab (STAR < > rustar)
+1c1,2
+< chr2	597	888	1	1	1	1	0	6
+---
+> chr2	908	930	2	2	0	1	0	20
+> chr2	951	1562	2	2	0	1	0	20
+--- Log.final.out
+7,10c7,10
+<  Average mapped length |	188.00
+<  Number of splices: Total |	3
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+---
+>  Average mapped length |	183.00
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	2
+13,14c13,14
+<  Number of splices: Non-canonical |	2
+<  Mismatch rate per base, % |	0.00%
+---
+>  Number of splices: Non-canonical |	0
+>  Mismatch rate per base, % |	5.46%
+######## c163092
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c163099
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,16c1,10
+< r0	99	chr1	22258	1	77M117N23M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:3	HI:i:1	AS:i:201	nM:i:0
+< r0	147	chr1	22812	1	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:3	HI:i:1	AS:i:201	nM:i:0
+< r0	355	chr1	22258	1	77M417N23M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:3	HI:i:2	AS:i:201	nM:i:0
+< r0	403	chr1	22812	1	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:3	HI:i:2	AS:i:201	nM:i:0
+< r0	355	chr1	22258	1	78M417N22M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:3	HI:i:3	AS:i:200	nM:i:0
+< r0	403	chr1	22812	1	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:3	HI:i:3	AS:i:200	nM:i:0
+< r1	99	chr1	22258	3	77M417N160M	=	22812	654	ACACATGCCT..237	IIIIIIIIII..237	NH:i:2	HI:i:1	AS:i:338	nM:i:0
+< r1	147	chr1	22812	3	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:2	HI:i:1	AS:i:338	nM:i:0
+< r1	355	chr1	22258	3	78M417N159M	=	22812	654	ACACATGCCT..237	IIIIIIIIII..237	NH:i:2	HI:i:2	AS:i:337	nM:i:0
+< r1	403	chr1	22812	3	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:2	HI:i:2	AS:i:337	nM:i:0
+< r2	99	chr1	22258	1	77M117N23M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:3	HI:i:1	AS:i:201	nM:i:0
+< r2	147	chr1	22812	1	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:3	HI:i:1	AS:i:201	nM:i:0
+< r2	355	chr1	22258	1	77M417N23M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:3	HI:i:2	AS:i:201	nM:i:0
+< r2	403	chr1	22812	1	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:3	HI:i:2	AS:i:201	nM:i:0
+< r2	355	chr1	22258	1	78M417N22M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:3	HI:i:3	AS:i:200	nM:i:0
+< r2	403	chr1	22812	1	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:3	HI:i:3	AS:i:200	nM:i:0
+---
+> r0	99	chr1	22258	3	77M117N23M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:2	HI:i:1	AS:i:201	nM:i:0
+> r0	147	chr1	22812	3	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:2	HI:i:1	AS:i:201	nM:i:0
+> r0	355	chr1	22258	3	77M417N23M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:2	HI:i:2	AS:i:201	nM:i:0
+> r0	403	chr1	22812	3	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:2	HI:i:2	AS:i:201	nM:i:0
+> r1	99	chr1	22258	255	77M417N160M	=	22812	654	ACACATGCCT..237	IIIIIIIIII..237	NH:i:1	HI:i:1	AS:i:338	nM:i:0
+> r1	147	chr1	22812	255	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:338	nM:i:0
+> r2	99	chr1	22258	3	77M117N23M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:2	HI:i:1	AS:i:201	nM:i:0
+> r2	147	chr1	22812	3	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:2	HI:i:1	AS:i:201	nM:i:0
+> r2	355	chr1	22258	3	77M417N23M	=	22812	654	ACACATGCCT..100	IIIIIIIIII..100	NH:i:2	HI:i:2	AS:i:201	nM:i:0
+> r2	403	chr1	22812	3	100M	=	22258	-654	TCAGTTTGTG..100	IIIIIIIIII..100	NH:i:2	HI:i:2	AS:i:201	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+1c1
+< chr1	22336	22752	2	2	1	0	3	78
+---
+> chr1	22335	22751	0	0	0	1	2	77
+--- Log.final.out
+5,8c5,8
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+<  Number of splices: Total |	0
+---
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	33.33%
+>  Average mapped length |	337.00
+>  Number of splices: Total |	1
+13,14c13,14
+<  Number of splices: Non-canonical |	0
+<  Mismatch rate per base, % |	-nan%
+---
+>  Number of splices: Non-canonical |	1
+>  Mismatch rate per base, % |	0.00%
+20,21c20,21
+<  Number of reads mapped to multiple loci |	3
+<  % of reads mapped to multiple loci |	100.00%
+---
+>  Number of reads mapped to multiple loci |	2
+>  % of reads mapped to multiple loci |	66.67%
+######## c163101
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	101	*	0	0	*	chr1	9364	0	GAATCACTCTTT	IIIIIIIIIIII	NH:i:0	HI:i:0	AS:i:289	nM:i:0	uT:A:4
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c163102
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	69	*	0	0	*	ctg4	12	0	T	I	NH:i:0	HI:i:0	AS:i:119	nM:i:1	uT:A:4
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c172788
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=103 rustar exit=1 
+--- Aligned.out.sam (STAR < > rustar)
+Error: alignment error: EXITING because of FATAL error: too many pieces pere read
+EXITING because of FATAL error: too many pieces pere read
+Nov 14 22:37:18 ...... FATAL ERROR, exiting
+######## c176223
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=1 
+--- Aligned.out.sam (STAR < > rustar)
+grep: out/rustar/Aligned.out.sam: No such file or directory
+1d0
+< r0	153	chr1	7	255	18M3088N22M	*	0	0	TAAATGACGC..40	IIIIIIIIII..40	NH:i:1	HI:i:1	AS:i:31	nM:i:4
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+1d0
+< chr1	25	3112	2	2	1	1	0	18
+Error: genome index error: sjdb flanking window (100 bp overhang) donor underflows for junction at original coords 24..3111 on chr 0
+######## c192118
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=136 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+0a1,2
+> r0	101	*	0	0	*	chr1	1427	0	T	I	NH:i:0	HI:i:0	AS:i:25	nM:i:0	uT:A:4
+> r0	153	chr1	1427	255	26M	*	0	0	TGCATTTGCACCCGAGTGGCTAATGA	IIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+######## c192396
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c208472
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	101	*	0	0	*	chr1	52	0	A	I	NH:i:0	HI:i:0	AS:i:98	nM:i:0	uT:A:4
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+1c1
+< N_unmapped	0	0	0
+---
+> N_unmapped	1	1	1
+3c3
+< N_noFeature	1	1	1
+---
+> N_noFeature	0	0	0
+--- Log.final.out
+######## c209303
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c247552
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c295432
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,4c1,4
+< r0	0	chr1	11165	1	2S64M	*	0	0	TAGTAATGTT..66	IIIIIIIIII..66	NH:i:4	HI:i:1	AS:i:62	nM:i:0
+< r0	256	chr1	5365	1	2S64M	*	0	0	TAGTAATGTT..66	IIIIIIIIII..66	NH:i:4	HI:i:2	AS:i:62	nM:i:0
+< r0	256	chr1	19165	1	2S64M	*	0	0	TAGTAATGTT..66	IIIIIIIIII..66	NH:i:4	HI:i:3	AS:i:62	nM:i:0
+< r0	256	chr1	15165	1	2S64M	*	0	0	TAGTAATGTT..66	IIIIIIIIII..66	NH:i:4	HI:i:4	AS:i:62	nM:i:0
+---
+> r0	0	chr1	5365	1	2S64M	*	0	0	TAGTAATGTT..66	IIIIIIIIII..66	NH:i:4	HI:i:1	AS:i:62	nM:i:0
+> r0	256	chr1	19165	1	2S64M	*	0	0	TAGTAATGTT..66	IIIIIIIIII..66	NH:i:4	HI:i:2	AS:i:62	nM:i:0
+> r0	256	chr1	15165	1	2S64M	*	0	0	TAGTAATGTT..66	IIIIIIIIII..66	NH:i:4	HI:i:3	AS:i:62	nM:i:0
+> r0	256	chr1	11165	1	2S64M	*	0	0	TAGTAATGTT..66	IIIIIIIIII..66	NH:i:4	HI:i:4	AS:i:62	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c295438
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c298766
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c320739
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c337078
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1c1
+< r0	0	chr1	17216	255	100M	*	0	0	CCAAACTAGG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+---
+> r0	0	chr1	17216	255	100M	*	0	0	CCAAACTAGG..100	**********..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c339116
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c339282
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c339318
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+0a1
+> chr1	17505	17724	2	2	0	1	0	31
+--- Log.final.out
+######## c339325
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1c1
+< r0	0	chrUn_gl000220	2670	255	72M	*	0	0	CCACTAATGT..72	IIIIIIIIII..72	NH:i:1	HI:i:1	AS:i:70	nM:i:0
+---
+> r0	0	chrUn_gl000220	2670	255	72M	*	0	0	CCACTAATGT..72	IIIIIIIIII..72	NH:i:1	HI:i:1	AS:i:69	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c339505
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c341514
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c341559
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c343423
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	0	chr1	1192	3	1S32M204N105M12S	*	0	0	CGATCGCTAC..150	IIIIIIIIII..150	NH:i:2	HI:i:1	AS:i:134	nM:i:0
+< r0	256	chr1	1192	3	1S32M204N101M9641N16M	*	0	0	CGATCGCTAC..150	IIIIIIIIII..150	NH:i:2	HI:i:2	AS:i:133	nM:i:6
+---
+> r0	0	chr1	1192	255	1S32M204N105M12S	*	0	0	CGATCGCTAC..150	IIIIIIIIII..150	NH:i:1	HI:i:1	AS:i:134	nM:i:0
+> r1	0	chr1	334	255	70M671N103M409N124M285N23M	*	0	0	TGATGAAAGG..320	IIIIIIIIII..320	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+1,2c1,4
+< chr1	1224	1427	1	1	0	0	1	32
+< chr1	1529	11169	1	1	0	0	1	16
+---
+> chr1	404	1074	1	1	1	1	0	70
+> chr1	1178	1586	0	0	1	1	0	103
+> chr1	1224	1427	1	1	0	1	0	32
+> chr1	1711	1995	1	5	1	1	0	23
+--- Log.final.out
+5,10c5,10
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+<  Number of splices: Total |	0
+<  Number of splices: Annotated (sjdb) |	0
+<  Number of splices: GT/AG |	0
+---
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	228.50
+>  Number of splices: Total |	4
+>  Number of splices: Annotated (sjdb) |	3
+>  Number of splices: GT/AG |	2
+12,14c12,14
+<  Number of splices: AT/AC |	0
+<  Number of splices: Non-canonical |	0
+<  Mismatch rate per base, % |	-nan%
+---
+>  Number of splices: AT/AC |	1
+>  Number of splices: Non-canonical |	1
+>  Mismatch rate per base, % |	0.00%
+20,21c20,21
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+---
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+29,30c29,30
+<  Number of reads unmapped: other |	1
+######## c343448
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c343457
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c344694
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c344704
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c344721
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1c1
+< r0	0	chr1	4216	255	11S107M22N182M	*	0	0	GTGGGGCCGC..300	IIIIIIIIII..300	NH:i:1	HI:i:1	AS:i:277	nM:i:5
+---
+> r0	0	chr1	4216	255	11S97M22N192M	*	0	0	GTGGGGCCGC..300	IIIIIIIIII..300	NH:i:1	HI:i:1	AS:i:281	nM:i:3
+--- SJ.out.tab (STAR < > rustar)
+1c1
+< chr1	4323	4344	2	2	0	1	0	107
+---
+> chr1	4313	4334	1	1	0	1	0	97
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	1.73%
+---
+>  Mismatch rate per base, % |	1.04%
+######## c344723
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c360627
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=1 
+--- Aligned.out.sam (STAR < > rustar)
+grep: out/rustar/Aligned.out.sam: No such file or directory
+1d0
+< r0	0	chr1	1	255	56M10499N44M	*	0	0	CTTCTGTAAA..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:89	nM:i:5
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+1d0
+< chr1	57	10555	2	2	1	1	0	44
+Error: genome index error: sjdb flanking window (100 bp overhang) donor underflows for junction at original coords 56..10554 on chr 0
+######## c365534
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=136 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	0	chr1	9907	255	100M	*	0	0	CTAGGTACAG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+######## c365560
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=136 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+######## c365729
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c381794
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c382642
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c382669
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+LOOP_DONE

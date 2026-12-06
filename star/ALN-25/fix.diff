@@ -1,0 +1,24 @@
+diff -ruN a/src/stats.rs b/src/stats.rs
+--- a/src/stats.rs
++++ b/src/stats.rs
+@@ -137,14 +137,16 @@
+             0 => {
+                 self.unmapped.fetch_add(1, Ordering::Relaxed);
+             }
++            // STAR tests nTr > outFilterMultimapNmax first (mappedFilter), so with
++            // --outFilterMultimapNmax 0 a read with one locus is "too many loci".
++            n if n > max_multimaps => {
++                self.too_many_loci.fetch_add(1, Ordering::Relaxed);
++            }
+             1 => {
+                 self.uniquely_mapped.fetch_add(1, Ordering::Relaxed);
+             }
+-            n if n <= max_multimaps => {
+-                self.multi_mapped.fetch_add(1, Ordering::Relaxed);
+-            }
+             _ => {
+-                self.too_many_loci.fetch_add(1, Ordering::Relaxed);
++                self.multi_mapped.fetch_add(1, Ordering::Relaxed);
+             }
+         }
+     }

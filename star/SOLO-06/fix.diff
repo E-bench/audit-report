@@ -1,0 +1,39 @@
+diff -ru a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs	2026-11-14 22:35:09
++++ b/src/solo/count.rs	2026-11-14 22:36:34
+@@ -1603,6 +1603,35 @@
+ 
+     // One {prefix}{soloOutFileNames[0]}<feature>/{raw,filtered}/ per feature.
+     for (fi, (feature, recorder)) in ctx.features.iter().zip(&ctx.recorders).enumerate() {
++        // `SoloContext::build` falls back to an internal Gene feature when
++        // --soloFeatures names none of Gene/GeneFull (e.g. `SJ` alone). STAR
++        // writes output only for the features on the command line
++        // (`ParametersSolo.cpp:210-221`, `Solo.cpp:81-82`), so that feature is
++        // collapsed (Velocyto reads its readInfo) but nothing is written.
++        if !params
++            .solo_features
++            .iter()
++            .any(|f| f == feature.dir_name())
++        {
++            if ctx.read_info[fi].is_some() {
++                let tmp_dir = params.output_path(&solo_dir);
++                std::fs::create_dir_all(&tmp_dir).map_err(|e| Error::io(e, &tmp_dir))?;
++                let (_body, mstats) = build_matrix_body(
++                    ctx,
++                    recorder,
++                    method,
++                    filtering,
++                    umi_len,
++                    pseudocount,
++                    &tmp_dir,
++                    ctx.read_info[fi].as_ref(),
++                )?;
++                if *feature == crate::solo::SoloFeature::Gene {
++                    gene_called = called_cells(&mstats.cells, &params.solo_cell_filter);
++                }
++            }
++            continue;
++        }
+         let feature_dir = params.output_path(&format!("{solo_dir}{}/", feature.dir_name()));
+         let raw_dir = feature_dir.join("raw");
+         std::fs::create_dir_all(&raw_dir).map_err(|e| Error::io(e, &raw_dir))?;

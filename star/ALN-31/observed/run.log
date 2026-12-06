@@ -1,0 +1,10 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+2c2
+< r0	256	chr1	1397	3	6M709N6M	*	0	0	CAATCGAACCTT	IIIIIIIIIIII	NH:i:2	HI:i:2147483648	AS:i:10	nM:i:0
+---
+> r0	256	chr1	1397	3	6M709N6M	*	0	0	CAATCGAACCTT	IIIIIIIIIIII	NH:i:2	HI:i:-2147483648	AS:i:10	nM:i:0
+--- SJ.out.tab (STAR < > rustar)

@@ -1,0 +1,5 @@
+star exit=0
+rustar exit=0
+differs: exonGeTrInfo.tab
+differs: genomeParameters.txt
+differs: Log.out

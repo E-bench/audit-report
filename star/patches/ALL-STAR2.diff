@@ -1,0 +1,275 @@
+diff --git a/source/Genome_genomeGenerate.cpp b/source/Genome_genomeGenerate.cpp
+index 213edf7..064f61c 100755
+--- a/source/Genome_genomeGenerate.cpp
++++ b/source/Genome_genomeGenerate.cpp
+@@ -187,6 +187,12 @@ void Genome::genomeGenerate() {
+         };
+     };
+ 
++    if (nSA==0) {//PackedArray::defineBits(...,0) would compute a length of (0-1)*wordLength/8 bytes
++        ostringstream errOut;
++        errOut << "EXITING because of INPUT ERROR: the genome sequences contain no A,C,G,T bases, the suffix array is empty\n";
++        exitWithError(errOut.str(),std::cerr, P.inOut->logMain, EXIT_CODE_INPUT_FILES, P);
++    };
++
+     // GstrandBit
+     GstrandBit = (char) (uint) floor(log(nGenome+P.limitSjdbInsertNsj*sjdbLength)/log(2))+1; //GstrandBit uses P.limitSjdbInsertNsj even if no insertion requested, in case it will be requested at the mapping stage
+     if (GstrandBit<32) GstrandBit=32; //TODO: should not this be 31? Need to test for small genomes. TODO: use simple access function for SA
+diff --git a/source/ReadAlign.cpp b/source/ReadAlign.cpp
+index 44dd1d4..53b31fd 100755
+--- a/source/ReadAlign.cpp
++++ b/source/ReadAlign.cpp
+@@ -28,19 +28,19 @@ ReadAlign::ReadAlign (Parameters& Pin, Genome &genomeIn, Transcriptome *TrIn, in
+         splitR[0]=new uint[P.maxNsplit]; splitR[1]=new uint[P.maxNsplit]; splitR[2]=new uint[P.maxNsplit];
+         //alignments
+         PC=new uiPC[P.seedPerReadNmax];
+-        WC=new uiWC[P.alignWindowsPerReadNmax];
+-        nWA=new uint[P.alignWindowsPerReadNmax];
+-        nWAP=new uint[P.alignWindowsPerReadNmax];
+-        WALrec=new uint[P.alignWindowsPerReadNmax];
+-        WlastAnchor=new uint[P.alignWindowsPerReadNmax];
++        WC=new uiWC[P.alignWindowsPerReadNmax+1];
++        nWA=new uint[P.alignWindowsPerReadNmax+1];
++        nWAP=new uint[P.alignWindowsPerReadNmax+1];
++        WALrec=new uint[P.alignWindowsPerReadNmax+1];
++        WlastAnchor=new uint[P.alignWindowsPerReadNmax+1];
+     
+-        WA=new uiWA*[P.alignWindowsPerReadNmax];
+-        for (uint ii=0;ii<P.alignWindowsPerReadNmax;ii++)
++        WA=new uiWA*[P.alignWindowsPerReadNmax+1];
++        for (uint ii=0;ii<P.alignWindowsPerReadNmax+1;ii++)
+             WA[ii]=new uiWA[P.seedPerWindowNmax];
+         WAincl = new bool [P.seedPerWindowNmax];        
+ 
+         #ifdef COMPILE_FOR_LONG_READS
+-        swWinCov = new uint[P.alignWindowsPerReadNmax];
++        swWinCov = new uint[P.alignWindowsPerReadNmax+1];
+         scoreSeedToSeed = new intScore [P.seedPerWindowNmax*(P.seedPerWindowNmax+1)/2];
+         scoreSeedBest = new intScore [P.seedPerWindowNmax];
+         scoreSeedBestInd = new uint [P.seedPerWindowNmax];
+@@ -51,7 +51,7 @@ ReadAlign::ReadAlign (Parameters& Pin, Genome &genomeIn, Transcriptome *TrIn, in
+ 
+     //aligns a.k.a. transcripts
+     trAll = new Transcript**[P.alignWindowsPerReadNmax+1];
+-    nWinTr = new uint[P.alignWindowsPerReadNmax];
++    nWinTr = new uint[P.alignWindowsPerReadNmax+1];
+     trArray = new Transcript[P.alignTranscriptsPerReadNmax];
+     trArrayPointer =  new Transcript*[P.alignTranscriptsPerReadNmax];
+     for (uint ii=0;ii<P.alignTranscriptsPerReadNmax;ii++)
+diff --git a/source/ReadAlignChunk_processChunks.cpp b/source/ReadAlignChunk_processChunks.cpp
+index 611613e..abfff1f 100755
+--- a/source/ReadAlignChunk_processChunks.cpp
++++ b/source/ReadAlignChunk_processChunks.cpp
+@@ -287,7 +287,12 @@ inline uint64 fastqReadOneLine(ifstream &streamIn, char *arrIn)
+     streamIn.getline(arrIn, DEF_readNameSeqLengthMax+1 );
+     lenIn = streamIn.gcount(); //=seqLength+1: includes \0 but not \n. We will replace \0 with \n
+     
+-    if ( int(arrIn[lenIn-2]) < 33 ) {//remove control char at the end if present
++    if (streamIn.eof() && !streamIn.fail())
++        ++lenIn; //last line of the file without \n: gcount() did not count a delimiter
++    if (lenIn==0)
++        return 0; //nothing was read
++    
++    if ( lenIn>=2 && int(arrIn[lenIn-2]) < 33 ) {//remove control char at the end if present. lenIn==1 is an empty line
+         --lenIn;
+     };
+     
+diff --git a/source/ReadAlign_assignAlignToWindow.cpp b/source/ReadAlign_assignAlignToWindow.cpp
+index c1f6fe6..53a7d9d 100644
+--- a/source/ReadAlign_assignAlignToWindow.cpp
++++ b/source/ReadAlign_assignAlignToWindow.cpp
+@@ -7,7 +7,8 @@ void ReadAlign::assignAlignToWindow(uint a1, uint aLength, uint aStr, uint aNrep
+ 
+     uint iW=winBin[aStr][a1>>P.winBinNbits];
+ 
+-    if (iW==uintWinBinMax || (!aAnchor && aLength < WALrec[iW]) ) return; //alignment does not belong to any window, or it's shorter than rec-length
++    if (iW==uintWinBinMax || iW>=nW) return; //alignment does not belong to any window, or to the slot of the window that reached --alignWindowsPerReadNmax (its counters are not initialized)
++    if (!aAnchor && aLength < WALrec[iW]) return; //it's shorter than rec-length
+ 
+     //check if this alignment overlaps with any other alignment in the window, record the longest of the two
+     {//do not check for overlap if this is an sj-align
+diff --git a/source/ReadAlign_createExtendWindowsWithAlign.cpp b/source/ReadAlign_createExtendWindowsWithAlign.cpp
+index c04fd21..af88d75 100644
+--- a/source/ReadAlign_createExtendWindowsWithAlign.cpp
++++ b/source/ReadAlign_createExtendWindowsWithAlign.cpp
+@@ -68,7 +68,7 @@ int ReadAlign::createExtendWindowsWithAlign(uint a1, uint aStr) {
+             WC[iWin][WC_gEnd]=WC[iWin][WC_gStart]=aBin;
+             ++nW;
+             if (nW>=P.alignWindowsPerReadNmax) {
+-                nW=P.alignWindowsPerReadNmax-1;
++                nW=P.alignWindowsPerReadNmax>0 ? P.alignWindowsPerReadNmax-1 : 0; //slot nW holds the window that reached the limit; it is not a usable window
+                 return EXIT_createExtendWindowsWithAlign_TOO_MANY_WINDOWS; //too many windows, do not record TODO: record a marker
+             };
+         } else {//record windows after merging
+diff --git a/source/ReadAlign_mapOneRead.cpp b/source/ReadAlign_mapOneRead.cpp
+index 1fd7ead..c3039d1 100644
+--- a/source/ReadAlign_mapOneRead.cpp
++++ b/source/ReadAlign_mapOneRead.cpp
+@@ -45,7 +45,7 @@ int ReadAlign::mapOneRead() {
+ 
+ 
+         // if the good piece is long, then try multiple times to map it
+-        uint Nstart = P.seedSearchStartLmax>0 && seedSearchStartLmax<splitR[1][ip] ? splitR[1][ip]/seedSearchStartLmax+1 : 1;
++        uint Nstart = seedSearchStartLmax>0 && seedSearchStartLmax<splitR[1][ip] ? splitR[1][ip]/seedSearchStartLmax+1 : 1;
+         uint Lstart = splitR[1][ip]/Nstart;  // length of segment to map.
+         bool flagDirMap=true;
+ 
+@@ -82,7 +82,9 @@ int ReadAlign::mapOneRead() {
+                     // off by default.
+                     uint Shift = iDir==0 ? ( splitR[0][ip] + istart*Lstart ) : \
+                                    ( splitR[0][ip] + splitR[1][ip] - istart*Lstart-1); //choose Shift for forward or reverse
+-                    uint seedLength = min(P.seedSearchLmax, iDir==0 ? (splitR[0][ip] + splitR[1][ip]-Shift):(Shift+1) );
++                    //the backward search is bounded by the start of the good piece, not of the read:
++                    //bases before the piece are N or the mate spacer, which the SAindex prefix cannot encode
++                    uint seedLength = min(P.seedSearchLmax, iDir==0 ? (splitR[0][ip] + splitR[1][ip]-Shift):(Shift+1-splitR[0][ip]) );
+                     maxMappableLength2strands(Shift, seedLength, iDir, 0, mapGen.nSA-1, L, splitR[2][ip]);//L=max mappable length, unique or multiple
+                 };
+ 
+diff --git a/source/ReadAlign_storeAligns.cpp b/source/ReadAlign_storeAligns.cpp
+index 1aaa59e..ccacf4b 100644
+--- a/source/ReadAlign_storeAligns.cpp
++++ b/source/ReadAlign_storeAligns.cpp
+@@ -37,18 +37,17 @@ void ReadAlign::storeAligns (uint iDir, uint Shift, uint Nrep, uint L, uint indS
+     };
+ 
+     iP=iP+1; //this is the insertion place
+-    for (int ii=nP-1;ii>=iP;ii--) {//move old entries to free space for the new one
+-        for (int jj=0;jj<PC_SIZE;jj++) PC[ii+1][jj]=PC[ii][jj];
+-    };
+-
+-    nP++; //now nP is the new number of elements
+-//
+-    if (nP > P.seedPerReadNmax) {
++    if (nP >= P.seedPerReadNmax) {//check before the entries are moved: PC has seedPerReadNmax elements, PC[nP] would be written
+         ostringstream errOut;
+         errOut <<"EXITING because of FATAL error: too many pieces pere read\n" ;
+         errOut <<"SOLUTION: increase input parameter --seedPerReadNmax";
+         exitWithError(errOut.str(),std::cerr, P.inOut->logMain, EXIT_CODE_RUNTIME, P);
+     };
++    for (int ii=nP-1;ii>=iP;ii--) {//move old entries to free space for the new one
++        for (int jj=0;jj<PC_SIZE;jj++) PC[ii+1][jj]=PC[ii][jj];
++    };
++
++    nP++; //now nP is the new number of elements
+   #else
+ //     int iP3;
+ //     for (iP3=nP-1; iP3>=0; iP3--) {
+diff --git a/source/SequenceFuns.cpp b/source/SequenceFuns.cpp
+index e9e663d..e20f690 100644
+--- a/source/SequenceFuns.cpp
++++ b/source/SequenceFuns.cpp
+@@ -172,18 +172,18 @@ uint convertNucleotidesToNumbersRemoveControls(const char* R0, char* R1, const u
+     for (uint jj=0;jj<Lread;jj++) {
+         switch (int(R0[jj])){
+             case (65): case(97):
+-                R1[jj]=char(0);break;//A
++                R1[iR1]=char(0);break;//A
+             case (67): case(99):
+-                R1[jj]=char(1);break;//C
++                R1[iR1]=char(1);break;//C
+             case (71): case(103):
+-                R1[jj]=char(2);break;//G
++                R1[iR1]=char(2);break;//G
+             case (84): case(116):
+-                R1[jj]=char(3);break;//T
++                R1[iR1]=char(3);break;//T
+             default:
+                 if (int(R0[jj]) < 32) {//control characters are skipped
+                     continue;
+                 } else {//all non-control non-ACGT characters are convreted to N
+-                    R1[jj]=char(4);//anything else
++                    R1[iR1]=char(4);//anything else
+                 };
+         };
+         ++iR1;
+diff --git a/source/SoloFeature_cellFiltering.cpp b/source/SoloFeature_cellFiltering.cpp
+index a848759..36a4bc8 100644
+--- a/source/SoloFeature_cellFiltering.cpp
++++ b/source/SoloFeature_cellFiltering.cpp
+@@ -5,7 +5,11 @@
+ void SoloFeature::cellFiltering()
+ {    
+ 
+-    if (pSolo.cellFilter.type[0]=="None" ||  nCB<1) {//no filtering, or no cells to filter
++    if (pSolo.cellFilter.type[0]=="None") {//no filtering
++        return;
++    };
++    if (nCB<1) {//no cells to filter: Summary.csv still prints filteredCells, set it to 0
++        filteredCells.reset(0);
+         return;
+     };
+     
+diff --git a/source/genomeSAindex.cpp b/source/genomeSAindex.cpp
+index 140b171..583ff7c 100644
+--- a/source/genomeSAindex.cpp
++++ b/source/genomeSAindex.cpp
+@@ -139,12 +139,13 @@ void genomeSAindexChunk(char * G, PackedArray & SA, Parameters & P, PackedArray
+ 
+             if ( (int)iL==iL4 ) {//this suffix contains N and does not belong in SAi
+                 for (uint iL1=iL; iL1 < mapGen.pGe.gSAindexNbases; iL1++) {
++                    if (ind0[iL1]==(uint)-1) continue;//no index recorded at this length yet: ind0=-1 would address the last index of the previous length
+                     SAi.writePacked(mapGen.genomeSAindexStart[iL1]+ind0[iL1],SAi[mapGen.genomeSAindexStart[iL1]+ind0[iL1]] | mapGen.SAiMarkNmaskC);
+                 };
+                 break;//break the iL cycle
+             };
+ 
+-            if ( indPref > ind0[iL] || isa==0 ) {//new && good index, record it
++            if ( ind0[iL]==(uint)-1 || indPref > ind0[iL] ) {//new && good index, record it. ind0=-1: first index of this length (not always at isa==0)
+ 
+                 SAi.writePacked(mapGen.genomeSAindexStart[iL]+indPref, isa);
+ 
+diff --git a/source/readLoad.cpp b/source/readLoad.cpp
+index 4adc953..cc3519f 100644
+--- a/source/readLoad.cpp
++++ b/source/readLoad.cpp
+@@ -68,7 +68,7 @@ int readLoad(istream& readInStream, Parameters& P, uint& Lread, uint& LreadOrigi
+             errOut << readName <<'\n'<< Seq <<'\n'<< Qual <<'\n'<< "SOLUTION: fix your fastq file\n";
+             exitWithError(errOut.str(),std::cerr, P.inOut->logMain, EXIT_CODE_INPUT_FILES, P);
+         };
+-        if (P.outQSconversionAdd!=0) {
++        if (P.outQSconversionAdd!=0 && P.outFilterBySJoutStage!=2) {//2nd stage of BySJout re-reads the held reads, whose qualities were converted in the 1st stage
+             for (uint ii=0;ii<LreadOriginal;ii++) {
+                 int qs=int(Qual[ii])+P.outQSconversionAdd;
+                 if (qs<33) {
+diff --git a/source/soloInputFeatureUMI.cpp b/source/soloInputFeatureUMI.cpp
+index b0f87aa..920d4ee 100644
+--- a/source/soloInputFeatureUMI.cpp
++++ b/source/soloInputFeatureUMI.cpp
+@@ -23,7 +23,10 @@ bool soloInputFeatureUMI(fstream *strIn, int32 featureType, bool readInfoYes, ar
+         case SoloFeatureTypes::SJ :
+             uint64 sj[2];
+             *strIn >> sj[0] >> sj[1];
+-            feature=(uint32) binarySearch2(sj[0],sj[1],sjAll[0].data(),sjAll[1].data(),sjAll[0].size());
++            {//binarySearch2 returns -1 or -2 for a junction that is not in the list: map both to "no feature"
++                int sjInd = binarySearch2(sj[0],sj[1],sjAll[0].data(),sjAll[1].data(),sjAll[0].size());
++                feature = (sjInd<0 ? (uint32)-1 : (uint32) sjInd);
++            };
+             break;
+ 
+         case SoloFeatureTypes::Transcript3p :
+diff --git a/source/stitchAlignToTranscript.cpp b/source/stitchAlignToTranscript.cpp
+index c6bd9d1..b24caae 100644
+--- a/source/stitchAlignToTranscript.cpp
++++ b/source/stitchAlignToTranscript.cpp
+@@ -318,7 +318,7 @@ intScore stitchAlignToTranscript(uint rAend, uint gAend, uint rBstart, uint gBst
+                 trA->nMM += nMM;
+                 trA->nMatch += nMatch;
+ 
+-                if (Del>=P.alignIntronMin) {
++                if (Del>=P.alignIntronMin || (nDel>0 && trA->sjAnnot[trA->nExons-1]==1)) {//an annotated junction shorter than alignIntronMin is a junction, not a deletion
+                     trA->nGap += nDel;
+                     trA->lGap += Del;
+                 } else {
+diff --git a/source/twoPassRunPass1.cpp b/source/twoPassRunPass1.cpp
+index 5f3eb46..79830fa 100644
+--- a/source/twoPassRunPass1.cpp
++++ b/source/twoPassRunPass1.cpp
+@@ -34,6 +34,8 @@ void twoPassRunPass1(Parameters &P, Genome &genomeMain, Transcriptome *transcrip
+ 
+     P1.outFilterBySJoutStage=0;
+ 
++    P1.outSJ.yes=true; //the 1st pass collects its junctions whatever --outSJtype says (chunkOutSJ is not allocated otherwise)
++
+     P1.outReadsUnmapped="None";
+ 
+     P1.outFileNamePrefix=P.twoPass.dir;

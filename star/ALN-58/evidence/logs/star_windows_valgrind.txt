@@ -1,0 +1,133 @@
+== c192211:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 1000 --seedSearchStartLmax 25 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=124 time=10.028530207
+DBG READ @r0 Lread=485 nP=58 nW=3 nWall=3 mapMarker=0
+DBG WIN 0 chr=0 str=1 bins=0-3 nWA=226 WALrec=0
+DBG WIN 1 chr=1 str=0 bins=4-7 nWA=4 WALrec=0
+DBG WIN 2 chr=1 str=1 bins=4-7 nWA=2 WALrec=0
+== c365589:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --seedPerWindowNmax 1000 --seedSearchLmax 2 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=124 time=10.009434654
+DBG READ @r0 Lread=320 nP=27 nW=1 nWall=1 mapMarker=0
+DBG WIN 0 chr=13 str=0 bins=13-13 nWA=799 WALrec=0
+== c365618:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --seedPerWindowNmax 1000 --seedSearchLmax 2 --seedSearchStartLmax 20 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=124 time=10.009351449
+DBG READ @r0 Lread=100 nP=25 nW=1 nWall=1 mapMarker=0
+DBG WIN 0 chr=19 str=0 bins=19-19 nWA=510 WALrec=0
+== c192166:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 1000 --seedSearchLmax 2 --seedSearchStartLmax 20 --clip3pAdapterMMp 0.3 0.3 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=124 time=10.034052913
+DBG READ @r0 Lread=201 nP=46 nW=1 nWall=1 mapMarker=0
+DBG WIN 0 chr=5 str=0 bins=5-5 nWA=908 WALrec=0
+== c192167:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --clip3pAfterAdapterNbases 10 10 --seedPerWindowNmax 1000 --seedSearchLmax 2 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=124 time=10.009301724
+DBG READ @r0 Lread=201 nP=22 nW=1 nWall=1 mapMarker=0
+DBG WIN 0 chr=18 str=0 bins=18-18 nWA=313 WALrec=0
+== c192163:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 1000 --seedSearchLmax 2 --seedSearchStartLmax 20 --seedPerReadNmax 20 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=124 time=10.009856198
+DBG READ @r0 Lread=72 nP=17 nW=2 nWall=2 mapMarker=0
+DBG WIN 0 chr=10 str=0 bins=10-10 nWA=138 WALrec=0
+DBG WIN 1 chr=13 str=0 bins=13-13 nWA=462 WALrec=0
+## c192211 seedPerWindowNmax 50
+== c192211:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 50 --seedSearchStartLmax 25 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=0 time=.067055397
+## c192211 seedPerWindowNmax 52
+== c192211:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 52 --seedSearchStartLmax 25 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=0 time=.066944958
+## c192211 seedPerWindowNmax 54
+== c192211:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 54 --seedSearchStartLmax 25 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=0 time=.068365457
+## c192211 seedPerWindowNmax 56
+== c192211:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 56 --seedSearchStartLmax 25 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=0 time=.069354266
+## c192211 seedPerWindowNmax 58
+== c192211:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 58 --seedSearchStartLmax 25 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=0 time=.068368697
+## c192211 seedPerWindowNmax 60
+== c192211:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 60 --seedSearchStartLmax 25 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=0 time=.069773567
+## c192211 seedPerWindowNmax 62
+== c192211:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerWindowNmax 62 --seedSearchStartLmax 25 --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=0 time=.069838861
+######## valgrind
+== c362616:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --outSAMattributes NH HI AS nM NM MD jM jI XS MC --seedPerReadNmax 5 --genomeDir out/star/idx --outFileNamePrefix out/star/
+Memcheck, a memory error detector
+Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+Command: $SRF/rc_res_alignB/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --outSAMattributes NH HI AS nM NM MD jM jI XS MC --seedPerReadNmax 5 --genomeDir out/star/idx --outFileNamePrefix out/star/
+Invalid write of size 8
+   at 0x4FA77A: ReadAlign::storeAligns(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long*, unsigned long long) (ReadAlign_storeAligns.cpp:41)
+   by 0x50A86E: ReadAlign::maxMappableLength2strands(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long&, unsigned long long) (ReadAlign_maxMappableLength2strands.cpp:111)
+   by 0x4FE0DD: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:73)
+   by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+   by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+   by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+   by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+   by 0x426FE5: main (STAR.cpp:201)
+ Address 0x4fe6910 is 0 bytes after a block of size 320 alloc'd
+   at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+   by 0x4CCAF2: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:30)
+   by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+   by 0x426FBC: main (STAR.cpp:197)
+Invalid write of size 8
+   at 0x4FA785: ReadAlign::storeAligns(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long*, unsigned long long) (ReadAlign_storeAligns.cpp:41)
+   by 0x50A86E: ReadAlign::maxMappableLength2strands(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long&, unsigned long long) (ReadAlign_maxMappableLength2strands.cpp:111)
+   by 0x4FE0DD: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:73)
+   by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+   by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+   by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+   by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+   by 0x426FE5: main (STAR.cpp:201)
+ Address 0x4fe6918 is 8 bytes after a block of size 320 alloc'd
+   at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+   by 0x4CCAF2: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:30)
+== c190301:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedSearchLmax 20 --seedSplitMin 1 --genomeDir out/star/idx --outFileNamePrefix out/star/
+Memcheck, a memory error detector
+Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+Command: $SRF/rc_res_alignB/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedSearchLmax 20 --seedSplitMin 1 --genomeDir out/star/idx --outFileNamePrefix out/star/
+Invalid read of size 8
+   at 0x50A6A5: operator[] (PackedArray.h:30)
+   by 0x50A6A5: ReadAlign::maxMappableLength2strands(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long&, unsigned long long) (ReadAlign_maxMappableLength2strands.cpp:42)
+   by 0x4FE04B: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:86)
+   by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+   by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+   by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+   by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+   by 0x426FE5: main (STAR.cpp:201)
+ Address 0x2000000004fa6481 is not stack'd, malloc'd or (recently) free'd
+Process terminating with default action of signal 11 (SIGSEGV)
+ General Protection Fault
+   at 0x50A6A5: operator[] (PackedArray.h:30)
+   by 0x50A6A5: ReadAlign::maxMappableLength2strands(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long&, unsigned long long) (ReadAlign_maxMappableLength2strands.cpp:42)
+   by 0x4FE04B: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:86)
+   by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+   by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+   by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+   by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+   by 0x426FE5: main (STAR.cpp:201)
+HEAP SUMMARY:
+    in use at exit: 155,616,417 bytes in 11,252 blocks
+  total heap usage: 12,798 allocs, 1,546 frees, 155,926,159 bytes allocated
+LEAK SUMMARY:
+   definitely lost: 23,472 bytes in 204 blocks
+   indirectly lost: 3,601 bytes in 116 blocks
+== c188111:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --clip3pAdapterMMp 0 0 --twopassMode Basic --outSJtype None --genomeDir out/star/idx --outFileNamePrefix out/star/
+Memcheck, a memory error detector
+Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+Command: $SRF/rc_res_alignB/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --clip3pAdapterMMp 0 0 --twopassMode Basic --outSJtype None --genomeDir out/star/idx --outFileNamePrefix out/star/
+Warning: set address range perms: large range [0xb06d040, 0x3bb660bf) (undefined)
+Conditional jump or move depends on uninitialised value(s)
+   at 0x50F4BB: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:99)
+   by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+   by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+   by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+   by 0x49CB57: twoPassRunPass1(Parameters&, Genome&, Transcriptome*, SjdbClass&) (twoPassRunPass1.cpp:73)
+   by 0x426E80: main (STAR.cpp:170)
+ Uninitialised value was created by a stack allocation
+   at 0x426B4D: main (STAR.cpp:59)
+Use of uninitialised value of size 8
+   at 0x509491: outputSJ(ReadAlignChunk**, Parameters&) (outputSJ.cpp:29)
+   by 0x49CB66: twoPassRunPass1(Parameters&, Genome&, Transcriptome*, SjdbClass&) (twoPassRunPass1.cpp:74)
+   by 0x426E80: main (STAR.cpp:170)
+ Uninitialised value was created by a heap allocation
+   at 0x4846FB5: operator new(unsigned long) (vg_replace_malloc.c:487)
+rc=0

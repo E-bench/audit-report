@@ -1,0 +1,6 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+./run.sh: line 9: 2357565 Segmentation fault      (core dumped) $STAR --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerReadNmax 5 --seedSplitMin 2 --outSAMattributes NH HI AS nM NM MD jM jI XS MC --genomeDir out/star/idx --outFileNamePrefix out/star/ > out/star/run.log 2>&1
+star exit=139
+rustar exit=1
+--- Aligned.out.sam (STAR < > rustar)

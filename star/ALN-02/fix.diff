@@ -1,0 +1,23 @@
+diff -ruN a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -1193,11 +1193,19 @@
+                         == joint_pairs[j].mate2_transcript.genome_start
+                     && joint_pairs[i].mate2_transcript.is_reverse
+                         == joint_pairs[j].mate2_transcript.is_reverse;
++                // STAR drops a transcript only when ALL its blocks, of both mates, lie
++                // on blocks of a higher-scoring one (stitchWindowAligns.cpp:267-275,
++                // blocksOverlap over the whole transcript). Testing mate 2 alone also
++                // removed pairs whose mate 1 has another splice or indel placement.
+                 if same_pos
+                     && joint_pairs[i].combined_wt_score < joint_pairs[j].combined_wt_score
+                     && exons_subset(
+                         &joint_pairs[i].mate2_transcript.exons,
+                         &joint_pairs[j].mate2_transcript.exons,
++                    )
++                    && exons_subset(
++                        &joint_pairs[i].mate1_transcript.exons,
++                        &joint_pairs[j].mate1_transcript.exons,
+                     )
+                 {
+                     keep[i] = false;

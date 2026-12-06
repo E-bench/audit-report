@@ -1,0 +1,10 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+1c1
+< chr1	2081	4997	1	1	0	0	1	12
+---
+> chr1	2081	4997	1	1	0	1	0	12

@@ -1,0 +1,65 @@
+diff -ru a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs	2026-11-14 22:35:09
++++ b/src/solo/count.rs	2026-11-14 22:36:34
+@@ -1907,6 +1907,7 @@
+             &sj_records,
+             &row,
+             method,
++            filtering,
+             umi_len,
+             &sj_dir.join(&matrix_name),
+             order.len(),
+@@ -2051,6 +2052,7 @@
+     records: &[crate::solo::SjCountRecord],
+     row: &HashMap<(u64, u64), u32>,
+     method: UmiDedup,
++    filtering: UmiFiltering,
+     umi_len: usize,
+     matrix_path: &Path,
+     n_junctions: usize,
+@@ -2074,22 +2076,37 @@
+         let mut i = 0;
+         while i < recs.len() {
+             let cb = recs[i].cb;
+-            // junction row → (umi → read count) for this cell.
+-            let mut sj_umis: HashMap<u32, HashMap<u64, u32>> = HashMap::default();
++            // umi → (junction row → read count) for this cell.
++            let mut umi_sjs: HashMap<u64, HashMap<u32, u32>> = HashMap::default();
+             while i < recs.len() && recs[i].cb == cb {
+                 let r = recs[i];
+                 if let Some(&rw) = row.get(&(r.intron_start, r.intron_end)) {
+-                    *sj_umis.entry(rw).or_default().entry(r.umi).or_insert(0) += 1;
++                    *umi_sjs.entry(r.umi).or_default().entry(rw).or_insert(0) += 1;
+                     counts.reads += 1;
+                     counts.exact += u64::from(r.exact);
+                 }
+                 i += 1;
+             }
+-            let mut entries: Vec<(u32, u64)> = sj_umis
+-                .into_iter()
+-                .map(|(rw, umis)| (rw, dedup_count(&umis, method, umi_len)))
+-                .filter(|&(_, c)| c > 0)
+-                .collect();
++            // STAR collapses SJ records with the same `collapseUMIall` as genes
++            // (`SoloFeature_processRecords.cpp:50-55`), so `--soloUMIfiltering`
++            // applies to junctions too: a UMI seen on several junctions (as for
++            // every read that crosses two junctions) is a "multi-gene" UMI
++            // (`SoloFeature_collapseUMIall.cpp:57-77, 116`).
++            let mut entries: Vec<(u32, u64)> = if filtering == UmiFiltering::MultiGeneUmiCr {
++                multi_gene_umi_cr_counts(&umi_sjs, umi_len)
++            } else {
++                let mut sj_umis: HashMap<u32, HashMap<u64, u32>> = HashMap::default();
++                for (&umi, sjs) in &umi_sjs {
++                    for (&rw, &rc) in filter_multi_gene_umi(sjs, filtering) {
++                        *sj_umis.entry(rw).or_default().entry(umi).or_insert(0) += rc;
++                    }
++                }
++                sj_umis
++                    .into_iter()
++                    .map(|(rw, umis)| (rw, dedup_count(&umis, method, umi_len)))
++                    .filter(|&(_, c)| c > 0)
++                    .collect()
++            };
+             entries.sort_unstable_by_key(|&(rw, _)| rw);
+             if !entries.is_empty() {
+                 counts.cells += 1;

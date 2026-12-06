@@ -1,0 +1,921 @@
+##### c000257
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+27,30c27,30
+<             Number of reads unmapped: too short |	0
+<                  % of reads unmapped: too short |	0.00%
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>             Number of reads unmapped: too short |	1
+>                  % of reads unmapped: too short |	100.00%
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c000261
+22,23c22,23
+<         Number of reads mapped to too many loci |	0
+<              % of reads mapped to too many loci |	0.00%
+---
+>         Number of reads mapped to too many loci |	1
+>              % of reads mapped to too many loci |	50.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	50.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c000262
+27,30c27,30
+<             Number of reads unmapped: too short |	0
+<                  % of reads unmapped: too short |	0.00%
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	50.00%
+---
+>             Number of reads unmapped: too short |	1
+>                  % of reads unmapped: too short |	50.00%
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c000263
+27,30c27,30
+<             Number of reads unmapped: too short |	0
+<                  % of reads unmapped: too short |	0.00%
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	50.00%
+---
+>             Number of reads unmapped: too short |	1
+>                  % of reads unmapped: too short |	50.00%
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c000726
+1,8c1,8
+< r0	99	chr1	8776	1	15M283N74M589N119M690N53M2I37M	=	9095	1896	NH:i:4	HI:i:1	AS:i:591	nM:i:0
+< r0	147	chr1	9095	1	53M589N119M690N53M2I73M	=	8776	-1896	NH:i:4	HI:i:1	AS:i:591	nM:i:0
+< r0	355	chr1	8776	1	15M283N74M589N119M690N53M2I37M	=	9095	1896	NH:i:4	HI:i:2	AS:i:591	nM:i:0
+< r0	403	chr1	9095	1	53M589N119M690N54M2I72M	=	8776	-1896	NH:i:4	HI:i:2	AS:i:591	nM:i:0
+< r0	355	chr1	8776	1	15M283N74M589N119M690N54M2I36M	=	9095	1896	NH:i:4	HI:i:3	AS:i:591	nM:i:0
+< r0	403	chr1	9095	1	53M589N119M690N53M2I73M	=	8776	-1896	NH:i:4	HI:i:3	AS:i:591	nM:i:0
+< r0	355	chr1	8776	1	15M283N74M589N119M690N54M2I36M	=	9095	1896	NH:i:4	HI:i:4	AS:i:591	nM:i:0
+< r0	403	chr1	9095	1	53M589N119M690N54M2I72M	=	8776	-1896	NH:i:4	HI:i:4	AS:i:591	nM:i:0
+---
+> r0	99	chr1	8776	1	15M283N74M589N119M690N54M2I36M	=	9095	1896	NH:i:4	HI:i:1	AS:i:591	nM:i:0
+> r0	147	chr1	9095	1	53M589N119M690N54M2I72M	=	8776	-1896	NH:i:4	HI:i:1	AS:i:591	nM:i:0
+> r0	355	chr1	8776	1	15M283N74M589N119M690N54M2I36M	=	9095	1896	NH:i:4	HI:i:2	AS:i:591	nM:i:0
+> r0	403	chr1	9095	1	53M589N119M690N53M2I73M	=	8776	-1896	NH:i:4	HI:i:2	AS:i:591	nM:i:0
+> r0	355	chr1	8776	1	15M283N74M589N119M690N53M2I37M	=	9095	1896	NH:i:4	HI:i:3	AS:i:591	nM:i:0
+> r0	403	chr1	9095	1	53M589N119M690N54M2I72M	=	8776	-1896	NH:i:4	HI:i:3	AS:i:591	nM:i:0
+> r0	355	chr1	8776	1	15M283N74M589N119M690N53M2I37M	=	9095	1896	NH:i:4	HI:i:4	AS:i:591	nM:i:0
+> r0	403	chr1	9095	1	53M589N119M690N53M2I73M	=	8776	-1896	NH:i:4	HI:i:4	AS:i:591	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c000731
+1c1
+< r0	99	chr1	2880	3	78M248N65M23I134M	=	3322	542	NH:i:2	HI:i:1	AS:i:329	nM:i:0
+---
+> r0	99	chr1	2880	3	78M248N88M23I111M	=	3322	542	NH:i:2	HI:i:1	AS:i:329	nM:i:0
+3c3
+< r0	355	chr1	2880	3	78M248N88M23I111M	=	3322	542	NH:i:2	HI:i:2	AS:i:329	nM:i:0
+---
+> r0	355	chr1	2880	3	78M248N65M23I134M	=	3322	542	NH:i:2	HI:i:2	AS:i:329	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c000732
+1c1
+< r0	99	chr1	4882	3	81M533N62M17I88M	=	5558	764	NH:i:2	HI:i:1	AS:i:283	nM:i:0
+---
+> r0	99	chr1	4882	3	81M533N63M17I87M	=	5558	764	NH:i:2	HI:i:1	AS:i:283	nM:i:0
+3c3
+< r0	355	chr1	4882	3	81M533N63M17I87M	=	5558	764	NH:i:2	HI:i:2	AS:i:283	nM:i:0
+---
+> r0	355	chr1	4882	3	81M533N62M17I88M	=	5558	764	NH:i:2	HI:i:2	AS:i:283	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c000744
+1c1
+< r0	99	chr1	8754	3	30M290N50M11I24M589N35M	=	10572	1918	NH:i:2	HI:i:1	AS:i:216	nM:i:0
+---
+> r0	99	chr1	8754	3	30M290N61M11I13M589N35M	=	10572	1918	NH:i:2	HI:i:1	AS:i:216	nM:i:0
+3c3
+< r0	355	chr1	8754	3	30M290N61M11I13M589N35M	=	10572	1918	NH:i:2	HI:i:2	AS:i:216	nM:i:0
+---
+> r0	355	chr1	8754	3	30M290N50M11I24M589N35M	=	10572	1918	NH:i:2	HI:i:2	AS:i:216	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c000763
+1c1
+< r0	99	chr1	1049	3	75M682N72M3I25M	=	2246	1297	NH:i:2	HI:i:1	AS:i:263	nM:i:0
+---
+> r0	99	chr1	1049	3	75M682N74M3I23M	=	2246	1297	NH:i:2	HI:i:1	AS:i:263	nM:i:0
+3c3
+< r0	355	chr1	1049	3	75M682N74M3I23M	=	2246	1297	NH:i:2	HI:i:2	AS:i:263	nM:i:0
+---
+> r0	355	chr1	1049	3	75M682N72M3I25M	=	2246	1297	NH:i:2	HI:i:2	AS:i:263	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001144
+1,4c1,4
+< r0	0	chr1	11165	1	2S64M	*	0	0	NH:i:4	HI:i:1	AS:i:62	nM:i:0
+< r0	256	chr1	5365	1	2S64M	*	0	0	NH:i:4	HI:i:2	AS:i:62	nM:i:0
+< r0	256	chr1	19165	1	2S64M	*	0	0	NH:i:4	HI:i:3	AS:i:62	nM:i:0
+< r0	256	chr1	15165	1	2S64M	*	0	0	NH:i:4	HI:i:4	AS:i:62	nM:i:0
+---
+> r0	0	chr1	5365	1	2S64M	*	0	0	NH:i:4	HI:i:1	AS:i:62	nM:i:0
+> r0	256	chr1	19165	1	2S64M	*	0	0	NH:i:4	HI:i:2	AS:i:62	nM:i:0
+> r0	256	chr1	15165	1	2S64M	*	0	0	NH:i:4	HI:i:3	AS:i:62	nM:i:0
+> r0	256	chr1	11165	1	2S64M	*	0	0	NH:i:4	HI:i:4	AS:i:62	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001158
+1,12c1,12
+< r0	99	chr1	11165	0	2S64M	=	11165	64	NH:i:10	HI:i:1	AS:i:126	nM:i:0
+< r0	147	chr1	11165	0	2S64M	=	11165	-64	NH:i:10	HI:i:1	AS:i:126	nM:i:0
+< r0	355	chr1	5365	0	2S64M	=	5365	64	NH:i:10	HI:i:2	AS:i:126	nM:i:0
+< r0	403	chr1	5365	0	2S64M	=	5365	-64	NH:i:10	HI:i:2	AS:i:126	nM:i:0
+< r0	355	chr1	19165	0	2S64M	=	19165	64	NH:i:10	HI:i:3	AS:i:126	nM:i:0
+< r0	403	chr1	19165	0	2S64M	=	19165	-64	NH:i:10	HI:i:3	AS:i:126	nM:i:0
+< r0	355	chr1	15165	0	2S64M	=	15165	64	NH:i:10	HI:i:4	AS:i:126	nM:i:0
+< r0	403	chr1	15165	0	2S64M	=	15165	-64	NH:i:10	HI:i:4	AS:i:126	nM:i:0
+< r0	355	chr1	11165	0	2S64M	=	15165	4064	NH:i:10	HI:i:5	AS:i:125	nM:i:0
+< r0	403	chr1	15165	0	2S64M	=	11165	-4064	NH:i:10	HI:i:5	AS:i:125	nM:i:0
+< r0	355	chr1	15165	0	2S64M	=	19165	4064	NH:i:10	HI:i:6	AS:i:125	nM:i:0
+< r0	403	chr1	19165	0	2S64M	=	15165	-4064	NH:i:10	HI:i:6	AS:i:125	nM:i:0
+---
+> r0	99	chr1	5365	0	2S64M	=	5365	64	NH:i:10	HI:i:1	AS:i:126	nM:i:0
+> r0	147	chr1	5365	0	2S64M	=	5365	-64	NH:i:10	HI:i:1	AS:i:126	nM:i:0
+> r0	355	chr1	19165	0	2S64M	=	19165	64	NH:i:10	HI:i:2	AS:i:126	nM:i:0
+> r0	403	chr1	19165	0	2S64M	=	19165	-64	NH:i:10	HI:i:2	AS:i:126	nM:i:0
+> r0	355	chr1	15165	0	2S64M	=	15165	64	NH:i:10	HI:i:3	AS:i:126	nM:i:0
+> r0	403	chr1	15165	0	2S64M	=	15165	-64	NH:i:10	HI:i:3	AS:i:126	nM:i:0
+> r0	355	chr1	11165	0	2S64M	=	11165	64	NH:i:10	HI:i:4	AS:i:126	nM:i:0
+> r0	403	chr1	11165	0	2S64M	=	11165	-64	NH:i:10	HI:i:4	AS:i:126	nM:i:0
+> r0	355	chr1	15165	0	2S64M	=	19165	4064	NH:i:10	HI:i:5	AS:i:125	nM:i:0
+> r0	403	chr1	19165	0	2S64M	=	15165	-4064	NH:i:10	HI:i:5	AS:i:125	nM:i:0
+> r0	355	chr1	11165	0	2S64M	=	15165	4064	NH:i:10	HI:i:6	AS:i:125	nM:i:0
+> r0	403	chr1	15165	0	2S64M	=	11165	-4064	NH:i:10	HI:i:6	AS:i:125	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001466
+1c1
+< r0	99	ctg12	37	3	38S75M120N86M2I64M	=	284	345	NH:i:2	HI:i:1	AS:i:311	nM:i:0
+---
+> r0	99	ctg12	37	3	38S75M120N88M2I62M	=	284	345	NH:i:2	HI:i:1	AS:i:311	nM:i:0
+3c3
+< r0	355	ctg12	37	3	38S75M120N88M2I62M	=	284	345	NH:i:2	HI:i:2	AS:i:311	nM:i:0
+---
+> r0	355	ctg12	37	3	38S75M120N86M2I64M	=	284	345	NH:i:2	HI:i:2	AS:i:311	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001470
+1,8c1,8
+< r0	99	ctg6	28	1	11S84M120N63M7I87M	=	28	354	NH:i:4	HI:i:1	AS:i:438	nM:i:0
+< r0	147	ctg6	28	1	11S84M120N63M7I87M	=	28	-354	NH:i:4	HI:i:1	AS:i:438	nM:i:0
+< r0	355	ctg6	28	1	11S84M120N63M7I87M	=	28	354	NH:i:4	HI:i:2	AS:i:438	nM:i:0
+< r0	403	ctg6	28	1	11S84M120N65M7I85M	=	28	-354	NH:i:4	HI:i:2	AS:i:438	nM:i:0
+< r0	355	ctg6	28	1	11S84M120N65M7I85M	=	28	354	NH:i:4	HI:i:3	AS:i:438	nM:i:0
+< r0	403	ctg6	28	1	11S84M120N63M7I87M	=	28	-354	NH:i:4	HI:i:3	AS:i:438	nM:i:0
+< r0	355	ctg6	28	1	11S84M120N65M7I85M	=	28	354	NH:i:4	HI:i:4	AS:i:438	nM:i:0
+< r0	403	ctg6	28	1	11S84M120N65M7I85M	=	28	-354	NH:i:4	HI:i:4	AS:i:438	nM:i:0
+---
+> r0	99	ctg6	28	1	11S84M120N65M7I85M	=	28	354	NH:i:4	HI:i:1	AS:i:438	nM:i:0
+> r0	147	ctg6	28	1	11S84M120N65M7I85M	=	28	-354	NH:i:4	HI:i:1	AS:i:438	nM:i:0
+> r0	355	ctg6	28	1	11S84M120N65M7I85M	=	28	354	NH:i:4	HI:i:2	AS:i:438	nM:i:0
+> r0	403	ctg6	28	1	11S84M120N63M7I87M	=	28	-354	NH:i:4	HI:i:2	AS:i:438	nM:i:0
+> r0	355	ctg6	28	1	11S84M120N63M7I87M	=	28	354	NH:i:4	HI:i:3	AS:i:438	nM:i:0
+> r0	403	ctg6	28	1	11S84M120N65M7I85M	=	28	-354	NH:i:4	HI:i:3	AS:i:438	nM:i:0
+> r0	355	ctg6	28	1	11S84M120N63M7I87M	=	28	354	NH:i:4	HI:i:4	AS:i:438	nM:i:0
+> r0	403	ctg6	28	1	11S84M120N63M7I87M	=	28	-354	NH:i:4	HI:i:4	AS:i:438	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001471
+1c1
+< r0	99	ctg12	229	3	24S113M2I36M	=	284	153	NH:i:2	HI:i:1	AS:i:231	nM:i:1
+---
+> r0	99	ctg12	229	3	24S115M2I34M	=	284	153	NH:i:2	HI:i:1	AS:i:231	nM:i:1
+3c3
+< r0	355	ctg12	229	3	24S115M2I34M	=	284	153	NH:i:2	HI:i:2	AS:i:231	nM:i:1
+---
+> r0	355	ctg12	229	3	24S113M2I36M	=	284	153	NH:i:2	HI:i:2	AS:i:231	nM:i:1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001500
+1c1
+< r0	99	ctg6	97	3	15M120N101M1I34M	=	232	285	NH:i:2	HI:i:1	AS:i:292	nM:i:0
+---
+> r0	99	ctg6	97	3	15M120N102M1I33M	=	232	285	NH:i:2	HI:i:1	AS:i:292	nM:i:0
+3c3
+< r0	355	ctg6	97	3	15M120N102M1I33M	=	232	285	NH:i:2	HI:i:2	AS:i:292	nM:i:0
+---
+> r0	355	ctg6	97	3	15M120N101M1I34M	=	232	285	NH:i:2	HI:i:2	AS:i:292	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001711
+1c1
+< r0	99	chr1	199	3	205M671N79M1I24M409N11M	=	2009	1910	NH:i:2	HI:i:1	AS:i:415	nM:i:0
+---
+> r0	99	chr1	199	3	205M671N81M1I22M409N11M	=	2009	1910	NH:i:2	HI:i:1	AS:i:415	nM:i:0
+3c3
+< r0	355	chr1	199	3	205M671N81M1I22M409N11M	=	2009	1910	NH:i:2	HI:i:2	AS:i:415	nM:i:0
+---
+> r0	355	chr1	199	3	205M671N79M1I24M409N11M	=	2009	1910	NH:i:2	HI:i:2	AS:i:415	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001839
+1,2d0
+< r0	163	chr1	11809	255	17M4I55M	=	11895	292	NH:i:1	HI:i:1	AS:i:144	nM:i:1
+< r0	83	chr1	11895	255	31M100N75M4S	=	11809	-292	NH:i:1	HI:i:1	AS:i:144	nM:i:1
+5,8c5,8
+<                    Uniquely mapped reads number |	1
+<                         Uniquely mapped reads % |	100.00%
+<                           Average mapped length |	178.00
+<                        Number of splices: Total |	1
+---
+>                    Uniquely mapped reads number |	0
+>                         Uniquely mapped reads % |	0.00%
+>                           Average mapped length |	0.00
+>                        Number of splices: Total |	0
+13,14c13,14
+<                Number of splices: Non-canonical |	1
+<                       Mismatch rate per base, % |	0.56%
+---
+>                Number of splices: Non-canonical |	0
+>                       Mismatch rate per base, % |	0.00%
+17,18c17,18
+<                         Insertion rate per base |	2.25%
+<                        Insertion average length |	4.00
+---
+>                         Insertion rate per base |	0.00%
+>                        Insertion average length |	0.00
+27,28c27,28
+<             Number of reads unmapped: too short |	0
+<                  % of reads unmapped: too short |	0.00%
+---
+>             Number of reads unmapped: too short |	1
+>                  % of reads unmapped: too short |	100.00%
+##### c001998
+0a1,2
+> r0	99	chr2	5203	255	50M	=	5203	55	NH:i:1	HI:i:1	AS:i:104	nM:i:0
+> r0	147	chr2	5203	255	55M29S	=	5203	-55	NH:i:1	HI:i:1	AS:i:104	nM:i:0
+5,7c5,7
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	105.00
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004009
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+27,30c27,30
+<             Number of reads unmapped: too short |	0
+<                  % of reads unmapped: too short |	0.00%
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>             Number of reads unmapped: too short |	1
+>                  % of reads unmapped: too short |	100.00%
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004038
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+22,23c22,23
+<         Number of reads mapped to too many loci |	0
+<              % of reads mapped to too many loci |	0.00%
+---
+>         Number of reads mapped to too many loci |	1
+>              % of reads mapped to too many loci |	100.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004054
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+22,23c22,23
+<         Number of reads mapped to too many loci |	0
+<              % of reads mapped to too many loci |	0.00%
+---
+>         Number of reads mapped to too many loci |	1
+>              % of reads mapped to too many loci |	100.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004131
+22,23c22,23
+<         Number of reads mapped to too many loci |	0
+<              % of reads mapped to too many loci |	0.00%
+---
+>         Number of reads mapped to too many loci |	1
+>              % of reads mapped to too many loci |	50.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	50.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004133
+22,23c22,23
+<         Number of reads mapped to too many loci |	0
+<              % of reads mapped to too many loci |	0.00%
+---
+>         Number of reads mapped to too many loci |	1
+>              % of reads mapped to too many loci |	50.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	50.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004143
+22,23c22,23
+<         Number of reads mapped to too many loci |	0
+<              % of reads mapped to too many loci |	0.00%
+---
+>         Number of reads mapped to too many loci |	1
+>              % of reads mapped to too many loci |	50.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	50.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004163
+27,30c27,30
+<             Number of reads unmapped: too short |	0
+<                  % of reads unmapped: too short |	0.00%
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	50.00%
+---
+>             Number of reads unmapped: too short |	1
+>                  % of reads unmapped: too short |	50.00%
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004243
+22,23c22,23
+<         Number of reads mapped to too many loci |	0
+<              % of reads mapped to too many loci |	0.00%
+---
+>         Number of reads mapped to too many loci |	1
+>              % of reads mapped to too many loci |	50.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	50.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004276
+1,2c1,2
+< r0	0	chr1	2942	3	16M248N53M1I80M	*	0	0	NH:i:2	HI:i:1	AS:i:145	nM:i:0
+< r0	256	chr1	2942	3	16M248N54M1I79M	*	0	0	NH:i:2	HI:i:2	AS:i:145	nM:i:0
+---
+> r0	0	chr1	2942	3	16M248N54M1I79M	*	0	0	NH:i:2	HI:i:1	AS:i:145	nM:i:0
+> r0	256	chr1	2942	3	16M248N53M1I80M	*	0	0	NH:i:2	HI:i:2	AS:i:145	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004277
+1,2c1,2
+< r0	0	chr1	2935	3	23M248N61M77N16M	*	0	0	NH:i:2	HI:i:1	AS:i:92	nM:i:4
+< r0	256	chr1	2935	3	23M248N66M77N11M	*	0	0	NH:i:2	HI:i:2	AS:i:92	nM:i:0
+---
+> r0	0	chr1	2935	3	23M248N66M77N11M	*	0	0	NH:i:2	HI:i:1	AS:i:92	nM:i:0
+> r0	256	chr1	2935	3	23M248N61M77N16M	*	0	0	NH:i:2	HI:i:2	AS:i:92	nM:i:4
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004288
+1,4c1,4
+< r0	0	chr1	11165	1	2S64M	*	0	0	NH:i:4	HI:i:1	AS:i:62	nM:i:0
+< r0	256	chr1	5365	1	2S64M	*	0	0	NH:i:4	HI:i:2	AS:i:62	nM:i:0
+< r0	256	chr1	19165	1	2S64M	*	0	0	NH:i:4	HI:i:3	AS:i:62	nM:i:0
+< r0	256	chr1	15165	1	2S64M	*	0	0	NH:i:4	HI:i:4	AS:i:62	nM:i:0
+---
+> r0	0	chr1	5365	1	2S64M	*	0	0	NH:i:4	HI:i:1	AS:i:62	nM:i:0
+> r0	256	chr1	19165	1	2S64M	*	0	0	NH:i:4	HI:i:2	AS:i:62	nM:i:0
+> r0	256	chr1	15165	1	2S64M	*	0	0	NH:i:4	HI:i:3	AS:i:62	nM:i:0
+> r0	256	chr1	11165	1	2S64M	*	0	0	NH:i:4	HI:i:4	AS:i:62	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004364
+1,2c1,2
+< r0	0	ctg4	47	3	65M120N115M1I35M	*	0	0	NH:i:2	HI:i:1	AS:i:211	nM:i:0
+< r0	256	ctg4	47	3	65M120N116M1I34M	*	0	0	NH:i:2	HI:i:2	AS:i:211	nM:i:0
+---
+> r0	0	ctg4	47	3	65M120N116M1I34M	*	0	0	NH:i:2	HI:i:1	AS:i:211	nM:i:0
+> r0	256	ctg4	47	3	65M120N115M1I35M	*	0	0	NH:i:2	HI:i:2	AS:i:211	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004371
+1,2c1,2
+< r0	0	ctg4	91	3	21M120N52M2I98M	*	0	0	NH:i:2	HI:i:1	AS:i:165	nM:i:0
+< r0	256	ctg4	91	3	21M120N54M2I96M	*	0	0	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+---
+> r0	0	ctg4	91	3	21M120N54M2I96M	*	0	0	NH:i:2	HI:i:1	AS:i:165	nM:i:0
+> r0	256	ctg4	91	3	21M120N52M2I98M	*	0	0	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004372
+1,2c1,2
+< r0	0	ctg12	101	3	16S11M120N54M2I96M	*	0	0	NH:i:2	HI:i:1	AS:i:155	nM:i:0
+< r0	256	ctg12	101	3	16S11M120N56M2I94M	*	0	0	NH:i:2	HI:i:2	AS:i:155	nM:i:0
+---
+> r0	0	ctg12	101	3	16S11M120N56M2I94M	*	0	0	NH:i:2	HI:i:1	AS:i:155	nM:i:0
+> r0	256	ctg12	101	3	16S11M120N54M2I96M	*	0	0	NH:i:2	HI:i:2	AS:i:155	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004374
+1,2c1,2
+< r0	0	ctg6	87	3	25M120N81M4I40M	*	0	0	NH:i:2	HI:i:1	AS:i:136	nM:i:0
+< r0	256	ctg6	87	3	25M120N82M4I39M	*	0	0	NH:i:2	HI:i:2	AS:i:136	nM:i:0
+---
+> r0	0	ctg6	87	3	25M120N82M4I39M	*	0	0	NH:i:2	HI:i:1	AS:i:136	nM:i:0
+> r0	256	ctg6	87	3	25M120N81M4I40M	*	0	0	NH:i:2	HI:i:2	AS:i:136	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004383
+1,2c1,2
+< r0	0	chrUn_gl000220	1877	3	1S71M16I26M673N95M	*	0	0	NH:i:2	HI:i:1	AS:i:157	nM:i:0
+< r0	256	chrUn_gl000220	1877	3	1S73M16I24M673N95M	*	0	0	NH:i:2	HI:i:2	AS:i:157	nM:i:0
+---
+> r0	0	chrUn_gl000220	1877	3	1S73M16I24M673N95M	*	0	0	NH:i:2	HI:i:1	AS:i:157	nM:i:0
+> r0	256	chrUn_gl000220	1877	3	1S71M16I26M673N95M	*	0	0	NH:i:2	HI:i:2	AS:i:157	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004392
+1,2c1,2
+< r0	0	chr1	199	3	205M671N82M8898N17M16S	*	0	0	NH:i:2	HI:i:1	AS:i:297	nM:i:3
+< r0	256	chr1	199	3	205M671N82M4573N8M4325N9M16S	*	0	0	NH:i:2	HI:i:2	AS:i:297	nM:i:3
+---
+> r0	0	chr1	199	3	205M671N82M4573N8M4325N9M16S	*	0	0	NH:i:2	HI:i:1	AS:i:297	nM:i:3
+> r0	256	chr1	199	3	205M671N82M8898N17M16S	*	0	0	NH:i:2	HI:i:2	AS:i:297	nM:i:3
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004398
+1,2c1,2
+< r0	0	chr1	9874	3	51M155N55M4I39M	*	0	0	NH:i:2	HI:i:1	AS:i:135	nM:i:0
+< r0	256	chr1	9874	3	51M155N56M4I38M	*	0	0	NH:i:2	HI:i:2	AS:i:135	nM:i:0
+---
+> r0	0	chr1	9874	3	51M155N56M4I38M	*	0	0	NH:i:2	HI:i:1	AS:i:135	nM:i:0
+> r0	256	chr1	9874	3	51M155N55M4I39M	*	0	0	NH:i:2	HI:i:2	AS:i:135	nM:i:0
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004401
+1d0
+< r0	0	chr1	4282	255	32M10966N43M	*	0	0	NH:i:1	HI:i:1	AS:i:54	nM:i:0
+5,8c5,8
+<                    Uniquely mapped reads number |	1
+<                         Uniquely mapped reads % |	100.00%
+<                           Average mapped length |	75.00
+<                        Number of splices: Total |	1
+---
+>                    Uniquely mapped reads number |	0
+>                         Uniquely mapped reads % |	0.00%
+>                           Average mapped length |	0.00
+>                        Number of splices: Total |	0
+13c13
+<                Number of splices: Non-canonical |	1
+---
+>                Number of splices: Non-canonical |	0
+27,28c27,28
+<             Number of reads unmapped: too short |	0
+<                  % of reads unmapped: too short |	0.00%
+---
+>             Number of reads unmapped: too short |	1
+>                  % of reads unmapped: too short |	100.00%
+##### c004403
+0a1
+> r0	0	chr1	865	255	23M6205N47M	*	0	0	NH:i:1	HI:i:1	AS:i:51	nM:i:0
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	70.00
+>                        Number of splices: Total |	1
+13,14c13,14
+<                Number of splices: Non-canonical |	0
+<                       Mismatch rate per base, % |	-nan%
+---
+>                Number of splices: Non-canonical |	1
+>                       Mismatch rate per base, % |	0.00%
+27,28c27,28
+<             Number of reads unmapped: too short |	1
+<                  % of reads unmapped: too short |	100.00%
+---
+>             Number of reads unmapped: too short |	0
+>                  % of reads unmapped: too short |	0.00%
+##### c004409
+0a1
+> r0	0	chr1	1	255	51M7008N149M	*	0	0	NH:i:1	HI:i:1	AS:i:146	nM:i:1
+5,8c5,8
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	200.00
+>                        Number of splices: Total |	1
+13,14c13,14
+<                Number of splices: Non-canonical |	0
+<                       Mismatch rate per base, % |	-nan%
+---
+>                Number of splices: Non-canonical |	1
+>                       Mismatch rate per base, % |	0.50%
+27,28c27,28
+<             Number of reads unmapped: too short |	1
+<                  % of reads unmapped: too short |	100.00%
+---
+>             Number of reads unmapped: too short |	0
+>                  % of reads unmapped: too short |	0.00%
+##### c004411
+0a1
+> r0	0	chr1	12548	255	137M13S	*	0	0	NH:i:1	HI:i:1	AS:i:135	nM:i:0
+5,7c5,7
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	137.00
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004414
+0a1
+> r0	0	chr1	14582	255	39M13S	*	0	0	NH:i:1	HI:i:1	AS:i:38	nM:i:0
+5,7c5,7
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	39.00
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+##### c004491
+0a1
+> r0	0	chr1	4609	255	88M12S	*	0	0	NH:i:1	HI:i:1	AS:i:86	nM:i:0
+5,7c5,7
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	88.00
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+diff -r out/star/Solo.out/Gene/Features.stats out/rustar/Solo.out/Gene/Features.stats
+1,2c1,2
+<                                         noUnmapped              1
+<                                        noNoFeature              0
+---
+>                                         noUnmapped              0
+>                                        noNoFeature              1
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+6,7c6,7
+< Reads Mapped to Genome: Unique+Multiple,0
+< Reads Mapped to Genome: Unique,0
+---
+> Reads Mapped to Genome: Unique+Multiple,1
+> Reads Mapped to Genome: Unique,1
+##### c004492
+0a1
+> r0	0	chr2	963	255	111M462N26M13S	*	0	0	NH:i:1	HI:i:1	AS:i:137	nM:i:0
+0a1
+> chr2	1074	1535	1	1	1	1	0	26
+5,10c5,10
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	137.00
+>                        Number of splices: Total |	1
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	1
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+diff -r out/star/Solo.out/Gene/Features.stats out/rustar/Solo.out/Gene/Features.stats
+1c1
+<                                         noUnmapped              1
+---
+>                                         noUnmapped              0
+6c6
+<                               noMMtoWLwithoutExact              0
+---
+>                               noMMtoWLwithoutExact              1
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+2c2
+< Reads With Valid Barcodes,1
+---
+> Reads With Valid Barcodes,0
+6,7c6,7
+< Reads Mapped to Genome: Unique+Multiple,0
+< Reads Mapped to Genome: Unique,0
+---
+> Reads Mapped to Genome: Unique+Multiple,1
+> Reads Mapped to Genome: Unique,1
+##### c004494
+1a2
+> r1	0	chr2	963	255	111M462N26M13S	*	0	0	NH:i:1	HI:i:1	AS:i:137	nM:i:0
+0a1
+> chr2	1074	1535	1	1	1	1	0	26
+5,10c5,10
+<                    Uniquely mapped reads number |	2
+<                         Uniquely mapped reads % |	66.67%
+<                           Average mapped length |	82.50
+<                        Number of splices: Total |	0
+<             Number of splices: Annotated (sjdb) |	0
+<                        Number of splices: GT/AG |	0
+---
+>                    Uniquely mapped reads number |	3
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	100.67
+>                        Number of splices: Total |	1
+>             Number of splices: Annotated (sjdb) |	1
+>                        Number of splices: GT/AG |	1
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	33.33%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+diff -r out/star/Solo.out/Gene/Features.stats out/rustar/Solo.out/Gene/Features.stats
+1c1
+<                                         noUnmapped              1
+---
+>                                         noUnmapped              0
+7c7
+<                                         yesWLmatch              1
+---
+>                                         yesWLmatch              2
+9,11c9,11
+<                        yessubWLmatch_UniqueFeature              1
+<                                    yesCellBarcodes              1
+<                                            yesUMIs              1
+---
+>                        yessubWLmatch_UniqueFeature              2
+>                                    yesCellBarcodes              2
+>                                            yesUMIs              2
+diff -r out/star/Solo.out/Gene/filtered/barcodes.tsv out/rustar/Solo.out/Gene/filtered/barcodes.tsv
+1a2
+> TGGGCATTGACCACGT
+diff -r out/star/Solo.out/Gene/filtered/matrix.mtx out/rustar/Solo.out/Gene/filtered/matrix.mtx
+3c3
+< 14 1 1
+---
+> 14 2 2
+4a5
+> 12 2 1
+diff -r out/star/Solo.out/Gene/raw/matrix.mtx out/rustar/Solo.out/Gene/raw/matrix.mtx
+3c3
+< 14 12 1
+---
+> 14 12 2
+4a5
+> 12 9 1
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+6,7c6,7
+< Reads Mapped to Genome: Unique+Multiple,0.666667
+< Reads Mapped to Genome: Unique,0.666667
+---
+> Reads Mapped to Genome: Unique+Multiple,1
+> Reads Mapped to Genome: Unique,1
+9,11c9,11
+< Reads Mapped to Gene: Unique Gene,0.333333
+< Estimated Number of Cells,1
+< Unique Reads in Cells Mapped to Gene,1
+---
+> Reads Mapped to Gene: Unique Gene,0.666667
+> Estimated Number of Cells,2
+> Unique Reads in Cells Mapped to Gene,2
+15c15
+< UMIs in Cells,1
+---
+> UMIs in Cells,2
+20c20
+< Total Gene Detected,1
+---
+> Total Gene Detected,2
+diff -r out/star/Solo.out/Gene/UMIperCellSorted.txt out/rustar/Solo.out/Gene/UMIperCellSorted.txt
+1a2
+> 1
+##### c004496
+0a1
+> r0	0	chr2	922	255	93M7S	*	0	0	NH:i:1	HI:i:1	AS:i:89	nM:i:1
+5,7c5,7
+<                    Uniquely mapped reads number |	0
+<                         Uniquely mapped reads % |	0.00%
+<                           Average mapped length |	0.00
+---
+>                    Uniquely mapped reads number |	1
+>                         Uniquely mapped reads % |	100.00%
+>                           Average mapped length |	93.00
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	1.08%
+29,30c29,30
+<                 Number of reads unmapped: other |	1
+<                      % of reads unmapped: other |	100.00%
+---
+>                 Number of reads unmapped: other |	0
+>                      % of reads unmapped: other |	0.00%
+diff -r out/star/Solo.out/Gene/Features.stats out/rustar/Solo.out/Gene/Features.stats
+1c1
+<                                         noUnmapped              1
+---
+>                                         noUnmapped              0
+7,11c7,11
+<                                         yesWLmatch              0
+<                                 yessubWLmatchExact              0
+<                        yessubWLmatch_UniqueFeature              0
+<                                    yesCellBarcodes              0
+<                                            yesUMIs              0
+---
+>                                         yesWLmatch              1
+>                                 yessubWLmatchExact              1
+>                        yessubWLmatch_UniqueFeature              1
+>                                    yesCellBarcodes              1
+>                                            yesUMIs              1
+Only in out/rustar/Solo.out/Gene: filtered
+diff -r out/star/Solo.out/Gene/raw/matrix.mtx out/rustar/Solo.out/Gene/raw/matrix.mtx
+3c3,4
+< 14 12 0
+---
+> 14 12 1
+> 12 7 1
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+3c3
+< Sequencing Saturation,-nan
+---
+> Sequencing Saturation,0
+6,7c6,7
+< Reads Mapped to Genome: Unique+Multiple,0
+< Reads Mapped to Genome: Unique,0
+---
+> Reads Mapped to Genome: Unique+Multiple,1
+> Reads Mapped to Genome: Unique,1
+9,20c9,20
+< Reads Mapped to Gene: Unique Gene,0
+< Estimated Number of Cells,0
+< Unique Reads in Cells Mapped to Gene,0
+< Fraction of Unique Reads in Cells,-nan
+< Mean Reads per Cell,0
+< Median Reads per Cell,0
+< UMIs in Cells,0
+< Mean UMI per Cell,0
+< Median UMI per Cell,0
+< Mean Gene per Cell,0
+< Median Gene per Cell,0
+< Total Gene Detected,0
+---
+> Reads Mapped to Gene: Unique Gene,1
+> Estimated Number of Cells,1
+> Unique Reads in Cells Mapped to Gene,1
+> Fraction of Unique Reads in Cells,1
+> Mean Reads per Cell,1
+> Median Reads per Cell,1
+> UMIs in Cells,1
+> Mean UMI per Cell,1
+> Median UMI per Cell,1
+> Mean Gene per Cell,1
+> Median Gene per Cell,1
+> Total Gene Detected,1
+diff -r out/star/Solo.out/Gene/UMIperCellSorted.txt out/rustar/Solo.out/Gene/UMIperCellSorted.txt
+0a1
+> 1
+##### c004508
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+10,20c10,20
+< Estimated Number of Cells,3472323898181169200
+< Unique Reads in Cells Mapped to Gene,3472328296227680304
+< Fraction of Unique Reads in Cells,inf
+< Mean Reads per Cell,3472328296227680304
+< Median Reads per Cell,3184097920075968560
+< UMIs in Cells,3472328296227680300
+< Mean UMI per Cell,3472328296227418160
+< Median UMI per Cell,3472328296227679280
+< Mean Gene per Cell,3472323898181169200
+< Median Gene per Cell,3472328279047811120
+< Total Gene Detected,3471202396320837680
+---
+> Estimated Number of Cells,0
+> Unique Reads in Cells Mapped to Gene,0
+> Fraction of Unique Reads in Cells,-nan
+> Mean Reads per Cell,0
+> Median Reads per Cell,0
+> UMIs in Cells,0
+> Mean UMI per Cell,0
+> Median UMI per Cell,0
+> Mean Gene per Cell,0
+> Median Gene per Cell,0
+> Total Gene Detected,0

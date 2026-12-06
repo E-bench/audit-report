@@ -1,0 +1,27 @@
+[2026-11-18T02:28:37Z INFO  rustar_aligner] rustar-aligner 0.2.0
+[2026-11-18T02:28:37Z INFO  rustar_aligner] 32fbbc1 - linux/x86-64 (baseline) - built 2026-11-14T21:20:29Z
+[2026-11-18T02:28:37Z INFO  rustar_aligner] CPU: AVX2 SSE4.2 POPCNT detected
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Use the x86-64-v3 build for better performance.
+[2026-11-18T02:28:37Z INFO  rustar_aligner] runMode: alignReads
+[2026-11-18T02:28:37Z INFO  rustar_aligner] runThreadN: 1
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Starting read alignment...
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Using single-threaded mode
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Loading genome index from out/rustar/idx
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loading genome from out/rustar/idx...
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Genome version is compatible with current STAR
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loaded genome: 1 chromosomes, 262144 bytes
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loaded suffix array: 40000 entries
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] Loaded SA index: nbases=6, 5460 indices
+[2026-11-18T02:28:37Z INFO  rustar_aligner::index::io] No junctions in the index
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Loaded 1 chromosomes, 262144 bases
+[2026-11-18T02:28:37Z INFO  rustar_aligner::params] alignIntronMax=alignMatesGapMax=0, max intron ~= (2^winBinNbits)*winAnchorDistNbins=589824
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Running two-pass alignment mode
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Two-pass mode: Pass 1 - Junction discovery
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Pass 1 will align all reads
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Reading single-end from reads_1.fq
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Aligning reads...
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Processed 1 reads...
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Pass 1 aligned 1 reads
+[2026-11-18T02:28:37Z INFO  rustar_aligner] Writing pass 1 junctions to out/rustar/_STARpass1/SJ.out.tab
+[2026-11-18T02:28:37Z INFO  rustar_aligner::junction::sj_output] Wrote 1 junctions to out/rustar/_STARpass1/SJ.out.tab (0 filtered by outSJfilter*)
+Error: genome index error: sjdb flanking window (100 bp overhang) donor underflows for junction at original coords 56..10554 on chr 0

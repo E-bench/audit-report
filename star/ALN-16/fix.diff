@@ -1,0 +1,39 @@
+diff -ruN a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -1431,10 +1431,9 @@
+     // alignMatesGapMax only when it is > 0), so a pair whose span exceeds
+     // winBinNbits*winAnchorDistNbins (~589 kb) is still valid if both mates sit in
+     // one window.
+-    let span = right.genome_end - left.genome_start;
+-    if params.align_mates_gap_max > 0 && span > params.align_mates_gap_max as u64 {
+-        return None;
+-    }
++    // --alignMatesGapMax limits the gap between the mates, which the stitcher has
++    // already checked (stitchAlignToTranscript.cpp:354-356); STAR has no limit on
++    // the span of the pair.
+ 
+     // SCORE-GATE: reject pairs where score is below the absolute floor
+     if combined_wt_score + params.out_filter_multimap_score_range < combined_score_threshold {
+@@ -1474,16 +1473,11 @@
+     // 2. Same chromosome (checked by caller)
+     // 3. Distance within alignMatesGapMax
+ 
+-    if params.align_mates_gap_max == 0 {
+-        return true; // Auto mode = unlimited
+-    }
+-
+-    // Calculate genomic distance
+-    let start = mate1_trans.genome_start.min(mate2_trans.genome_start);
+-    let end = mate1_trans.genome_end.max(mate2_trans.genome_end);
+-    let genomic_span = end - start;
+-
+-    genomic_span <= params.align_mates_gap_max as u64
++    // STAR sets 0x2 on every record of a transcript that holds both mates
++    // (ReadAlign_outputTranscriptSAM.cpp); --alignMatesGapMax is a stitching limit
++    // on the gap between the mates and plays no part here.
++    let _ = (mate1_trans, mate2_trans, params);
++    true
+ }
+ 
+ /// Calculate signed insert size (TLEN)

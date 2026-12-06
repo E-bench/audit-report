@@ -1,0 +1,36 @@
+diff -ru a/src/align/score.rs b/src/align/score.rs
+--- a/src/align/score.rs	2026-11-14 20:05:42
++++ b/src/align/score.rs	2026-11-14 20:05:54
+@@ -460,10 +460,9 @@
+             let g_up = seq.base((g_up_pos as u64 + genome_offset) as usize);
+             let g_dn = seq.base((g_dn_pos as u64 + genome_offset) as usize);
+ 
+-            if g_up >= 4 || g_dn >= 4 {
+-                break;
+-            }
+-            if read_base == g_up && read_base != g_dn {
++            // STAR stitchAlignToTranscript.cpp:108 compares raw codes and never
++            // stops at an N: `R!=G[acceptor] && G[acceptor]<4 && R==G[donor]`.
++            if read_base != g_dn && g_dn < 4 && read_base == g_up {
+                 // Moving left costs: this base matches upstream but not downstream
+                 score1 -= 1;
+             }
+@@ -507,12 +506,12 @@
+                     let gu = seq.base((g_up_pos as u64 + genome_offset) as usize);
+                     let gd = seq.base((g_dn_pos as u64 + genome_offset) as usize);
+ 
+-                    if gu < 4 && gd < 4 {
+-                        if read_base == gu && read_base != gd {
+-                            score1 += 1;
+-                        } else if read_base != gu && read_base == gd {
+-                            score1 -= 1;
+-                        }
++                    // STAR stitchAlignToTranscript.cpp:116-117 compares raw codes
++                    // (a read N equals a genome N, and differs from any base).
++                    if read_base == gu && read_base != gd {
++                        score1 += 1;
++                    } else if read_base != gu && read_base == gd {
++                        score1 -= 1;
+                     }
+                 }
+             }

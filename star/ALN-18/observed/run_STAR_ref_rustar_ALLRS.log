@@ -1,0 +1,12 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Chimeric.out.junction (STAR < > rustar)
+1c1
+< chr1	18498	+	chr1	14968	+	0	0	1	r0	18436	62M38S	14969	62S36M2S
+---
+> chr1	18498	+	chr1	14968	+	0	0	1	r0	18436	62M36S	14969	62S36M

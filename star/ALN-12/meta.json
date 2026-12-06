@@ -1,0 +1,62 @@
+{
+ "id": "ALN-12",
+ "title": "Forced extension at a chromosome end: STAR tests the genome before the mate spacer and kills the alignment; rustar tests the spacer first and keeps it",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "H1"
+ ],
+ "side_at_fault": "STAR defect (rustar plausible)",
+ "parameters": "alignEndsType",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c162962",
+ "other_bugs_in_input": [
+  "ALN-09",
+  "ALN-11",
+  "ALN-13"
+ ],
+ "difference": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2; `Log.final.out`: % of reads unmapped: other: 50.00% (STAR) vs 0.00% (rustar); ...; `SJ.out.tab` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [],
+  "removed_by_other_fixes": [
+   "ALN-13"
+  ]
+ },
+ "distinct_bug": "ALN-12",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2; `Log.final.out`: % of reads unmapped: other: 50.00% (STAR) vs 0.00% (rustar); ...; `SJ.out.tab` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Log.final.out`: % of reads unmapped: other: 50.00% (STAR) vs 0.00% (rustar); ...",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

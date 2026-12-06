@@ -1,0 +1,21 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+diff -r out/star/Solo.out/GeneFull/Features.stats out/rustar/Solo.out/GeneFull/Features.stats
+7c7
+<                                         yesWLmatch              1
+---
+>                                         yesWLmatch              0
+diff -r out/star/Solo.out/GeneFull/raw/UniqueAndMult-PropUnique.mtx out/rustar/Solo.out/GeneFull/raw/UniqueAndMult-PropUnique.mtx
+3,5c3
+< 26 12 2
+< 8 5 0.5
+< 10 5 0.5
+---
+> 26 12 0
+diff -r out/star/Solo.out/GeneFull/Summary.csv out/rustar/Solo.out/GeneFull/Summary.csv
+8c8
+< Reads Mapped to GeneFull: Unique+Multiple GeneFull,0.5
+---
+> Reads Mapped to GeneFull: Unique+Multiple GeneFull,0

@@ -1,0 +1,63 @@
+diff -ru a/src/align/seed.rs b/src/align/seed.rs
+--- a/src/align/seed.rs	2026-11-14 22:43:57
++++ b/src/align/seed.rs	2026-11-14 22:43:57
+@@ -407,9 +407,7 @@
+             // STAR (mapOneRead): `if (flagDirMap || istart>0)`: the first
+             // start in the reverse direction is skipped when the forward pass
+             // mapped the whole piece from its first base.
+-            if is_rc && istart == 0 && !flag_dir_map[ip] {
+-                continue;
+-            }
++            let skip_chain = is_rc && istart == 0 && !flag_dir_map[ip];
+             let start_pos = piece_start + (istart * lstart).min(piece_len);
+             let mut pos = start_pos;
+ 
+@@ -417,7 +415,7 @@
+             // Continue while remaining bases >= seedMapMin (STAR: istart*Lstart + Lmapped + seedMapMin < splitR[1][ip]).
+             // Chains advance until only seedMapMin (5) bases remain.
+             loop {
+-                if pos >= piece_end {
++                if skip_chain || pos >= piece_end {
+                     break;
+                 }
+                 // Stop if remaining bases < seedMapMin (matches STAR's while condition:
+@@ -454,11 +452,6 @@
+                 }
+ 
+                 for mut seed in result.seeds {
+-                    // Apply seedSearchLmax cap
+-                    if params.seed_search_lmax > 0 && seed.length > params.seed_search_lmax {
+-                        seed.length = params.seed_search_lmax;
+-                    }
+-
+                     seed.search_rc = is_rc;
+ 
+                     // Convert RC read_pos back to original read coordinates
+@@ -481,6 +474,27 @@
+ 
+                 pos += result.advance; // Always advance by MMP length (matches STAR)
+                 // Remaining-length check at loop top: stop when < seedMapMin bases remain
++            }
++
++            // STAR (ReadAlign_mapOneRead.cpp:81-87): with --seedSearchLmax > 0 one
++            // more search from the same start, capped at seedSearchLmax bases. It
++            // runs whatever flagDirMap says. Forward it ends at the piece end;
++            // backward STAR bounds it by the start of the READ (Shift+1), not of
++            // the piece, so it can run across an N into the previous piece.
++            if params.seed_search_lmax > 0 {
++                let bound = if is_rc { read_seq.len() } else { piece_end };
++                let seed_len = params.seed_search_lmax.min(bound.saturating_sub(start_pos));
++                if seed_len > 0 {
++                    let sub = &read_seq[..start_pos + seed_len];
++                    let result = find_seeds_sparse_sa(sub, start_pos, seed_len, index, params);
++                    for mut seed in result.seeds {
++                        seed.search_rc = is_rc;
++                        if is_rc {
++                            seed.read_pos = original_read_len - seed.read_pos - seed.length;
++                        }
++                        seeds.push(seed);
++                    }
++                }
+             }
+         }
+     }

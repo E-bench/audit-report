@@ -1,0 +1,677 @@
+diff -ruN a/src/index/mod.rs b/src/index/mod.rs
+--- a/src/index/mod.rs	2026-11-14 22:28:06
++++ b/src/index/mod.rs	2026-11-14 22:28:06
+@@ -54,6 +54,12 @@
+     junction_db: SpliceJunctionDb,
+     transcriptome: Option<TranscriptomeIndex>,
+     prepared_junctions: Vec<PreparedJunction>,
++    /// STAR's view of the GTF (`GTF.cpp`) and its junctions; the annotation
++    /// tables of `genomeGenerate` are written from it.
++    star_gtf: Option<(
++        crate::junction::star_gtf::StarGtf,
++        Vec<crate::junction::star_gtf::SjLocus>,
++    )>,
+ }
+ 
+ impl GenomeIndex {
+@@ -64,6 +70,7 @@
+             junction_db,
+             transcriptome,
+             prepared_junctions,
++            star_gtf: _,
+         } = Self::build_prep(params)?;
+ 
+         log::info!("Building suffix array...");
+@@ -128,8 +135,9 @@
+         let BuildPrep {
+             genome,
+             junction_db: _,
+-            transcriptome,
++            transcriptome: _,
+             prepared_junctions,
++            star_gtf,
+         } = Self::build_prep(params)?;
+ 
+         let dir = &params.genome_dir;
+@@ -233,19 +241,18 @@
+ 
+         // Transcriptome + sjdb files. Matches the tail of
+         // `GenomeIndex::write` byte-for-byte.
+-        if let Some(tr) = &transcriptome {
+-            tr.write_transcript_info(dir)?;
+-            tr.write_exon_info(dir)?;
+-            tr.write_gene_info(dir)?;
+-            tr.write_exon_ge_tr_info(dir)?;
+-            tr.write_sjdb_list_from_gtf(dir, &genome)?;
++        if let Some((gtf, loci)) = &star_gtf {
++            gtf.write_tables(dir)?;
++            gtf.write_sjdb_list_from_gtf(dir, &genome, loci)?;
+             log::info!(
+                 "Wrote transcriptome index files: {} transcripts, {} genes",
+-                tr.n_transcripts(),
+-                tr.gene_ids.len()
++                gtf.transcript_id.len(),
++                gtf.gene_id.len()
+             );
+         }
+-        if !prepared_junctions.is_empty() {
++        // STAR's sjdbPrepare writes both files whenever a GTF (or junction file)
++        // is given, also when no junction results (`0\t<overhang>` and an empty list).
++        if !prepared_junctions.is_empty() || star_gtf.is_some() {
+             sjdb_insert::write_sjdb_info_tab(
+                 &dir.join("sjdbInfo.txt"),
+                 &prepared_junctions,
+@@ -286,36 +293,35 @@
+         let mut raw: Vec<(usize, u64, u64, u8)> = Vec::new();
+         let mut transcriptome = None;
+ 
++        let mut star_gtf = None;
+         if let Some(ref gtf_path) = params.sjdb_gtf_file {
+-            let exons = crate::junction::gtf::parse_gtf_configured(
++            // Exon lines, transcripts, genes and junctions exactly as STAR's
++            // GTF.cpp / GTF_transcriptGeneSJ.cpp derive them.
++            let gtf = crate::junction::star_gtf::load(gtf_path, &genome, params)?;
++            let loci = gtf.junctions(&genome)?;
++            log::info!("Extracted {} annotated junctions from GTF", loci.len());
++            raw.extend(loci.iter().map(|l| (l.chr_idx, l.start, l.end, l.strand)));
++
++            // In-memory gene model for callers of `build` (best effort; the files
++            // of genomeGenerate are written from `star_gtf`).
++            transcriptome = crate::junction::gtf::parse_gtf_configured(
+                 gtf_path,
+                 &params.sjdb_gtf_feature_exon,
+                 &params.sjdb_gtf_chr_prefix,
+-            )?;
+-            log::debug!("Parsed {} exon features from GTF", exons.len());
+-
+-            let tr = TranscriptomeIndex::from_gtf_exons_configured(
+-                &exons,
+-                &genome,
+-                &params.sjdb_gtf_tag_exon_parent_transcript,
+-                &params.sjdb_gtf_tag_exon_parent_gene,
+-                &params.sjdb_gtf_tag_exon_parent_gene_name,
+-                &params.sjdb_gtf_tag_exon_parent_gene_type,
+-            )?;
+-            log::info!(
+-                "Transcriptome index built from GTF: {} transcripts, {} genes",
+-                tr.n_transcripts(),
+-                tr.gene_ids.len()
+-            );
+-
+-            let gtf_raw = crate::junction::gtf::extract_junctions_configured(
+-                exons,
+-                &genome,
+-                &params.sjdb_gtf_tag_exon_parent_transcript,
+-            )?;
+-            log::info!("Extracted {} annotated junctions from GTF", gtf_raw.len());
+-            raw.extend(gtf_raw);
+-            transcriptome = Some(tr);
++            )
++            .ok()
++            .and_then(|exons| {
++                TranscriptomeIndex::from_gtf_exons_configured(
++                    &exons,
++                    &genome,
++                    &params.sjdb_gtf_tag_exon_parent_transcript,
++                    &params.sjdb_gtf_tag_exon_parent_gene,
++                    &params.sjdb_gtf_tag_exon_parent_gene_name,
++                    &params.sjdb_gtf_tag_exon_parent_gene_type,
++                )
++                .ok()
++            });
++            star_gtf = Some((gtf, loci));
+         }
+         // Junctions before `n_gtf` come from the GTF, the rest from
+         // `--sjdbFileChrStartEnd`.
+@@ -386,6 +392,7 @@
+             junction_db,
+             transcriptome,
+             prepared_junctions,
++            star_gtf,
+         })
+     }
+ 
+diff -ruN a/src/junction/mod.rs b/src/junction/mod.rs
+--- a/src/junction/mod.rs	2026-11-14 22:28:06
++++ b/src/junction/mod.rs	2026-11-14 22:28:06
+@@ -7,6 +7,7 @@
+ /// - Junction statistics collection for SJ.out.tab output
+ pub(crate) mod chr_start_end;
+ pub(crate) mod gtf;
++pub(crate) mod star_gtf;
+ mod sj_output;
+ pub mod sjdb_insert;
+ 
+diff -ruN a/src/junction/star_gtf.rs b/src/junction/star_gtf.rs
+--- a/src/junction/star_gtf.rs	1969-12-31 19:00:00
++++ b/src/junction/star_gtf.rs	2026-11-14 22:27:40
+@@ -0,0 +1,529 @@
++//! Port of STAR 2.7.11b `GTF.cpp` (exon loading) and `GTF_transcriptGeneSJ.cpp`
++//! (annotation tables and junctions) that keeps STAR's byte-level behaviour:
++//! the first eight columns are read like `istream >>` does (split at any
++//! whitespace, numbers parsed as far as they go), the attributes are searched
++//! after replacing `; = TAB "` by spaces, every exon line is kept or dropped
++//! on its own, and all coordinates are 64-bit wrapping values.
++use crate::error::Error;
++use crate::genome::Genome;
++use crate::params::Parameters;
++use std::collections::{BTreeSet, HashMap};
++use std::path::Path;
++
++/// C-locale `isspace`.
++fn is_space(c: u8) -> bool {
++    matches!(c, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
++}
++
++/// `std::istringstream` over one line, with the extraction rules STAR relies on.
++struct IStream<'a> {
++    b: &'a [u8],
++    p: usize,
++    fail: bool,
++}
++
++impl<'a> IStream<'a> {
++    fn new(b: &'a [u8]) -> Self {
++        Self {
++            b,
++            p: 0,
++            fail: false,
++        }
++    }
++
++    /// `istream::sentry`: skips whitespace; at the end of the line the stream
++    /// fails and the target of the extraction is left untouched.
++    fn sentry(&mut self) -> bool {
++        if self.fail {
++            return false;
++        }
++        while self.p < self.b.len() && is_space(self.b[self.p]) {
++            self.p += 1;
++        }
++        if self.p >= self.b.len() {
++            self.fail = true;
++            return false;
++        }
++        true
++    }
++
++    /// `>> std::string`
++    fn word(&mut self) -> Option<&'a [u8]> {
++        if !self.sentry() {
++            return None;
++        }
++        let s = self.p;
++        while self.p < self.b.len() && !is_space(self.b[self.p]) {
++            self.p += 1;
++        }
++        Some(&self.b[s..self.p])
++    }
++
++    /// `>> uint64`: an optional sign and the leading digits; a negative value
++    /// wraps; no digit gives 0 and fails the stream.
++    fn u64(&mut self, v: &mut u64) {
++        if !self.sentry() {
++            return;
++        }
++        let mut p = self.p;
++        let mut neg = false;
++        if self.b[p] == b'+' || self.b[p] == b'-' {
++            neg = self.b[p] == b'-';
++            p += 1;
++        }
++        let s = p;
++        let mut val: u64 = 0;
++        let mut overflow = false;
++        while p < self.b.len() && self.b[p].is_ascii_digit() {
++            let d = u64::from(self.b[p] - b'0');
++            match val.checked_mul(10).and_then(|x| x.checked_add(d)) {
++                Some(x) => val = x,
++                None => overflow = true,
++            }
++            p += 1;
++        }
++        if p == s {
++            *v = 0;
++            self.fail = true;
++            return;
++        }
++        self.p = p;
++        if overflow {
++            *v = u64::MAX;
++            self.fail = true;
++            return;
++        }
++        *v = if neg { val.wrapping_neg() } else { val };
++    }
++
++    /// `>> char`
++    fn ch(&mut self, c: &mut u8) {
++        if !self.sentry() {
++            return;
++        }
++        *c = self.b[self.p];
++        self.p += 1;
++    }
++
++    /// `getline(stream, s)` for the rest of the line
++    fn rest(&mut self) -> &'a [u8] {
++        if self.fail {
++            return &[];
++        }
++        let r = &self.b[self.p..];
++        self.p = self.b.len();
++        r
++    }
++}
++
++/// `oneLine1.find(" " + name + " ")` and the value that follows (GTF.cpp:104-113).
++fn find_attr(attr: &[u8], name: &[u8]) -> Option<Vec<u8>> {
++    let mut pat = Vec::with_capacity(name.len() + 2);
++    pat.push(b' ');
++    pat.extend_from_slice(name);
++    pat.push(b' ');
++    let pos = attr.windows(pat.len()).position(|w| w == pat.as_slice())?;
++    let mut q = pos + name.len() + 1;
++    while q < attr.len() && attr[q] == b' ' {
++        q += 1;
++    }
++    if q >= attr.len() {
++        return None;
++    }
++    let e = attr[q..]
++        .iter()
++        .position(|&c| c == b' ')
++        .map_or(attr.len(), |i| q + i);
++    Some(attr[q..e].to_vec())
++}
++
++/// One annotated junction as STAR hands it to `sjdbPrepare`.
++pub struct SjLocus {
++    pub chr_idx: usize,
++    /// genome-absolute 0-based first / last intron base
++    pub start: u64,
++    pub end: u64,
++    /// 0 undefined, 1 '+', 2 '-'
++    pub strand: u8,
++    /// gene numbers (1-based)
++    pub genes: BTreeSet<u64>,
++}
++
++/// STAR's `GTF` object after loading the exon lines.
++pub struct StarGtf {
++    pub transcript_id: Vec<Vec<u8>>,
++    pub transcript_strand: Vec<u8>,
++    pub gene_id: Vec<Vec<u8>>,
++    pub gene_attr: Vec<[Vec<u8>; 2]>,
++    /// `exonLoci` rows: transcript, start, end, gene (file order)
++    pub exon_loci: Vec<[u64; 4]>,
++}
++
++/// GTF.cpp:38-170
++pub fn load(path: &Path, genome: &Genome, params: &Parameters) -> Result<StarGtf, Error> {
++    use std::io::Read;
++    let mut data = Vec::new();
++    super::gtf::open_annotation(path)
++        .and_then(|mut r| r.read_to_end(&mut data))
++        .map_err(|e| {
++            Error::Gtf(format!(
++                "could not open file pGe.sjdbGTFfile={}: {e}",
++                path.display()
++            ))
++        })?;
++
++    let feature_exon = params.sjdb_gtf_feature_exon.as_bytes();
++    let prefix = params.sjdb_gtf_chr_prefix.as_bytes();
++    let tr_tag = [params.sjdb_gtf_tag_exon_parent_transcript.clone()];
++    let ge_tag = [params.sjdb_gtf_tag_exon_parent_gene.clone()];
++    let tags: [&[String]; 4] = [
++        &tr_tag,
++        &ge_tag,
++        &params.sjdb_gtf_tag_exon_parent_gene_name,
++        &params.sjdb_gtf_tag_exon_parent_gene_type,
++    ];
++
++    let mut gtf = StarGtf {
++        transcript_id: Vec::new(),
++        transcript_strand: Vec::new(),
++        gene_id: Vec::new(),
++        gene_attr: Vec::new(),
++        exon_loci: Vec::new(),
++    };
++    let mut tr_num: HashMap<Vec<u8>, u64> = HashMap::new();
++    let mut ge_num: HashMap<Vec<u8>, u64> = HashMap::new();
++    let mut n_exon_lines = 0usize;
++
++    // STAR declares `uint64 ex1,ex2; char str1;` without a value (GTF.cpp:82-83).
++    // When a line ends early the extraction leaves them untouched, and in
++    // practice they still hold the values of the previous exon line.
++    let (mut ex1, mut ex2, mut str1) = (0u64, 0u64, 0u8);
++
++    // `while (stream.good()) getline(...)`: a final '\n' gives one more empty line.
++    for line in data.split(|&b| b == b'\n') {
++        let mut st = IStream::new(line);
++        let chr1 = st.word().unwrap_or(&[]);
++        let _ = st.word();
++        let feature = st.word().unwrap_or(&[]);
++        if chr1.first() == Some(&b'#') || feature != feature_exon {
++            continue;
++        }
++        n_exon_lines += 1;
++
++        let mut chr = Vec::with_capacity(prefix.len() + chr1.len());
++        if !prefix.is_empty() && prefix != b"-" {
++            chr.extend_from_slice(prefix);
++        }
++        chr.extend_from_slice(chr1);
++
++        // `chrNameIndex[name]`: the last record of that name (genomeScanFastaFiles.cpp:84-86)
++        let Some(ci) = (0..genome.n_chr_real)
++            .rev()
++            .find(|&i| genome.chr_name[i].as_bytes() == chr.as_slice())
++        else {
++            log::warn!(
++                "while processing sjdbGTFfile: chromosome '{}' not found in Genome fasta files for line: {}",
++                String::from_utf8_lossy(&chr),
++                String::from_utf8_lossy(line)
++            );
++            continue;
++        };
++
++        st.u64(&mut ex1);
++        st.u64(&mut ex2);
++        let _ = st.word();
++        st.ch(&mut str1);
++        let _ = st.word();
++
++        if ex2 > genome.chr_length[ci] {
++            log::warn!(
++                "while processing sjdbGTFfile, line: {} : exon end = {} is larger than the chromosome {} length = {}, will skip this exon",
++                String::from_utf8_lossy(line),
++                ex2,
++                String::from_utf8_lossy(&chr),
++                genome.chr_length[ci]
++            );
++            continue;
++        }
++
++        let mut attr = st.rest().to_vec();
++        for c in &mut attr {
++            if matches!(*c, b';' | b'=' | b'\t' | b'"') {
++                *c = b' ';
++            }
++        }
++        let mut ex_attr: [Vec<u8>; 4] = Default::default();
++        for (ii, names) in tags.iter().enumerate() {
++            for name in names.iter() {
++                if let Some(v) = find_attr(&attr, name.as_bytes()) {
++                    ex_attr[ii] = v;
++                }
++            }
++        }
++
++        if ex_attr[0].is_empty() {
++            log::warn!(
++                "while processing pGe.sjdbGTFfile: no transcript_id for line: {}",
++                String::from_utf8_lossy(line)
++            );
++            let mut id = b"tr_".to_vec();
++            id.extend_from_slice(&chr);
++            id.extend_from_slice(
++                format!("_{}_{}_{}", ex1, ex2, gtf.exon_loci.len()).as_bytes(),
++            );
++            ex_attr[0] = id;
++        }
++        if ex_attr[1].is_empty() {
++            log::warn!(
++                "while processing pGe.sjdbGTFfile: no gene_id for line: {}",
++                String::from_utf8_lossy(line)
++            );
++            ex_attr[1] = b"MissingGeneID".to_vec();
++        }
++        if ex_attr[2].is_empty() {
++            ex_attr[2] = ex_attr[1].clone();
++        }
++        if ex_attr[3].is_empty() {
++            ex_attr[3] = b"MissingGeneType".to_vec();
++        }
++
++        let n_tr = tr_num.len() as u64;
++        let tr = *tr_num.entry(ex_attr[0].clone()).or_insert(n_tr);
++        if tr == n_tr {
++            gtf.transcript_id.push(ex_attr[0].clone());
++            gtf.transcript_strand.push(match str1 {
++                b'+' => 1,
++                b'-' => 2,
++                _ => 0,
++            });
++        }
++        let n_ge = ge_num.len() as u64;
++        let ge = *ge_num.entry(ex_attr[1].clone()).or_insert(n_ge);
++        if ge == n_ge {
++            gtf.gene_id.push(ex_attr[1].clone());
++            gtf.gene_attr
++                .push([ex_attr[2].clone(), ex_attr[3].clone()]);
++        }
++
++        let cs = genome.chr_start[ci];
++        gtf.exon_loci.push([
++            tr,
++            ex1.wrapping_add(cs).wrapping_sub(1),
++            ex2.wrapping_add(cs).wrapping_sub(1),
++            ge,
++        ]);
++    }
++
++    if n_exon_lines == 0 {
++        return Err(Error::Gtf(format!(
++            "Fatal INPUT FILE error, no exon lines in the GTF file: {}",
++            path.display()
++        )));
++    }
++    if gtf.exon_loci.is_empty() {
++        return Err(Error::Gtf(format!(
++            "Fatal INPUT FILE error, no valid exon lines in the GTF file: {}",
++            path.display()
++        )));
++    }
++    Ok(gtf)
++}
++
++fn write_file(path: &Path, bytes: &[u8]) -> Result<(), Error> {
++    std::fs::write(path, bytes).map_err(|e| Error::io(e, path))
++}
++
++impl StarGtf {
++    /// `exonLoci` after `qsort(..., funCompareUint2)`: by transcript, then start.
++    fn sorted_exons(&self) -> Vec<[u64; 4]> {
++        let mut ex = self.exon_loci.clone();
++        ex.sort_by_key(|r| (r[0], r[1]));
++        ex
++    }
++
++    /// GTF_transcriptGeneSJ.cpp:33-113: exonGeTrInfo.tab, geneInfo.tab,
++    /// transcriptInfo.tab, exonInfo.tab.
++    pub fn write_tables(&self, dir: &Path) -> Result<(), Error> {
++        let ex = self.sorted_exons();
++        let n = ex.len();
++
++        let mut exge: Vec<[u64; 5]> = ex
++            .iter()
++            .map(|r| {
++                [
++                    r[1],
++                    r[2],
++                    u64::from(self.transcript_strand[r[0] as usize]),
++                    r[3],
++                    r[0],
++                ]
++            })
++            .collect();
++        exge.sort();
++        let mut out = format!("{n}\n").into_bytes();
++        for t in &exge {
++            out.extend_from_slice(
++                format!("{}\t{}\t{}\t{}\t{}\n", t[0], t[1], t[2], t[3], t[4]).as_bytes(),
++            );
++        }
++        write_file(&dir.join("exonGeTrInfo.tab"), &out)?;
++
++        let mut out = format!("{}\n", self.gene_id.len()).into_bytes();
++        for (g, a) in self.gene_id.iter().zip(&self.gene_attr) {
++            out.extend_from_slice(g);
++            out.push(b'\t');
++            out.extend_from_slice(&a[0]);
++            out.push(b'\t');
++            out.extend_from_slice(&a[1]);
++            out.push(b'\n');
++        }
++        write_file(&dir.join("geneInfo.tab"), &out)?;
++
++        // trStart, trEnd, trID, exStart, exEnd, geID
++        let mut extr: Vec<[u64; 6]> = vec![[0; 6]; n];
++        let mut trex1 = 0usize;
++        for iex in 0..=n {
++            if iex == n || ex[iex][0] != ex[trex1][0] {
++                for row in extr.iter_mut().take(iex).skip(trex1) {
++                    row[1] = ex[iex - 1][2];
++                }
++                if iex == n {
++                    break;
++                }
++                trex1 = iex;
++            }
++            extr[iex] = [ex[trex1][1], 0, ex[iex][0], ex[iex][1], ex[iex][2], ex[iex][3]];
++        }
++        extr.sort_by(|a, b| a[..5].cmp(&b[..5]));
++
++        let mut tr_out = format!("{}\n", self.transcript_id.len()).into_bytes();
++        let mut ex_out = format!("{n}\n").into_bytes();
++        let mut trid = extr[0][2];
++        let mut trex = 0usize;
++        let mut trstart = extr[0][0];
++        let mut trend = extr[0][1];
++        let mut exlen: u64 = 0;
++        for iex in 0..=n {
++            if iex == n || extr[iex][2] != trid {
++                tr_out.extend_from_slice(&self.transcript_id[trid as usize]);
++                tr_out.extend_from_slice(
++                    format!(
++                        "\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
++                        extr[iex - 1][0],
++                        extr[iex - 1][1],
++                        trend,
++                        self.transcript_strand[trid as usize],
++                        iex - trex,
++                        trex,
++                        extr[iex - 1][5]
++                    )
++                    .as_bytes(),
++                );
++                if iex == n {
++                    break;
++                }
++                trid = extr[iex][2];
++                trstart = extr[iex][0];
++                trex = iex;
++                trend = trend.max(extr[iex - 1][1]);
++                exlen = 0;
++            }
++            ex_out.extend_from_slice(
++                format!(
++                    "{}\t{}\t{}\n",
++                    extr[iex][3].wrapping_sub(trstart),
++                    extr[iex][4].wrapping_sub(trstart),
++                    exlen
++                )
++                .as_bytes(),
++            );
++            exlen = exlen
++                .wrapping_add(extr[iex][4])
++                .wrapping_sub(extr[iex][3])
++                .wrapping_add(1);
++        }
++        write_file(&dir.join("transcriptInfo.tab"), &tr_out)?;
++        write_file(&dir.join("exonInfo.tab"), &ex_out)
++    }
++
++    /// GTF_transcriptGeneSJ.cpp:115-158: junctions between consecutive exons of
++    /// a transcript, collapsed by (start, end, strand).
++    pub fn junctions(&self, genome: &Genome) -> Result<Vec<SjLocus>, Error> {
++        let ex = self.sorted_exons();
++        let mut sj: Vec<(u64, u64, u8, u64)> = Vec::new();
++        let mut tr = ex[0][0];
++        for iex in 1..ex.len() {
++            if tr == ex[iex][0] {
++                if ex[iex][1] <= ex[iex - 1][2].wrapping_add(1) || ex[iex][1] <= ex[iex - 1][2] {
++                    // touching or overlapping: no junction
++                } else {
++                    sj.push((
++                        ex[iex - 1][2].wrapping_add(1),
++                        ex[iex][1].wrapping_sub(1),
++                        self.transcript_strand[tr as usize],
++                        ex[iex][3] + 1,
++                    ));
++                }
++            } else {
++                tr = ex[iex][0];
++            }
++        }
++        sj.sort_by_key(|s| (s.0, s.1));
++
++        let n_genome_real = genome.chr_start[genome.n_chr_real];
++        let mut loci: Vec<SjLocus> = Vec::new();
++        for (ii, s) in sj.iter().enumerate() {
++            if ii == 0 || (s.0, s.1, s.2) != (sj[ii - 1].0, sj[ii - 1].1, sj[ii - 1].2) {
++                // STAR: `chrBin[start >> gChrBinNbits]`, and later `G[end]` in sjdbPrepare.
++                // Outside the genome both are out-of-bounds reads in STAR.
++                if s.0 >= n_genome_real || s.1 >= n_genome_real {
++                    return Err(Error::Gtf(format!(
++                        "annotated junction {}..{} (0-based genome coordinates) lies outside the genome of {} bases: an exon starts past the end of its chromosome",
++                        s.0, s.1, n_genome_real
++                    )));
++                }
++                let chr_idx = (0..genome.n_chr_real)
++                    .rev()
++                    .find(|&i| genome.chr_start[i] <= s.0)
++                    .unwrap_or(0);
++                loci.push(SjLocus {
++                    chr_idx,
++                    start: s.0,
++                    end: s.1,
++                    strand: s.2,
++                    genes: BTreeSet::from([s.3]),
++                });
++            } else if let Some(last) = loci.last_mut() {
++                last.genes.insert(s.3);
++            }
++        }
++        Ok(loci)
++    }
++
++    /// GTF_transcriptGeneSJ.cpp:160-171: sjdbList.fromGTF.out.tab
++    pub fn write_sjdb_list_from_gtf(
++        &self,
++        dir: &Path,
++        genome: &Genome,
++        loci: &[SjLocus],
++    ) -> Result<(), Error> {
++        let mut out = Vec::new();
++        for l in loci {
++            let cs = genome.chr_start[l.chr_idx];
++            out.extend_from_slice(genome.chr_name[l.chr_idx].as_bytes());
++            out.extend_from_slice(
++                format!(
++                    "\t{}\t{}\t{}\t",
++                    l.start.wrapping_add(1).wrapping_sub(cs),
++                    l.end.wrapping_add(1).wrapping_sub(cs),
++                    ['.', '+', '-'][l.strand as usize]
++                )
++                .as_bytes(),
++            );
++            let genes: Vec<String> = l.genes.iter().map(u64::to_string).collect();
++            out.extend_from_slice(genes.join(",").as_bytes());
++            out.push(b'\n');
++        }
++        write_file(&dir.join("sjdbList.fromGTF.out.tab"), &out)
++    }
++}

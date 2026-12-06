@@ -1,0 +1,30 @@
+time=1794697901 elapsed=300 buckets=12
+saved_hangs=0 corpus_count=448 edges_found=14458 saved_crashes=0 execs_per_sec=2359 execs_done=2359 stability=99.5 
+time=1794698201 elapsed=600 buckets=17
+saved_hangs=0 corpus_count=555 edges_found=14561 saved_crashes=0 execs_per_sec=4834 execs_done=4834 stability=99.4 
+time=1794698502 elapsed=901 buckets=17
+saved_hangs=0 corpus_count=604 edges_found=14580 saved_crashes=0 execs_per_sec=7388 execs_done=7388 stability=99.35 
+time=1794698802 elapsed=1201 buckets=18
+saved_hangs=0 corpus_count=666 edges_found=14615 saved_crashes=0 execs_per_sec=10457 execs_done=10457 stability=99.28 
+time=1794699102 elapsed=1501 buckets=23
+saved_hangs=0 corpus_count=13975 edges_found=234658 saved_crashes=0 execs_per_sec=204893 execs_done=204893 stability=1591.03 
+time=1794699402 elapsed=1801 buckets=26
+saved_hangs=0 corpus_count=16001 edges_found=235274 saved_crashes=0 execs_per_sec=248956 execs_done=248956 stability=1585.15 
+time=1794699702 elapsed=2101 buckets=30
+saved_hangs=0 corpus_count=17763 edges_found=236769 saved_crashes=0 execs_per_sec=289876 execs_done=289876 stability=1580.25 
+time=1794700002 elapsed=2401 buckets=34
+saved_hangs=0 corpus_count=18956 edges_found=237251 saved_crashes=0 execs_per_sec=329263 execs_done=329263 stability=1576.47 
+time=1794700302 elapsed=2701 buckets=38
+saved_hangs=0 corpus_count=19976 edges_found=237796 saved_crashes=0 execs_per_sec=370814 execs_done=370814 stability=1574.93 
+time=1794700603 elapsed=3002 buckets=39
+saved_hangs=0 corpus_count=20774 edges_found=237980 saved_crashes=0 execs_per_sec=415555 execs_done=415555 stability=1572.36 
+time=1794700903 elapsed=3302 buckets=40
+saved_hangs=0 corpus_count=21477 edges_found=238152 saved_crashes=0 execs_per_sec=452910 execs_done=452910 stability=1567.7 
+time=1794701203 elapsed=3602 buckets=40
+saved_hangs=0 corpus_count=22132 edges_found=238393 saved_crashes=0 execs_per_sec=498409 execs_done=498409 stability=1560.97 
+time=1794701503 elapsed=3902 buckets=40
+saved_hangs=0 corpus_count=22605 edges_found=238524 saved_crashes=0 execs_per_sec=539784 execs_done=539784 stability=1556.57 
+time=1794701803 elapsed=4202 buckets=44
+saved_hangs=0 corpus_count=23217 edges_found=238595 saved_crashes=0 execs_per_sec=584539 execs_done=584539 stability=1556.14 
+time=1794701803 elapsed=4202 buckets=44
+saved_hangs=0 corpus_count=23217 edges_found=238595 saved_crashes=0 execs_per_sec=584539 execs_done=584539 stability=1556.14 

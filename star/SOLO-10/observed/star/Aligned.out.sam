@@ -1,0 +1,28 @@
+@HD	VN:1.4
+@SQ	SN:ctg0	LN:60
+@SQ	SN:ctg1	LN:90
+@SQ	SN:ctg2	LN:150
+@SQ	SN:ctg3	LN:300
+@SQ	SN:ctg4	LN:450
+@SQ	SN:ctg5	LN:600
+@SQ	SN:ctg6	LN:900
+@SQ	SN:ctg7	LN:60
+@SQ	SN:ctg8	LN:90
+@SQ	SN:ctg9	LN:150
+@SQ	SN:ctg10	LN:300
+@SQ	SN:ctg11	LN:450
+@SQ	SN:ctg12	LN:600
+@SQ	SN:ctg13	LN:900
+@SQ	SN:ctg14	LN:60
+@SQ	SN:ctg15	LN:90
+@SQ	SN:ctg16	LN:150
+@SQ	SN:ctg17	LN:300
+@SQ	SN:ctg18	LN:450
+@SQ	SN:ctg19	LN:600
+@PG	ID:STAR	PN:STAR	VN:2.7.11b	CL:/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode alignReads      --runThreadN 1   --genomeDir out/star/idx   --readFilesIn cdna.fq   barcode.fq      --outFileNamePrefix out/star/   --outSAMtype SAM      --soloType CB_UMI_Simple   --soloCBwhitelist whitelist.txt      --soloCellFilter None      --soloMultiMappers PropUnique   
+@CO	user command line: /users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn cdna.fq barcode.fq --soloType CB_UMI_Simple --soloCBwhitelist whitelist.txt --soloMultiMappers PropUnique --soloCellFilter None --genomeDir out/star/idx --outFileNamePrefix out/star/
+r0	16	ctg11	46	1	8M4S	*	0	0	AGCATCGCCTAA	IIIIIIIIIIII	NH:i:4	HI:i:1	AS:i:7	nM:i:0
+r0	272	ctg9	21	1	7M5S	*	0	0	AGCATCGCCTAA	IIIIIIIIIIII	NH:i:4	HI:i:2	AS:i:6	nM:i:0
+r0	256	ctg15	23	1	5S7M	*	0	0	TTAGGCGATGCT	IIIIIIIIIIII	NH:i:4	HI:i:3	AS:i:6	nM:i:0
+r0	256	ctg12	306	1	5S7M	*	0	0	TTAGGCGATGCT	IIIIIIIIIIII	NH:i:4	HI:i:4	AS:i:6	nM:i:0
+r1	16	ctg11	30	255	12M	*	0	0	GGTAGGCTTACA	IIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:11	nM:i:0

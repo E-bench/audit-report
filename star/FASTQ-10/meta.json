@@ -1,0 +1,46 @@
+{
+ "id": "FASTQ-10",
+ "title": "FASTQ header line that ends with a space or TAB: STAR reads the following line as second header field",
+ "area": "input file: fastq",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "STAR defect (rejects a valid FASTQ)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387675",
+ "other_bugs_in_input": [
+  "FASTQ-09"
+ ],
+ "difference": "differs: exit: STAR ok, error exit, rustar ok, ok",
+ "fix": [],
+ "fix_check": null,
+ "distinct_bug": "FASTQ-10",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, error exit, rustar ok, ok",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same (both exit with an error)",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same (both exit with an error)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same (both exit with an error)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

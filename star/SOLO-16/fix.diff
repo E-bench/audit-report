@@ -1,0 +1,342 @@
+diff --git a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs
++++ b/src/solo/count.rs
+@@ -860,96 +860,217 @@
+ 
+ /// Distribute one cell's gene-ambiguous molecules across their gene sets and add
+ /// to the unique counts `u`, returning the combined (unique + multi) per-gene
+-/// counts. `molecules` is one gene set per deduplicated multi-gene UMI.
++/// counts. `molecules` is one gene set per deduplicated multi-gene UMI, in
++/// STAR's order (UMIs ascending, genes as `cell_molecules` gives them).
++///
++/// The arithmetic is STAR's, operation by operation
++/// (`SoloFeature_collapseUMIall.cpp:361-506`): the multi-gene part of each
++/// gene is accumulated on its own, shares are `value * (1.0 / norm)`, and the
++/// printed value is `unique + multi` (`SoloFeature_outputResults.cpp:213`).
++/// The values are printed with six significant digits, so another order of
++/// the same additions can change the last printed digit.
+ fn distribute_multi(
+     method: MultiMethod,
+     u: &HashMap<u32, f64>,
+     molecules: &[Vec<u32>],
+ ) -> HashMap<u32, f64> {
+-    let mut out = u.clone();
+-    let unit = |s: &[u32]| 1.0 / s.len() as f64;
+-    let get = |m: &HashMap<u32, f64>, g: u32| m.get(&g).copied().unwrap_or(0.0);
+-    match method {
+-        MultiMethod::Uniform => {
++    // STAR's `genesM`: the genes of the molecules; `gu` is `gEu`, `unif` is
++    // `gEuniform`.
++    let mut genes: Vec<u32> = molecules.iter().flatten().copied().collect();
++    genes.sort_unstable();
++    genes.dedup();
++    let idx = |g: u32| genes.binary_search(&g).expect("gene of a molecule");
++    let gu: Vec<f64> = genes
++        .iter()
++        .map(|&g| u.get(&g).copied().unwrap_or(0.0))
++        .collect();
++    let mut unif = vec![0.0f64; genes.len()];
++    for s in molecules {
++        for &g in s {
++            unif[idx(g)] += 1.0 / s.len() as f64;
++        }
++    }
++    let multi: Vec<f64> = match method {
++        MultiMethod::Uniform => unif,
++        MultiMethod::Rescue => {
++            let mut out = vec![0.0f64; genes.len()];
+             for s in molecules {
+-                let w = unit(s);
++                let mut norm = 0.0f64;
+                 for &g in s {
+-                    *out.entry(g).or_insert(0.0) += w;
++                    norm += unif[idx(g)] + gu[idx(g)];
+                 }
+-            }
+-        }
+-        MultiMethod::PropUnique => {
+-            for s in molecules {
+-                let total: f64 = s.iter().map(|&g| get(u, g)).sum();
++                if norm == 0.0 {
++                    continue;
++                }
++                let norm = 1.0 / norm;
+                 for &g in s {
+-                    let w = if total > 0.0 {
+-                        get(u, g) / total
+-                    } else {
+-                        unit(s)
+-                    };
+-                    *out.entry(g).or_insert(0.0) += w;
++                    out[idx(g)] += (unif[idx(g)] + gu[idx(g)]) * norm;
+                 }
+             }
++            out
+         }
+-        MultiMethod::Rescue => {
+-            // Weights = unique counts + a uniform spread of the multi molecules.
+-            let mut unif: HashMap<u32, f64> = HashMap::default();
++        MultiMethod::PropUnique => {
++            let mut out = vec![0.0f64; genes.len()];
+             for s in molecules {
+-                let w = unit(s);
++                let mut norm = 0.0f64;
+                 for &g in s {
+-                    *unif.entry(g).or_insert(0.0) += w;
++                    norm += gu[idx(g)];
+                 }
+-            }
+-            for s in molecules {
+-                let total: f64 = s.iter().map(|&g| get(u, g) + get(&unif, g)).sum();
+-                for &g in s {
+-                    let w = if total > 0.0 {
+-                        (get(u, g) + get(&unif, g)) / total
+-                    } else {
+-                        unit(s)
+-                    };
+-                    *out.entry(g).or_insert(0.0) += w;
++                if norm == 0.0 {
++                    // No gene of this UMI has unique counts: uniform.
++                    for &g in s {
++                        out[idx(g)] += 1.0 / s.len() as f64;
++                    }
++                } else {
++                    let norm = 1.0 / norm;
++                    for &g in s {
++                        out[idx(g)] += gu[idx(g)] * norm;
++                    }
+                 }
+             }
++            out
+         }
+         MultiMethod::Em => {
+-            // theta_g = u_g + (multi distributed proportional to theta), iterated.
+-            let mut theta = u.clone();
+-            for s in molecules {
+-                for &g in s {
+-                    theta.entry(g).or_insert(0.0);
+-                }
++            // Start from the unique plus the uniform counts; in every round a
++            // share below 0.01 is set to 0 before the molecules are
++            // distributed; stop when no gene changes by 0.01 or more, or
++            // after 101 rounds (`:448-503`).
++            let mut old = unif;
++            for (o, &c) in old.iter_mut().zip(&gu) {
++                *o += c;
+             }
+-            for _ in 0..100 {
+-                let mut next = u.clone();
+-                for s in molecules {
+-                    for &g in s {
+-                        next.entry(g).or_insert(0.0);
++            let mut new = vec![0.0f64; genes.len()];
++            let mut round = 0u32;
++            loop {
++                round += 1;
++                new.copy_from_slice(&gu);
++                for v in &mut old {
++                    if *v < 0.01 {
++                        *v = 0.0;
+                     }
+                 }
+                 for s in molecules {
+-                    let total: f64 = s.iter().map(|&g| get(&theta, g)).sum();
++                    let mut norm = 0.0f64;
+                     for &g in s {
+-                        let w = if total > 0.0 {
+-                            get(&theta, g) / total
+-                        } else {
+-                            unit(s)
+-                        };
+-                        *next.get_mut(&g).unwrap() += w;
++                        norm += old[idx(g)];
+                     }
++                    let norm = 1.0 / norm;
++                    for &g in s {
++                        new[idx(g)] += old[idx(g)] * norm;
++                    }
+                 }
+-                let delta: f64 = next.iter().map(|(g, v)| (v - get(&theta, *g)).abs()).sum();
+-                theta = next;
+-                if delta < 1e-6 {
++                let mut max_change = 0.0f64;
++                for (n, o) in new.iter().zip(&old) {
++                    let change = (n - o).abs();
++                    if change > max_change {
++                        max_change = change;
++                    }
++                }
++                if max_change < 0.01 || round > 100 {
+                     break;
+                 }
++                std::mem::swap(&mut old, &mut new);
+             }
+-            out = theta;
++            for (n, &c) in new.iter_mut().zip(&gu) {
++                *n -= c; // the multi-gene part only
++            }
++            new
+         }
++    };
++    let mut out = u.clone();
++    for (i, &g) in genes.iter().enumerate() {
++        out.insert(g, gu[i] + multi[i]);
+     }
+     out
+ }
+ 
++/// The iteration order of the `std::unordered_map<uint32, uint32>` in which
++/// STAR counts the reads of each gene of one UMI (`geneReadCount`,
++/// `SoloFeature_collapseUMIall.cpp:297-341`), for libstdc++ (the library of a
++/// Linux g++ build of STAR). STAR sums a UMI's genes in this order, and for
++/// three or more genes the order of a floating-point sum can change its last
++/// bit.
++///
++/// libstdc++ keeps one singly linked list; the hash of an integer is its
++/// value and the bucket is `value % bucket_count`. A new key goes in front of
++/// the other keys of its bucket, or to the front of the whole list when its
++/// bucket is empty. The map starts with one bucket, grows to 13 on the first
++/// insertion and then to the next prime above twice the count when the number
++/// of keys exceeds the number of buckets; a rehash relinks the keys in list
++/// order by the same rule. `clear()` keeps the buckets, and STAR uses one map
++/// for all UMIs of a cell.
++struct GeneReadCount {
++    buckets: usize,
++    next_resize: usize,
++    /// `(gene, reads)` in iteration order.
++    list: Vec<(u32, u32)>,
++}
++
++impl GeneReadCount {
++    fn new() -> Self {
++        Self {
++            buckets: 1,
++            next_resize: 0,
++            list: Vec::new(),
++        }
++    }
++
++    fn clear(&mut self) {
++        self.list.clear();
++    }
++
++    /// `_Prime_rehash_policy::_M_next_bkt`.
++    fn next_bkt(n: usize) -> usize {
++        const FAST: [usize; 14] = [2, 2, 2, 3, 5, 5, 7, 7, 11, 11, 11, 11, 13, 13];
++        // libstdc++'s `__prime_list` from 17 on (enough for 4,000 genes on
++        // one UMI).
++        const PRIMES: [usize; 71] = [
++            17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 103, 109,
++            113, 127, 137, 139, 149, 157, 167, 179, 193, 199, 211, 227, 241, 257, 277, 293, 313,
++            337, 359, 383, 409, 439, 467, 503, 541, 577, 619, 661, 709, 761, 823, 887, 953, 1031,
++            1109, 1193, 1289, 1381, 1493, 1613, 1741, 1879, 2029, 2179, 2357, 2549, 2753, 2971,
++            3209, 3469,
++        ];
++        if n < FAST.len() {
++            return if n == 0 { 1 } else { FAST[n] };
++        }
++        PRIMES.iter().copied().find(|&p| p >= n).unwrap_or(n | 1)
++    }
++
++    fn link(&mut self, entry: (u32, u32)) {
++        let bucket = entry.0 as usize % self.buckets;
++        let pos = self
++            .list
++            .iter()
++            .position(|e| e.0 as usize % self.buckets == bucket)
++            .unwrap_or(0);
++        self.list.insert(pos, entry);
++    }
++
++    /// `geneReadCount[gene]++`.
++    fn add(&mut self, gene: u32) {
++        if let Some(e) = self.list.iter_mut().find(|e| e.0 == gene) {
++            e.1 += 1;
++            return;
++        }
++        // `_M_need_rehash(bucket_count, element_count, 1)`.
++        let n = self.list.len() + 1;
++        if n > self.next_resize {
++            let min_buckets = if self.next_resize == 0 { n.max(11) } else { n };
++            if min_buckets >= self.buckets {
++                self.buckets = Self::next_bkt((min_buckets + 1).max(self.buckets * 2));
++                self.next_resize = self.buckets;
++                for e in std::mem::take(&mut self.list) {
++                    self.link(e);
++                }
++            } else {
++                self.next_resize = self.buckets;
++            }
++        }
++        self.link((gene, 1));
++    }
++}
++
+ /// Format a real matrix value as STAR's `ostream << double` does
+ /// (`SoloFeature_outputResults.cpp:181-223`): [`fmt_double`].
+ fn fmt_real(v: f64) -> String {
+@@ -978,7 +1099,8 @@
+     }
+     use rayon::prelude::*;
+     let mut multi: Vec<&crate::solo::MultiGeneRecord> = multi_records.iter().collect();
+-    multi.par_sort_unstable_by_key(|r| r.cb);
++    // Stable: the reads of a cell stay in input order (STAR sorts by read).
++    multi.par_sort_by_key(|r| r.cb);
+ 
+     // Per-method temp body + entry count.
+     let mut bodies: Vec<tempfile::NamedTempFile> = Vec::new();
+@@ -993,8 +1115,15 @@
+     let mut nnz = vec![0usize; methods.len()];
+ 
+     // Gather one cell's multi molecules (gene sets, one per deduped UMI).
++    // STAR keeps, for a UMI seen on several multi-gene reads, only the genes
++    // that every one of these reads has (`geneReadCount == nRumi`,
++    // `SoloFeature_collapseUMIall.cpp:302-341`): the intersection of the
++    // reads' gene sets, which can be empty (the UMI then counts for no gene).
+     let cell_molecules = |cb: u32, mptr: &mut usize| -> Vec<Vec<u32>> {
+-        let mut by_umi: HashMap<u64, std::collections::BTreeSet<u32>> = HashMap::default();
++        // UMI -> the genes of each of its reads, reads in input order; UMIs
++        // in ascending order, as STAR sorts the records (UMI, read, gene).
++        let mut by_umi: std::collections::BTreeMap<u64, Vec<&[u32]>> =
++            std::collections::BTreeMap::new();
+         // STAR skips a multi-gene UMI that is also among the cell's
+         // unique-gene UMIs when UMI filtering filled `umiGeneMapCount`
+         // (`SoloFeature_collapseUMIall.cpp:306-307, 316-317`).
+@@ -1002,16 +1131,32 @@
+         while *mptr < multi.len() && multi[*mptr].cb == cb {
+             let r = multi[*mptr];
+             if !skip.is_some_and(|s| s.contains(&r.umi)) {
+-                by_umi
+-                    .entry(r.umi)
+-                    .or_default()
+-                    .extend(r.genes.iter().copied());
++                by_umi.entry(r.umi).or_default().push(&r.genes);
+             }
+             *mptr += 1;
+         }
++        // One map for the whole cell, cleared at each UMI, as in STAR: the
++        // genes come out in its iteration order.
++        let mut gene_reads = GeneReadCount::new();
+         by_umi
+             .into_values()
+-            .map(|s| s.into_iter().collect())
++            .map(|reads| {
++                gene_reads.clear();
++                for genes in &reads {
++                    let mut genes = genes.to_vec();
++                    genes.sort_unstable();
++                    for g in genes {
++                        gene_reads.add(g);
++                    }
++                }
++                gene_reads
++                    .list
++                    .iter()
++                    .filter(|&&(_, n)| n as usize == reads.len())
++                    .map(|&(g, _)| g)
++                    .collect::<Vec<u32>>()
++            })
++            .filter(|genes| !genes.is_empty())
+             .collect()
+     };
+ 

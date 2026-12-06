@@ -1,0 +1,64 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+diff -r out/star/Solo.out/Gene/Features.stats out/rustar/Solo.out/Gene/Features.stats
+1c1
+<                                         noUnmapped              0
+---
+>                                         noUnmapped              1
+3,4c3,4
+<                                       MultiFeature              1
+<                        subMultiFeatureMultiGenomic              1
+---
+>                                       MultiFeature              0
+>                        subMultiFeatureMultiGenomic              0
+7,8c7,8
+<                                         yesWLmatch              2
+<                                 yessubWLmatchExact              2
+---
+>                                         yesWLmatch              1
+>                                 yessubWLmatchExact              1
+diff -r out/star/Solo.out/Gene/raw/matrix.mtx out/rustar/Solo.out/Gene/raw/matrix.mtx
+4c4
+< 6 5 1
+---
+> 1 5 1
+diff -r out/star/Solo.out/Gene/raw/UniqueAndMult-Uniform.mtx out/rustar/Solo.out/Gene/raw/UniqueAndMult-Uniform.mtx
+3,6c3,4
+< 8 12 3
+< 6 5 1
+< 4 10 0.5
+< 7 10 0.5
+---
+> 8 12 1
+> 1 5 1
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+6,8c6,8
+< Reads Mapped to Genome: Unique+Multiple,1
+< Reads Mapped to Genome: Unique,0.666667
+< Reads Mapped to Gene: Unique+Multiple Gene,0.666667
+---
+> Reads Mapped to Genome: Unique+Multiple,0.666667
+> Reads Mapped to Genome: Unique,0.333333
+> Reads Mapped to Gene: Unique+Multiple Gene,0.333333
+diff -r out/star/Solo.out/GeneFull/Features.stats out/rustar/Solo.out/GeneFull/Features.stats
+1c1
+<                                         noUnmapped              0
+---
+>                                         noUnmapped              1
+3,4c3,4
+<                                       MultiFeature              1
+<                        subMultiFeatureMultiGenomic              1
+---
+>                                       MultiFeature              0
+>                        subMultiFeatureMultiGenomic              0
+7,8c7,8
+<                                         yesWLmatch              3
+<                                 yessubWLmatchExact              3
+---
+>                                         yesWLmatch              2
+>                                 yessubWLmatchExact              2
+10,11c10,11
+<                                    yesCellBarcodes              1
+<                                            yesUMIs              2

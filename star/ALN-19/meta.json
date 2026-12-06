@@ -1,0 +1,54 @@
+{
+ "id": "ALN-19",
+ "title": "--outSAMreadID Number: Chimeric.out.junction has the read number in STAR and the read name in rustar",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar bug",
+ "parameters": "chimSegmentMin + outSAMreadID",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c171384",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Chimeric.out.junction` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-19",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Chimeric.out.junction` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Chimeric.out.junction` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

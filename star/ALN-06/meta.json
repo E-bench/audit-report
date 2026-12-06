@@ -1,0 +1,54 @@
+{
+ "id": "ALN-06",
+ "title": "Log.final.out mismatch rate is -nan% in STAR and 0.00% in rustar when no read maps uniquely (secondary cause; each cell is also in ALN-04)",
+ "area": "alignment, default parameters",
+ "status": "known",
+ "known_ids": [
+  "Y10-2"
+ ],
+ "side_at_fault": "STAR (prints 0/0)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c004054",
+ "other_bugs_in_input": [
+  "ALN-04"
+ ],
+ "difference": "differs: `Log.final.out`: % of reads mapped to too many loci: 0.00% (STAR) vs 100.00% (rustar); ...",
+ "fix": [],
+ "fix_check": {
+  "removes_own": null,
+  "also_removes": [],
+  "removed_by_other_fixes": [
+   "ALN-04"
+  ]
+ },
+ "distinct_bug": "ALN-04",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Log.final.out`: % of reads mapped to too many loci: 0.00% (STAR) vs 100.00% (rustar); ...",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

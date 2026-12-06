@@ -1,0 +1,18 @@
+diff -ru a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs
++++ b/src/align/stitch.rs
+@@ -3275,7 +3275,13 @@
+     // Sort ascending by read_pos (positive-strand coordinates after conversion).
+     // STAR's WA array is sorted by aRstart (positive-strand read position, ascending).
+     // With forward genome coords, gaps are computed correctly for both strands.
+-    wa_entries.sort_by(|a, b| a.read_pos.cmp(&b.read_pos).then(b.length.cmp(&a.length)));
++    // Stable sort on the start only: seeds with an equal start keep the order in
++    // which `cluster_seeds` inserted them, which is STAR's WA order
++    // (ReadAlign_assignAlignToWindow.cpp:106-115). Ordering them by length puts a
++    // genomic seed before the shorter acceptor half of an sjdb seed that STAR
++    // stored first, and that changes the recursion order of stitchWindowAligns
++    // and with it the order of equal-score transcripts (primary, HI).
++    wa_entries.sort_by(|a, b| a.read_pos.cmp(&b.read_pos));
+ 
+     // Cap entries to prevent exponential blowup in the recursive stitcher.
+     // With anchor-only filtering, this limit is rarely hit, but keep as a safety net.

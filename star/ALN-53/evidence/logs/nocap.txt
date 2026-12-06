@@ -1,0 +1,12 @@
+######## c192211
+c192211 star exit=124 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+######## c365589
+c365589 star exit=124 rustar exit=124 | SAME
+######## c365618
+c365618 star exit=124 rustar exit=124 | SAME
+######## c192166
+c192166 star exit=124 rustar exit=124 | SAME
+######## c192167
+c192167 star exit=124 rustar exit=124 | SAME
+######## c192163
+c192163 star exit=124 rustar exit=124 | SAME

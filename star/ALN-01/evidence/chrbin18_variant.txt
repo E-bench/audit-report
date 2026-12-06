@@ -1,0 +1,398 @@
+######## c156471 alignEndsType	PE	SAM: same loci, different primary or order
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg19	449	3	6M1I93M	=	576	152	NH:i:2	HI:i:1	AS:i:118	nM:i:0
+r0	147	ctg19	576	3	25M	=	449	-152	NH:i:2	HI:i:1	AS:i:118	nM:i:0
+r0	355	ctg19	448	3	100M	=	576	153	NH:i:2	HI:i:2	AS:i:117	nM:i:3
+r0	403	ctg19	576	3	25M	=	448	-153	NH:i:2	HI:i:2	AS:i:117	nM:i:3
+rustar:
+r0	355	ctg19	448	3	100M	=	576	153	NH:i:2	HI:i:1	AS:i:118	nM:i:3
+r0	403	ctg19	576	3	25M	=	448	-153	NH:i:2	HI:i:1	AS:i:118	nM:i:3
+r0	99	ctg19	449	3	6M1I93M	=	576	152	NH:i:2	HI:i:2	AS:i:118	nM:i:0
+r0	147	ctg19	576	3	25M	=	449	-152	NH:i:2	HI:i:2	AS:i:118	nM:i:0
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c163032 alignWindowsPerReadNmax	PE	SJ: only_rustar,only_star
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c344638 alignWindowsPerReadNmax	SE	SJ: only_rustar,only_star
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+--- SJ.out.tab
+STAR:
+ctg18	112	231	2	2	1	1	0	9
+rustar:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	50.00%
+<  Average mapped length |	91.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	158.50
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+<  Mismatch rate per base, % |	5.49%
+<  Deletion rate per base |	0.00%
+<  Deletion average length |	0.00
+>  Mismatch rate per base, % |	1.89%
+>  Deletion rate per base |	4.10%
+>  Deletion average length |	13.00
+<  Number of reads unmapped: too short |	1
+<  % of reads unmapped: too short |	50.00%
+>  Number of reads unmapped: too short |	0
+>  % of reads unmapped: too short |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c171460 chimSegmentMin	PE	chimjunc:only_star
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c355995 chimSegmentMin	SE	chimjunc:only_star
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c000004 chimSegmentMin	PE	LOG: chimeric counts
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c225316 chimSegmentMin	SE	LOG: chimeric counts
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c000059 chimSegmentMin	PE	LOG: chimeric counts,mismatch rate
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c225365 chimSegmentMin	SE	LOG: chimeric counts,mismatch rate
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c228919 clip3pAdapterSeq	SE	LOG: input length,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Average input read length |	111
+>  Average input read length |	140
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+<  Number of reads unmapped: other |	1
+<  % of reads unmapped: other |	50.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c156125 outFilterMultimapScoreRange	PE	SAM: same alignment, tagAS
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	318	-59	NH:i:6	HI:i:6	AS:i:0	nM:i:0
+rustar:
+r0	99	ctg4	272	0	81M19S	=	318	105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	147	ctg4	318	0	11S59M	=	272	-105	NH:i:6	HI:i:1	AS:i:138	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	272	-81	NH:i:6	HI:i:2	AS:i:90	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	318	59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	403	ctg4	318	0	11S59M	=	318	-59	NH:i:6	HI:i:3	AS:i:77	nM:i:0
+r0	355	ctg4	272	0	81M19S	=	342	105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	272	-105	NH:i:6	HI:i:4	AS:i:42	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	403	ctg4	342	0	11M59S	=	318	-35	NH:i:6	HI:i:5	AS:i:29	nM:i:0
+r0	355	ctg4	318	0	81S19M	=	342	59	NH:i:6	HI:i:6	AS:i:-19	nM:i:0
+r0	403	ctg4	342	0	11M35I24M	=	318	-59	NH:i:6	HI:i:6	AS:i:-19	nM:i:0
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c209483 outReadsUnmapped	PE	unmapped1:only_rustar
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c382835 outReadsUnmapped	SE	unmapped1:only_rustar
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c386511 outReadsUnmapped	SE	unmapped1:only_rustar,unmapped1:only_star
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Unmapped.out.mate1
+STAR:
+@r0 0:N: 
+T
++
+I
+rustar:
+@r0
+T
++
+I
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c217472 outReadsUnmapped	PE	unmapped2:only_rustar
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	ctg19	351	255	1S20M	=	351	20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+r0	83	ctg19	351	255	1S20M	=	351	-20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+rustar:
+r0	83	ctg19	351	255	1S20M	=	351	-20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+r0	163	ctg19	351	255	1S20M	=	351	20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	ctg19	351	255	1S20M	=	351	20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+r0	83	ctg19	351	255	1S20M	=	351	-20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+rustar:
+r0	83	ctg19	351	255	1S20M	=	351	-20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+r0	163	ctg19	351	255	1S20M	=	351	20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+######## c154558 outSAMattributes	PE	SAM: same alignment, tag-XS_star
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg19	36	255	65M120N35M	*	0	0	NH:i:1	HI:i:1	AS:i:100	nM:i:0
+rustar:
+r0	0	ctg19	36	255	65M120N35M	*	0	0	NH:i:1	HI:i:1	AS:i:100	nM:i:0	XS:A:-
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c229274 outSAMmultNmax	SE	LOG: lengths and rates
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c000707 outSAMmultNmax	PE	LOG: lengths and rates,mismatch rate
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	ctg15	78	255	2S13M	=	78	13	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+r0	83	ctg15	78	255	2S13M	=	78	-13	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+rustar:
+r0	83	ctg15	78	255	2S13M	=	78	-13	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+r0	163	ctg15	78	255	2S13M	=	78	13	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+######## c229435 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c229617 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,splice counts
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c229796 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c002316 outSAMmultNmax	PE	LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c232881 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c002729 outSAMmultNmax	PE	LOG: lengths and rates,mismatch rate,unique/multi counts
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg12	541	3	10M3S	=	541	10	NH:i:2	HI:i:1	AS:i:19	nM:i:0
+r0	147	ctg12	541	3	10M3S	=	541	-10	NH:i:2	HI:i:1	AS:i:19	nM:i:0
+r0	419	ctg11	361	3	3S10M	=	361	10	NH:i:2	HI:i:2	AS:i:19	nM:i:0
+r0	339	ctg11	361	3	3S10M	=	361	-10	NH:i:2	HI:i:2	AS:i:19	nM:i:0
+rustar:
+r0	99	ctg12	541	3	10M3S	=	541	10	NH:i:2	HI:i:1	AS:i:19	nM:i:0
+r0	147	ctg12	541	3	10M3S	=	541	-10	NH:i:2	HI:i:1	AS:i:19	nM:i:0
+r0	339	ctg11	361	3	3S10M	=	361	-10	NH:i:2	HI:i:2	AS:i:19	nM:i:0
+r0	419	ctg11	361	3	3S10M	=	361	10	NH:i:2	HI:i:2	AS:i:19	nM:i:0
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c234483 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,unique/multi counts
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c003963 outSAMmultNmax	PE	LOG: lengths and rates,mismatch rate,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c237159 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c005818 outSAMmultNmax	PE	LOG: lengths and rates,splice counts,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c241800 outSAMmultNmax	SE	LOG: lengths and rates,splice counts,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c243085 outSAMmultNmax	SE	LOG: lengths and rates,unique/multi counts
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c007755 outSAMmultNmax	PE	LOG: lengths and rates,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c246311 outSAMmultNmax	SE	LOG: lengths and rates,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c288957 outSAMmultNmax	SE	LOG: mismatch rate,splice counts,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c048330 outSAMmultNmax	PE	LOG: mismatch rate,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c289914 outSAMmultNmax	SE	LOG: mismatch rate,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c051247 outSAMmultNmax	PE	LOG: splice counts,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg19	36	255	65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r0	147	ctg19	36	255	65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r1	163	ctg19	36	255	6S65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r1	83	ctg19	36	255	6S65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+rustar:
+r0	99	ctg19	36	255	65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r0	147	ctg19	36	255	65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r1	83	ctg19	36	255	6S65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r1	163	ctg19	36	255	6S65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+######## c293504 outSAMmultNmax	SE	LOG: splice counts,unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c051312 outSAMmultNmax	PE	LOG: unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c293974 outSAMmultNmax	SE	LOG: unique/multi counts,unmapped categories
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c324802 outSAMmultNmax	SE	SAM: same alignment, MAPQ,tagNH
+## own parameter, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:5	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg11	201	0	4S8M	*	0	0	NH:i:5	HI:i:2	AS:i:7	nM:i:0
+rustar:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:2	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg11	201	0	4S8M	*	0	0	NH:i:2	HI:i:2	AS:i:7	nM:i:0
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, index with genomeChrBinNbits 18, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%

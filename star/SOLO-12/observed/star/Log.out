@@ -1,0 +1,123 @@
+STAR version=2.7.11b
+STAR compilation time,server,dir=2026-11-14T16:37:56-05:00 node1923.oscar.ccv.brown.edu:/oscar/scratch/zli532/star_rustar_fuzz/build/star_ref
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn cdna.fq barcode.fq --soloType CB_UMI_Simple --soloCBwhitelist whitelist.txt --soloFeatures Gene GeneFull --soloMultiMappers PropUnique --genomeDir out/star/idx --outFileNamePrefix out/star/
+##### Initial USER parameters from Command Line:
+outFileNamePrefix                 out/star/
+###### All USER parameters from Command Line:
+runMode                       alignReads        ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+outSAMtype                    SAM        ~RE-DEFINED
+readFilesIn                   cdna.fq   barcode.fq        ~RE-DEFINED
+soloType                      CB_UMI_Simple     ~RE-DEFINED
+soloCBwhitelist               whitelist.txt        ~RE-DEFINED
+soloFeatures                  Gene   GeneFull        ~RE-DEFINED
+soloMultiMappers              PropUnique        ~RE-DEFINED
+genomeDir                     out/star/idx     ~RE-DEFINED
+outFileNamePrefix             out/star/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           alignReads   
+runThreadN                        1
+genomeDir                         out/star/idx
+readFilesIn                       cdna.fq   barcode.fq   
+outFileNamePrefix                 out/star/
+outSAMtype                        SAM   
+soloType                          CB_UMI_Simple
+soloCBwhitelist                   whitelist.txt   
+soloFeatures                      Gene   GeneFull   
+soloMultiMappers                  PropUnique   
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode alignReads      --runThreadN 1   --genomeDir out/star/idx   --readFilesIn cdna.fq   barcode.fq      --outFileNamePrefix out/star/   --outSAMtype SAM      --soloType CB_UMI_Simple   --soloCBwhitelist whitelist.txt      --soloFeatures Gene   GeneFull      --soloMultiMappers PropUnique   
+----------------------------------------
+
+Number of fastq files for each mate = 1
+ParametersSolo: --soloCellFilterType CellRanger2.2 filtering parameters:  3000 0.99 10
+Number of CBs in the whitelist = 12
+Nov 17 21:28:43 ... Finished reading, sorting and deduplicating CB whitelist sequences.
+Finished loading and checking parameters
+Reading genome generation parameters:
+### /users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode genomeGenerate      --runThreadN 1   --genomeDir out/star/idx   --genomeFastaFiles genome.fa      --genomeSAindexNbases 6   --outFileNamePrefix out/star/idx_   --sjdbGTFfile annotation.gtf   --sjdbOverhang 49
+### GstrandBit=32
+versionGenome                 2.7.4a     ~RE-DEFINED
+genomeType                    Full     ~RE-DEFINED
+genomeFastaFiles              genome.fa        ~RE-DEFINED
+genomeSAindexNbases           6     ~RE-DEFINED
+genomeChrBinNbits             18     ~RE-DEFINED
+genomeSAsparseD               1     ~RE-DEFINED
+genomeTransformType           None     ~RE-DEFINED
+genomeTransformVCF            -     ~RE-DEFINED
+sjdbOverhang                  49     ~RE-DEFINED
+sjdbFileChrStartEnd           -        ~RE-DEFINED
+sjdbGTFfile                   annotation.gtf     ~RE-DEFINED
+sjdbGTFchrPrefix              -     ~RE-DEFINED
+sjdbGTFfeatureExon            exon     ~RE-DEFINED
+sjdbGTFtagExonParentTranscripttranscript_id     ~RE-DEFINED
+sjdbGTFtagExonParentGene      gene_id     ~RE-DEFINED
+sjdbInsertSave                Basic     ~RE-DEFINED
+genomeFileSizes               788610   207309        ~RE-DEFINED
+Genome version is compatible with current STAR
+Number of real (reference) chromosomes= 3
+1	chr1	14000	0
+2	KI270728.1	6000	262144
+3	chrUn_gl000220	3000	524288
+--sjdbOverhang = 49 taken from the generated genome
+Started loading the genome: Tue Nov 17 21:28:43 2026
+
+Genome: size given as a parameter = 788610
+SA: size given as a parameter = 207309
+SAindex: size given as a parameter = 1
+Read from SAindex: pGe.gSAindexNbases=6  nSAi=5460
+nGenome=788610;  nSAbyte=207309
+GstrandBit=32   SA number of indices=50256
+Shared memory is not used for genomes. Allocated a private copy of the genome.
+Genome file size: 788610 bytes; state: good=1 eof=0 fail=0 bad=0
+Loading Genome ... done! state: good=1 eof=0 fail=0 bad=0; loaded 788610 bytes
+SA file size: 207309 bytes; state: good=1 eof=0 fail=0 bad=0
+Loading SA ... done! state: good=1 eof=0 fail=0 bad=0; loaded 207309 bytes
+Loading SAindex ... done: 23955 bytes
+Finished loading the genome: Tue Nov 17 21:28:43 2026
+
+Processing splice junctions database sjdbN=22,   pGe.sjdbOverhang=49 
+alignIntronMax=alignMatesGapMax=0, the max intron size will be approximately determined by (2^winBinNbits)*winAnchorDistNbins=589824
+Loaded transcript database, nTr=30
+Loaded exon database, nEx=55
+Thread #0 end of input stream, nextChar=-1
+Completed: thread #0
+Nov 17 21:28:43 ..... finished mapping
+RAM after mapping:
+VmPeak:	  160292 kB; VmSize:	  160292 kB; VmHWM:	  106496 kB; VmRSS:	  106496 kB; 
+RAM after freeing genome index memory:
+VmPeak:	  160292 kB; VmSize:	  159316 kB; VmHWM:	  106496 kB; VmRSS:	  105944 kB; 
+Nov 17 21:28:43 ..... started Solo counting
+Nov 17 21:28:43 ... Starting Solo post-map for GeneFull
+Nov 17 21:28:43 ... Finished allocating arrays for Solo 4.47035e-08 GiB
+Nov 17 21:28:43 ... Finished reading reads from Solo files nCB=2, nReadPerCBmax=2, yesWLmatch=0
+RAM for solo feature GeneFull
+VmPeak:	  212052 kB; VmSize:	  159316 kB; VmHWM:	  158168 kB; VmRSS:	  105660 kB; 
+Nov 17 21:28:43 ... Finished collapsing UMIs
+Nov 17 21:28:43 ... Solo: writing raw matrix
+Solo output directory directory created: out/star/Solo.out/GeneFull//raw/
+Nov 17 21:28:43 ... Solo: cell filtering
+cellFiltering: simple: nUMImax=0; nUMImin=1; nCellsSimple=0
+RAM after completing solo:
+VmPeak:	  212052 kB; VmSize:	  159484 kB; VmHWM:	  158168 kB; VmRSS:	  105660 kB; 
+Nov 17 21:28:43 ... Starting Solo post-map for Gene
+Nov 17 21:28:43 ... Finished allocating arrays for Solo 2.23517e-08 GiB
+Nov 17 21:28:43 ... Finished reading reads from Solo files nCB=2, nReadPerCBmax=1, yesWLmatch=0
+RAM for solo feature Gene
+VmPeak:	  212052 kB; VmSize:	  159484 kB; VmHWM:	  158168 kB; VmRSS:	  105660 kB; 
+Nov 17 21:28:43 ... Finished collapsing UMIs
+Nov 17 21:28:43 ... Solo: writing raw matrix
+Solo output directory directory created: out/star/Solo.out/Gene//raw/
+Nov 17 21:28:43 ... Solo: cell filtering
+cellFiltering: simple: nUMImax=0; nUMImin=1; nCellsSimple=1
+Solo output directory directory created: out/star/Solo.out/Gene/filtered/
+RAM after completing solo:
+VmPeak:	  212052 kB; VmSize:	  159620 kB; VmHWM:	  158168 kB; VmRSS:	  105660 kB; 
+Nov 17 21:28:43 ..... finished Solo counting
+ALL DONE!

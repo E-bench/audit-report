@@ -1,0 +1,64 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+diff -r out/star/Solo.out/Gene/Features.stats out/rustar/Solo.out/Gene/Features.stats
+2c2
+<                                        noNoFeature              0
+---
+>                                        noNoFeature              1
+7,11c7,11
+<                                         yesWLmatch              3
+<                                 yessubWLmatchExact              3
+<                        yessubWLmatch_UniqueFeature              3
+<                                    yesCellBarcodes              2
+<                                            yesUMIs              3
+---
+>                                         yesWLmatch              2
+>                                 yessubWLmatchExact              2
+>                        yessubWLmatch_UniqueFeature              2
+>                                    yesCellBarcodes              1
+>                                            yesUMIs              1
+diff -r out/star/Solo.out/Gene/filtered/barcodes.tsv out/rustar/Solo.out/Gene/filtered/barcodes.tsv
+2d1
+< TGGTCATTGACAACGT
+diff -r out/star/Solo.out/Gene/filtered/matrix.mtx out/rustar/Solo.out/Gene/filtered/matrix.mtx
+3,5c3,4
+< 8 2 2
+< 3 1 2
+< 6 2 1
+---
+> 8 1 1
+> 3 1 1
+diff -r out/star/Solo.out/Gene/raw/matrix.mtx out/rustar/Solo.out/Gene/raw/matrix.mtx
+3,5c3,4
+< 8 12 2
+< 3 4 2
+< 6 10 1
+---
+> 8 12 1
+> 3 4 1
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+3c3
+< Sequencing Saturation,0
+---
+> Sequencing Saturation,0.5
+9,11c9,11
+< Reads Mapped to Gene: Unique Gene,1
+< Estimated Number of Cells,2
+< Unique Reads in Cells Mapped to Gene,3
+---
+> Reads Mapped to Gene: Unique Gene,0.666667
+> Estimated Number of Cells,1
+> Unique Reads in Cells Mapped to Gene,2
+13c13
+< Mean Reads per Cell,1
+---
+> Mean Reads per Cell,2
+15c15
+< UMIs in Cells,3
+---
+> UMIs in Cells,1
+20c20
+< Total Gene Detected,2
+---

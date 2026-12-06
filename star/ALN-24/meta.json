@@ -1,0 +1,56 @@
+{
+ "id": "ALN-24",
+ "title": "Read (pair: both mates + 1) shorter than --outFilterMatchNmin: STAR does not stitch it (unmapped: other, AS 0, nM 0, uT 0); rustar aligns it and reports too short (variant a of Y9-4)",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "Y9-4"
+ ],
+ "side_at_fault": "rustar bug",
+ "parameters": "outFilterMatchNmin",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c225372",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Log.final.out`: % of reads unmapped: other: 50.00% (STAR) vs 0.00% (rustar); ...",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-24",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Chimeric.out.junction` differs; `Log.final.out`: % of chimeric reads: 50.00% (STAR) vs 0.00% (rustar); ...",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Log.final.out`: % of reads unmapped: other: 50.00% (STAR) vs 0.00% (rustar); ...",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

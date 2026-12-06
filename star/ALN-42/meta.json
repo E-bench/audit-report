@@ -1,0 +1,48 @@
+{
+ "id": "ALN-42",
+ "title": "TLEN -0: STAR SAM writer prints sign and magnitude separately",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "STAR cosmetic defect",
+ "parameters": "peOverlapNbasesMin",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c142150",
+ "other_bugs_in_input": [
+  "ALN-39",
+  "ALN-40",
+  "ALN-41"
+ ],
+ "difference": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2; `Log.final.out`: Insertion average length: 71.00 (STAR) vs 0.00 (rustar); ...",
+ "fix": [],
+ "fix_check": null,
+ "distinct_bug": "ALN-42",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2; `Log.final.out`: Insertion average length: 71.00 (STAR) vs 0.00 (rustar); ...",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1; `Log.final.out`: Insertion average length: 71.00 (STAR) vs 0.00 (rustar); ...",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1; `Log.final.out`: Insertion average length: 71.00 (STAR) vs 0.00 (rustar); ...",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1; `Log.final.out`: Insertion average length: 71.00 (STAR) vs 0.00 (rustar); ...",
+   "differs": true
+  }
+ },
+ "run": "./run.sh"
+}

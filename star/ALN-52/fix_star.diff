@@ -1,0 +1,28 @@
+diff -ruN a/source/ReadAlign_storeAligns.cpp b/source/ReadAlign_storeAligns.cpp
+--- a/source/ReadAlign_storeAligns.cpp	2026-11-15 00:27:17
++++ b/source/ReadAlign_storeAligns.cpp	2026-11-15 00:27:18
+@@ -37,18 +37,17 @@
+     };
+ 
+     iP=iP+1; //this is the insertion place
+-    for (int ii=nP-1;ii>=iP;ii--) {//move old entries to free space for the new one
+-        for (int jj=0;jj<PC_SIZE;jj++) PC[ii+1][jj]=PC[ii][jj];
+-    };
+-
+-    nP++; //now nP is the new number of elements
+-//
+-    if (nP > P.seedPerReadNmax) {
++    if (nP >= P.seedPerReadNmax) {//check before the entries are moved: PC has seedPerReadNmax elements, PC[nP] would be written
+         ostringstream errOut;
+         errOut <<"EXITING because of FATAL error: too many pieces pere read\n" ;
+         errOut <<"SOLUTION: increase input parameter --seedPerReadNmax";
+         exitWithError(errOut.str(),std::cerr, P.inOut->logMain, EXIT_CODE_RUNTIME, P);
+     };
++    for (int ii=nP-1;ii>=iP;ii--) {//move old entries to free space for the new one
++        for (int jj=0;jj<PC_SIZE;jj++) PC[ii+1][jj]=PC[ii][jj];
++    };
++
++    nP++; //now nP is the new number of elements
+   #else
+ //     int iP3;
+ //     for (iP3=nP-1; iP3>=0; iP3--) {

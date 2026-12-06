@@ -1,0 +1,56 @@
+{
+ "id": "ALN-46",
+ "title": "readQualityScoreBase 64: rustar shifts qualities by -31, STAR writes them unchanged",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "Y15-2"
+ ],
+ "side_at_fault": "deliberate in rustar, undocumented",
+ "parameters": "readQualityScoreBase",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c152298",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-46",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

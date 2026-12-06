@@ -1,0 +1,98 @@
+fix	built_on	removes_own_difference	also_removes	creates_difference_in
+ALN-01/fix.diff	rustar 32fbbc1	true		
+ALN-02/fix.diff	rustar 32fbbc1	true		
+ALN-03/fix.diff	rustar 32fbbc1	true		
+ALN-04/fix.diff	rustar 32fbbc1	true	ALN-06	
+ALN-05/fix.diff	rustar 32fbbc1	true		
+ALN-07/fix.diff	rustar 32fbbc1	true		
+ALN-08/fix.diff	rustar 32fbbc1	false		
+ALN-09/fix.diff	rustar 32fbbc1	false		
+ALN-10/fix.diff	rustar 32fbbc1	true		
+ALN-11/fix.diff	rustar 32fbbc1	true		
+ALN-12/fix.diff	rustar 32fbbc1	false		
+ALN-13/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true	ALN-12	
+ALN-14/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	false		
+ALN-14/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1 + ALL-rustar.diff)	false		
+ALN-15/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1 + ALL-rustar.diff)	false		
+ALN-16/fix.diff	rustar 32fbbc1	true		
+ALN-17/fix.diff	rustar 32fbbc1	false		
+ALN-17/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1)	true		
+ALN-18/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-19/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-20/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-21/fix.diff	rustar 32fbbc1	true		
+ALN-22/fix.diff	rustar 32fbbc1	true		
+ALN-23/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-24/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-25/fix.diff	rustar 32fbbc1	true		
+ALN-26/fix.diff	rustar 32fbbc1	true		
+ALN-27/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1 + ALL-rustar.diff)	true		
+ALN-28/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-29/fix.diff	rustar 32fbbc1	true		
+ALN-30/fix.diff	rustar 32fbbc1	true		
+ALN-31/fix.diff	rustar 32fbbc1	true		
+ALN-32/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-33/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-34/fix.diff	rustar 32fbbc1	true		
+ALN-35/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-36/fix.diff	rustar 32fbbc1	true		
+ALN-37/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-38/fix.diff	rustar 32fbbc1	false		
+ALN-39/fix.diff	rustar 32fbbc1	true		
+ALN-40/fix.diff	rustar 32fbbc1	true		
+ALN-44/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	false		
+ALN-45/fix.diff	rustar 32fbbc1	false		
+ALN-46/fix.diff	rustar 32fbbc1	true		
+ALN-47/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+ALN-48/fix.diff	rustar 32fbbc1	true		
+ALN-49/fix.diff	rustar 32fbbc1	true		
+ALN-50/fix.diff	rustar 32fbbc1	false		
+ALN-51/fix.diff	rustar 32fbbc1	true		
+ALN-52/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1 + ALL-rustar.diff)	true		
+ALN-54/fix.diff	rustar 32fbbc1	true		
+ALN-55/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1 + ALL-rustar.diff)	true		
+ALN-56/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1)	true		
+ALN-57/fix.diff	rustar 32fbbc1	true		
+ALN-58/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1 + ALL-rustar.diff)	true		
+ALN-59/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+SOLO-01/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1)	true		
+SOLO-02/fix.diff	rustar 32fbbc1	false		
+SOLO-03/fix.diff	rustar 32fbbc1	false		
+SOLO-04/fix.diff	rustar 32fbbc1	true		
+SOLO-05/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1)	false		
+SOLO-06/fix.diff	rustar 32fbbc1	false		
+SOLO-08/fix.diff	rustar 32fbbc1	true		
+SOLO-09/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+SOLO-10/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+SOLO-11/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+SOLO-12/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+SOLO-13/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+SOLO-14/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+SOLO-15/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	true		
+SOLO-16/fix.diff	rustar 32fbbc1 + ALL-rustar.diff	false	SOLO-09 SOLO-11	
+GTF-01/fix.diff	rustar 32fbbc1	true	GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-02/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-03/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-04/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-05/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-06/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-07/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-08/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-09/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-10/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-11/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-12 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-12/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-13 GTF-14 GTF-15 GTF-16	
+GTF-13/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-14 GTF-15 GTF-16	
+GTF-14/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-15 GTF-16	
+GTF-15/fix.diff	rustar 32fbbc1	false		
+GTF-16/fix.diff	rustar 32fbbc1	true	GTF-01 GTF-02 GTF-03 GTF-04 GTF-05 GTF-06 GTF-07 GTF-08 GTF-09 GTF-10 GTF-11 GTF-12 GTF-13 GTF-14 GTF-15	
+FASTQ-01/fix.diff	rustar 32fbbc1	false		
+FASTQ-02/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1)	false	FASTQ-03 FASTQ-09	
+FASTQ-03/fix.diff	rustar 32fbbc1	false	FASTQ-02	
+FASTQ-09/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1)	true	FASTQ-03	
+FASTA-01/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1)	false		
+FASTA-02/fix.diff	rustar 32fbbc1	true	FASTA-01 FASTA-03 FASTA-04	
+FASTA-03/fix.diff	rustar 32fbbc1	true	FASTA-01 FASTA-02 FASTA-04	
+FASTA-04/fix.diff	rustar 32fbbc1	true	FASTA-01 FASTA-02 FASTA-03	
+FASTA-05/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1)	true		
+FASTA-06/fix_star.diff	STAR 2.7.11b (against rustar 32fbbc1)	true		

@@ -1,0 +1,95 @@
+######## Y13-1 A0
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star solo exit=0 
+rustar solo exit=0 
+--- UniqueAndMult-Uniform.mtx: entries STAR=10 rustar=12
+cell:gene            STAR     rustar
+c0:G1              absent   0.333333   <-- differs
+c0:G2                   1   0.333333   <-- differs
+c0:G3              absent   0.333333   <-- differs
+c1:G1                 5.5        5.5
+c1:G2                 1.5        1.5
+c2:G1                 0.5        0.5
+c2:G2                 0.5        0.5
+c3:G1                   2          2
+c3:G2                 4.5        4.5
+c3:G3                 0.5        0.5
+c4:G1                 7.5        7.5
+c4:G2                 0.5        0.5
+## Y13-1 A0 lines marked differs: 3
+######## Y13-2 A0
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star solo exit=0 
+rustar solo exit=0 
+--- UniqueAndMult-PropUnique.mtx: entries STAR=2 rustar=1
+cell:gene            STAR     rustar
+cell1:G1                2          2
+cell1:G2                0     absent   <-- differs
+--- raw file body (after the 2 header lines): STAR | rustar
+6 1 2	6 1 1
+1 1 2	1 1 2
+2 1 0	
+## Y13-2 A0 lines marked differs: 1
+######## Y13-3 A0
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star solo exit=0 
+rustar solo exit=0 
+--- UniqueAndMult-EM.mtx: entries STAR=2 rustar=1
+cell:gene            STAR     rustar
+cell1:G1          1.99219          2   <-- differs
+cell1:G2        0.0078125     absent   <-- differs
+## Y13-3 A0 lines marked differs: 2
+######## Y13-4 A0
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star solo exit=0 
+rustar solo exit=0 
+--- matrix.mtx: entries STAR=5 rustar=2
+cell:gene            STAR     rustar
+cellU:G1                1          1
+cellV:G2                1     absent   <-- differs
+cellV:G3                1     absent   <-- differs
+cellXYZW:G1             4          3   <-- differs
+cellXYZW:G3             2     absent   <-- differs
+## Y13-4 A0 lines marked differs: 4
+######## Y13-5 A0
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star solo exit=0 
+rustar solo exit=0 
+--- matrix.mtx: entries STAR=2 rustar=2
+cell:gene            STAR     rustar
+cellU:G1                1          1
+cellXYZW:G1             2          2
+--- UB tag per read (Aligned.sortedByCoord.out.bam)
+read     STAR             rustar          
+V_G2     UB:Z:-           UB:Z:CACCCAACTT    <-- differs
+V_G3     UB:Z:-           UB:Z:CACCCAACTT    <-- differs
+W_mA     UB:Z:CATATTACCG  UB:Z:CATATTACCG 
+X_G1a    UB:Z:TTCTAAATAG  UB:Z:TTCTAAATAG 
+X_G1b    UB:Z:TTCTAAATAG  UB:Z:TTCTAAATAG 
+X_G3     UB:Z:-           UB:Z:TTCTAAATAG    <-- differs
+X_mA     UB:Z:TTCTAAATAG  UB:Z:TTCTAAATAG 
+Y_G1     UB:Z:-           UB:Z:TAGTATACGA    <-- differs
+Y_G3     UB:Z:-           UB:Z:TAGTATACGA    <-- differs
+Z_G1     UB:Z:ATGTAATCAA  UB:Z:ATGTAATCAA 
+u_G1     UB:Z:TGATTGGGTC  UB:Z:TGATTGGGTC 
+## Y13-5 A0 lines marked differs: 5
+######## Y13-6 A0
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star solo exit=0 
+rustar solo exit=0 
+--- matrix.mtx: entries STAR=2 rustar=2
+cell:gene            STAR     rustar
+cellU:G1                1          1
+cellXYZW:G1             2          2
+--- UniqueAndMult-Uniform.mtx: entries STAR=3 rustar=3
+cell:gene            STAR     rustar
+cellU:G1                1          1
+cellXYZW:G1           2.5        2.5
+cellXYZW:G2           0.5        0.5
+## Y13-6 A0 lines marked differs: 0

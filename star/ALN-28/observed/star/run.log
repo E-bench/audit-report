@@ -1,0 +1,5 @@
+
+EXITING because of FATAL input ERROR: --outFilterType BySJout requires --outSJtype Standard
+SOLUTION: --outFilterType Normal    OR   --outFilterType BySJout --outSJtype Standard
+
+Nov 17 21:28:30 ...... FATAL ERROR, exiting

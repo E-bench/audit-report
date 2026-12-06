@@ -1,0 +1,36 @@
+######## c192118 STAR_sig8fix vs rustar_ref
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam STAR
+r0	153	chr1	1427	255	26M	*	0	0	TGCATTTGCACCCGAGTGGCTAATGA	IIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+--- Aligned.out.sam rustar
+r0	101	*	0	0	*	chr1	1427	0	T	I	NH:i:0	HI:i:0	AS:i:25	nM:i:0	uT:A:4
+r0	153	chr1	1427	255	26M	*	0	0	TGCATTTGCACCCGAGTGGCTAATGA	IIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c192118 STAR_sig8fix vs STAR default param
+######## c365534 STAR_sig8fix vs rustar_ref
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam STAR
+r0	0	chr1	9907	255	100M	*	0	0	CTAGGTACAG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+--- Aligned.out.sam rustar
+r0	0	chr1	9907	255	100M	*	0	0	CTAGGTACAG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c365534 STAR_sig8fix vs STAR default param
+######## c365560 STAR_sig8fix vs rustar_ref
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam STAR
+--- Aligned.out.sam rustar
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c365560 STAR_sig8fix vs STAR default param

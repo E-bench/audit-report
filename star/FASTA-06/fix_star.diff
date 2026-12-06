@@ -1,0 +1,17 @@
+--- a/source/genomeSAindex.cpp	2026-11-14 22:33:58
++++ b/source/genomeSAindex.cpp	2026-11-14 22:33:58
+@@ -139,12 +139,13 @@
+ 
+             if ( (int)iL==iL4 ) {//this suffix contains N and does not belong in SAi
+                 for (uint iL1=iL; iL1 < mapGen.pGe.gSAindexNbases; iL1++) {
++                    if (ind0[iL1]==(uint)-1) continue;//no index recorded at this length yet: ind0=-1 would address the last index of the previous length
+                     SAi.writePacked(mapGen.genomeSAindexStart[iL1]+ind0[iL1],SAi[mapGen.genomeSAindexStart[iL1]+ind0[iL1]] | mapGen.SAiMarkNmaskC);
+                 };
+                 break;//break the iL cycle
+             };
+ 
+-            if ( indPref > ind0[iL] || isa==0 ) {//new && good index, record it
++            if ( ind0[iL]==(uint)-1 || indPref > ind0[iL] ) {//new && good index, record it. ind0=-1: first index of this length (not always at isa==0)
+ 
+                 SAi.writePacked(mapGen.genomeSAindexStart[iL]+indPref, isa);
+ 

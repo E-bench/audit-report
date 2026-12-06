@@ -1,0 +1,15 @@
+--- a/source/Genome_genomeGenerate.cpp	2026-11-14 22:33:58
++++ b/source/Genome_genomeGenerate.cpp	2026-11-14 22:33:58
+@@ -185,6 +185,12 @@
+         if (G[ii]<4) {
+             nSA++;
+         };
++    };
++
++    if (nSA==0) {//PackedArray::defineBits(...,0) would compute a length of (0-1)*wordLength/8 bytes
++        ostringstream errOut;
++        errOut << "EXITING because of INPUT ERROR: the genome sequences contain no A,C,G,T bases, the suffix array is empty\n";
++        exitWithError(errOut.str(),std::cerr, P.inOut->logMain, EXIT_CODE_INPUT_FILES, P);
+     };
+ 
+     // GstrandBit

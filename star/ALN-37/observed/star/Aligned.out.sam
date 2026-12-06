@@ -1,0 +1,8 @@
+@HD	VN:1.4
+@SQ	SN:chr1	LN:12000
+@SQ	SN:chr2	LN:8000
+@SQ	SN:chrM	LN:5000
+@PG	ID:STAR	PN:STAR	VN:2.7.11b	CL:/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode alignReads      --runThreadN 1   --genomeDir out/star/idx   --readFilesIn reads_1.fq   reads_2.fq      --readQualityScoreBase 64   --outFileNamePrefix out/star/   --outSAMtype SAM      --outSAMtlen 2   --peOverlapNbasesMin 5
+@CO	user command line: /users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --readQualityScoreBase 64 --peOverlapNbasesMin 5 --outSAMtlen 2 --genomeDir out/star/idx --outFileNamePrefix out/star/
+r0	161	chr1	1851	255	100M	=	1911	65	CAAGTAAACGACTAACTACACACGGGCGGCTGGGTAGAGTCGCGGCCTAACCCTCAGATGAAAAAGAACTGAAGCCTAGCTTGTGAGCTACTTGCAAGTA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:103	nM:i:0
+r0	81	chr1	1911	255	5M	=	1851	-65	AAAAA	IIIII	NH:i:1	HI:i:1	AS:i:103	nM:i:0

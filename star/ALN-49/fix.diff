@@ -1,0 +1,44 @@
+diff -ru a/src/align/score.rs b/src/align/score.rs
+--- a/src/align/score.rs	2026-11-14 22:42:10
++++ b/src/align/score.rs	2026-11-14 22:42:10
+@@ -628,17 +628,8 @@
+             // STAR: `if (int(EX_L)+jR<1) return -1000005;` The caller rejects the
+             // stitch when the flush leaves no base in the exon that shrinks
+             // (clamping here would build a junction STAR never considers).
+-            // Re-check motif at flushed position
+-            if del >= self.align_intron_min as i64 && del <= self.align_intron_max as i64 {
+-                let donor_sa = (g_a_end_inc as i64 + best_jr as i64 + 1) as u64;
+-                let donor_fwd = if is_reverse {
+-                    n_genome - donor_sa - del as u64
+-                } else {
+-                    donor_sa
+-                };
+-                best_motif = self.detect_splice_motif(donor_fwd, del as u32, genome);
+-                best_motif_score = self.score_splice_junction(best_motif);
+-            }
++            // STAR keeps jCan=0 and jPen=scoreGapNoncan after the flush
++            // (stitchAlignToTranscript.cpp:168-173): no motif re-detection.
+         }
+ 
+         (
+diff -ru a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs	2026-11-14 22:42:10
++++ b/src/lib.rs	2026-11-14 22:42:10
+@@ -4301,9 +4301,14 @@
+                 let intron_start = genome_pos;
+                 let intron_end = genome_pos + intron_len as u64 - 1;
+ 
+-                // Detect splice motif
+-                let motif =
+-                    scorer.detect_splice_motif(genome_pos, intron_len as u32, &index.genome);
++                // STAR writes the transcript's own canonSJ to SJ.out.tab
++                // (ReadAlign_outputTranscriptSJ.cpp:43-44), not a motif re-read
++                // from the genome.
++                let motif = if flags_match && skip_idx < transcript.junction_motifs.len() {
++                    transcript.junction_motifs[skip_idx]
++                } else {
++                    scorer.detect_splice_motif(genome_pos, intron_len as u32, &index.genome)
++                };
+ 
+                 // Compute overhang: min(left_exon_length, right_exon_length)
+                 let left_exon = exon_lengths[exon_idx];

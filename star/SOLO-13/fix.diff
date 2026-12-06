@@ -1,0 +1,49 @@
+diff --git a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs
++++ b/src/solo/count.rs
+@@ -622,9 +622,13 @@
+                     multi_gene_umi_cr_counts(&umi_genes, umi_len)
+                 } else {
+                     // (gene → (umi → read_count)) after multi-gene UMI filtering.
++                    // With NoDedup STAR's count is the number of reads of the
++                    // gene, taken before the MultiGeneUMI filter
++                    // (`SoloFeature_collapseUMIall.cpp:106, 152-153`).
++                    let count_filtering = nodedup_filtering(method, filtering);
+                     let mut gene_umis: HashMap<u32, HashMap<u64, u32>> = HashMap::default();
+                     for (&umi, genes) in &umi_genes {
+-                        for (&gene, &rc) in filter_multi_gene_umi(genes, filtering) {
++                        for (&gene, &rc) in filter_multi_gene_umi(genes, count_filtering) {
+                             *gene_umis.entry(gene).or_default().entry(umi).or_insert(0) += rc;
+                         }
+                     }
+@@ -1240,6 +1359,18 @@
+     }
+ }
+ 
++/// The filter that decides the counts: STAR's NoDedup count of a gene is its
++/// number of reads (`nR0`), set before and whatever `--soloUMIfiltering
++/// MultiGeneUMI` removes (`SoloFeature_collapseUMIall.cpp:106, 115-120,
++/// 152-153`), so that filter does not change a NoDedup matrix.
++fn nodedup_filtering(method: UmiDedup, filtering: UmiFiltering) -> UmiFiltering {
++    if method == UmiDedup::NoDedup && filtering == UmiFiltering::MultiGeneUmi {
++        UmiFiltering::None
++    } else {
++        filtering
++    }
++}
++
+ /// CellRanger-2.2 knee threshold on per-barcode UMI totals (STARsolo's default
+ /// `--soloCellFilter CellRanger2.2 3000 0.99 10`). Returns the minimum UMI count
+ /// for a barcode to be called a cell.
+@@ -2169,9 +2323,10 @@
+             let mut entries: Vec<(u32, u64)> = if filtering == UmiFiltering::MultiGeneUmiCr {
+                 multi_gene_umi_cr_counts(&umi_sjs, umi_len)
+             } else {
++                let count_filtering = nodedup_filtering(method, filtering);
+                 let mut sj_umis: HashMap<u32, HashMap<u64, u32>> = HashMap::default();
+                 for (&umi, sjs) in &umi_sjs {
+-                    for (&rw, &rc) in filter_multi_gene_umi(sjs, filtering) {
++                    for (&rw, &rc) in filter_multi_gene_umi(sjs, count_filtering) {
+                         *sj_umis.entry(rw).or_default().entry(umi).or_insert(0) += rc;
+                     }
+                 }

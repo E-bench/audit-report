@@ -1,0 +1,62 @@
+{
+ "id": "FASTA-01",
+ "title": "Byte skipped inside a FASTA sequence line: STAR writes the rest of the line one slot too far",
+ "area": "input file: fasta",
+ "status": "known",
+ "known_ids": [
+  "Y12-1"
+ ],
+ "side_at_fault": "STAR defect (silently wrong Genome)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387655",
+ "other_bugs_in_input": [
+  "FASTA-02"
+ ],
+ "difference": "differs: `idx/chrLength.txt` differs; `idx/chrNameLength.txt` differs",
+ "fix": [
+  {
+   "file": "fix_star.diff",
+   "side": "STAR",
+   "applies_to": "STAR 2.7.11b"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [],
+  "removed_by_other_fixes": [
+   "FASTA-02",
+   "FASTA-03",
+   "FASTA-04"
+  ]
+ },
+ "distinct_bug": "FASTA-01",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `idx/chrLength.txt` differs; `idx/chrNameLength.txt` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

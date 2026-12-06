@@ -1,0 +1,192 @@
+BUILT STAR_g
+== c188701:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --alignWindowsPerReadNmax 0 --genomeDir out/star/idx --outFileNamePrefix out/star/
+	$SRF/rc_res_alignB/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --alignWindowsPerReadNmax 0 --genomeDir out/star/idx --outFileNamePrefix out/star/
+	STAR version: 2.7.11b   compiled: 2026-11-15T00:18:29-05:00 <node>:/tmp/rcD_9111714/star_gdb/source
+Nov 15 00:18:59 ..... started STAR run
+Nov 15 00:18:59 ..... loading genome
+Nov 15 00:18:59 ..... started mapping
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00000000004fc14a in ReadAlign::stitchPieces (this=this@entry=0x7fffe0f40010, R=0x6235d0, Lread=100) at ReadAlign_stitchPieces.cpp:100
+100	            for (uint ii=0; ii<P.winFlankNbins && wb>0 && mapGen.chrBin[(wb-1) >> P.winBinChrNbits]==WC[iWin][WC_Chr];ii++) {
+#0  0x00000000004fc14a in ReadAlign::stitchPieces (this=this@entry=0x7fffe0f40010, R=0x6235d0, Lread=100) at ReadAlign_stitchPieces.cpp:100
+#1  0x00000000004fe344 in ReadAlign::mapOneRead (this=this@entry=0x7fffe0f40010) at ReadAlign_mapOneRead.cpp:114
+#2  0x000000000050f47d in ReadAlign::oneRead (this=0x7fffe0f40010) at ReadAlign_oneRead.cpp:84
+#3  0x0000000000506aea in ReadAlignChunk::mapChunk (this=0x632e20) at ReadAlignChunk_mapChunk.cpp:32
+#4  0x0000000000502996 in ReadAlignChunk::processChunks (this=0x632e20) at ReadAlignChunk_processChunks.cpp:249
+#5  0x0000000000543baf in mapThreadsSpawn (P=..., RAchunk=RAchunk@entry=0x7fffffff3510) at mapThreadsSpawn.cpp:19
+#6  0x0000000000426fe6 in main (argInN=<optimized out>, argIn=<optimized out>) at STAR.cpp:201
+ii = 0
+wb = 5950744
+iWin = 14
+iW1 = <optimized out>
+trNtotal = <optimized out>
+== c188005:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --clip3pAdapterMMp 0.66 0.66 --alignWindowsPerReadNmax 1 --genomeDir out/star/idx --outFileNamePrefix out/star/
+	$SRF/rc_res_alignB/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --clip3pAdapterMMp 0.66 0.66 --alignWindowsPerReadNmax 1 --genomeDir out/star/idx --outFileNamePrefix out/star/
+	STAR version: 2.7.11b   compiled: 2026-11-15T00:18:29-05:00 <node>:/tmp/rcD_9111714/star_gdb/source
+Nov 15 00:19:00 ..... started STAR run
+Nov 15 00:19:00 ..... loading genome
+Nov 15 00:19:00 ..... started mapping
+
+Program received signal SIGSEGV, Segmentation fault.
+ReadAlign::assignAlignToWindow (this=this@entry=0x7fffe0f9e010, a1=5535, aLength=aLength@entry=100, aStr=aStr@entry=0, aNrep=aNrep@entry=1, aFrag=aFrag@entry=0, aRstart=0, aAnchor=true, sjA=18446744073709551615) at ReadAlign_assignAlignToWindow.cpp:16
+16	            if (aFrag==WA[iW][iA][WA_iFrag] && WA[iW][iA][WA_sjA]==sjA \
+#0  ReadAlign::assignAlignToWindow (this=this@entry=0x7fffe0f9e010, a1=5535, aLength=aLength@entry=100, aStr=aStr@entry=0, aNrep=aNrep@entry=1, aFrag=aFrag@entry=0, aRstart=0, aAnchor=true, sjA=18446744073709551615) at ReadAlign_assignAlignToWindow.cpp:16
+#1  0x00000000004fc432 in ReadAlign::stitchPieces (this=this@entry=0x7fffe0f9e010, R=0x631300, Lread=201) at ReadAlign_stitchPieces.cpp:178
+#2  0x00000000004fe344 in ReadAlign::mapOneRead (this=this@entry=0x7fffe0f9e010) at ReadAlign_mapOneRead.cpp:114
+#3  0x000000000050f47d in ReadAlign::oneRead (this=0x7fffe0f9e010) at ReadAlign_oneRead.cpp:84
+#4  0x0000000000506aea in ReadAlignChunk::mapChunk (this=0x622f50) at ReadAlignChunk_mapChunk.cpp:32
+#5  0x0000000000502996 in ReadAlignChunk::processChunks (this=0x622f50) at ReadAlignChunk_processChunks.cpp:249
+#6  0x0000000000543baf in mapThreadsSpawn (P=..., RAchunk=RAchunk@entry=0x7fffffff34d0) at mapThreadsSpawn.cpp:19
+#7  0x0000000000426fe6 in main (argInN=<optimized out>, argIn=<optimized out>) at STAR.cpp:201
+iA = 14244
+iW = 0
+== c360645:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --seedPerReadNmax 10 --alignWindowsPerReadNmax 1 --genomeDir out/star/idx --outFileNamePrefix out/star/
+	$SRF/rc_res_alignB/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --seedPerReadNmax 10 --alignWindowsPerReadNmax 1 --genomeDir out/star/idx --outFileNamePrefix out/star/
+	STAR version: 2.7.11b   compiled: 2026-11-15T00:18:29-05:00 <node>:/tmp/rcD_9111714/star_gdb/source
+Nov 15 00:19:01 ..... started STAR run
+Nov 15 00:19:01 ..... loading genome
+Nov 15 00:19:01 ..... started mapping
+
+Program received signal SIGSEGV, Segmentation fault.
+ReadAlign::assignAlignToWindow (this=this@entry=0x7fffe0f9e010, a1=7990, aLength=aLength@entry=100, aStr=aStr@entry=0, aNrep=aNrep@entry=1, aFrag=aFrag@entry=0, aRstart=0, aAnchor=true, sjA=18446744073709551615) at ReadAlign_assignAlignToWindow.cpp:16
+16	            if (aFrag==WA[iW][iA][WA_iFrag] && WA[iW][iA][WA_sjA]==sjA \
+#0  ReadAlign::assignAlignToWindow (this=this@entry=0x7fffe0f9e010, a1=7990, aLength=aLength@entry=100, aStr=aStr@entry=0, aNrep=aNrep@entry=1, aFrag=aFrag@entry=0, aRstart=0, aAnchor=true, sjA=18446744073709551615) at ReadAlign_assignAlignToWindow.cpp:16
+#1  0x00000000004fc432 in ReadAlign::stitchPieces (this=this@entry=0x7fffe0f9e010, R=0x630e20, Lread=100) at ReadAlign_stitchPieces.cpp:178
+#2  0x00000000004fe344 in ReadAlign::mapOneRead (this=this@entry=0x7fffe0f9e010) at ReadAlign_mapOneRead.cpp:114
+#3  0x000000000050f47d in ReadAlign::oneRead (this=0x7fffe0f9e010) at ReadAlign_oneRead.cpp:84
+#4  0x0000000000506aea in ReadAlignChunk::mapChunk (this=0x623040) at ReadAlignChunk_mapChunk.cpp:32
+#5  0x0000000000502996 in ReadAlignChunk::processChunks (this=0x623040) at ReadAlignChunk_processChunks.cpp:249
+#6  0x0000000000543baf in mapThreadsSpawn (P=..., RAchunk=RAchunk@entry=0x7fffffff34f0) at mapThreadsSpawn.cpp:19
+#7  0x0000000000426fe6 in main (argInN=<optimized out>, argIn=<optimized out>) at STAR.cpp:201
+iA = 10208
+iW = 0
+== c188111:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --clip3pAdapterMMp 0 0 --twopassMode Basic --outSJtype None --genomeDir out/star/idx --outFileNamePrefix out/star/
+	$SRF/rc_res_alignB/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --clip3pAdapterMMp 0 0 --twopassMode Basic --outSJtype None --genomeDir out/star/idx --outFileNamePrefix out/star/
+	STAR version: 2.7.11b   compiled: 2026-11-15T00:18:29-05:00 <node>:/tmp/rcD_9111714/star_gdb/source
+Nov 15 00:19:02 ..... started STAR run
+Nov 15 00:19:02 ..... loading genome
+Nov 15 00:19:02 ..... started 1st pass mapping
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000509491 in outputSJ (RAchunk=RAchunk@entry=0x7fffffff1270, P=...) at outputSJ.cpp:29
+29	            sjChunks[ic]=RAchunk[ic]->chunkOutSJ->data;
+#0  0x0000000000509491 in outputSJ (RAchunk=RAchunk@entry=0x7fffffff1270, P=...) at outputSJ.cpp:29
+#1  0x000000000049cb67 in twoPassRunPass1 (P=..., genomeMain=..., transcriptomeMain=transcriptomeMain@entry=0x0, sjdbLoci=...) at twoPassRunPass1.cpp:74
+#2  0x0000000000426e81 in main (argInN=<optimized out>, argIn=<optimized out>) at STAR.cpp:170
+ic = 0
+oneSJ = {static startP = 0, static gapP = 8, static strandP = 12, static motifP = 13, static annotP = 14, static countUniqueP = 15, static countMultipleP = 19, static overhangLeftP = 23, static overhangRightP = 25, start = 0x6570797463357453, gap = 0x457749 <SoloFeature::countSmartSeq()+2905>, strand = 0x0, motif = 0x0, annot = 0x0, countUnique = 0x0, countMultiple = 0x746e61526c6c652d, overhangLe
+sjChunks = 0x2236c70
+allSJ = {data = 0x7fffa4604010 "", dataVec = {<std::_Vector_base<char, std::allocator<char> >> = {_M_impl = {<std::allocator<char>> = {<__gnu_cxx::new_allocator<char>> = {<No data fields>}, <No data fields>}, <std::_Vector_base<char, std::allocator<char> >::_Vector_impl_data> = {_M_start = 0x7fffa4604010 "", _M_finish = 0x7fffa7983990 "", _M_end_of_storage = 0x7fffa7983990 ""}, <No data fields>}},
+sjFilter = <optimized out>
+== c190294:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --twopassMode Basic --outSJtype None --genomeDir out/star/idx --outFileNamePrefix out/star/
+	$SRF/rc_res_alignB/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --twopassMode Basic --outSJtype None --genomeDir out/star/idx --outFileNamePrefix out/star/
+	STAR version: 2.7.11b   compiled: 2026-11-15T00:18:29-05:00 <node>:/tmp/rcD_9111714/star_gdb/source
+Nov 15 00:19:03 ..... started STAR run
+Nov 15 00:19:03 ..... loading genome
+Nov 15 00:19:03 ..... started 1st pass mapping
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000509491 in outputSJ (RAchunk=RAchunk@entry=0x7fffffff12b0, P=...) at outputSJ.cpp:29
+29	            sjChunks[ic]=RAchunk[ic]->chunkOutSJ->data;
+#0  0x0000000000509491 in outputSJ (RAchunk=RAchunk@entry=0x7fffffff12b0, P=...) at outputSJ.cpp:29
+#1  0x000000000049cb67 in twoPassRunPass1 (P=..., genomeMain=..., transcriptomeMain=transcriptomeMain@entry=0x0, sjdbLoci=...) at twoPassRunPass1.cpp:74
+#2  0x0000000000426e81 in main (argInN=<optimized out>, argIn=<optimized out>) at STAR.cpp:170
+ic = 0
+oneSJ = {static startP = 0, static gapP = 8, static strandP = 12, static motifP = 13, static annotP = 14, static countUniqueP = 15, static countMultipleP = 19, static overhangLeftP = 23, static overhangRightP = 25, start = 0x6570797463357453, gap = 0x457749 <SoloFeature::countSmartSeq()+2905>, strand = 0x0, motif = 0x0, annot = 0x0, countUnique = 0x0, countMultiple = 0x4d6e61526c6c652d, overhangLe
+sjChunks = 0x62ad70
+allSJ = {data = 0x7fffa4520010 "", dataVec = {<std::_Vector_base<char, std::allocator<char> >> = {_M_impl = {<std::allocator<char>> = {<__gnu_cxx::new_allocator<char>> = {<No data fields>}, <No data fields>}, <std::_Vector_base<char, std::allocator<char> >::_Vector_impl_data> = {_M_start = 0x7fffa4520010 "", _M_finish = 0x7fffa789f990 "", _M_end_of_storage = 0x7fffa789f990 ""}, <No data fields>}},
+sjFilter = <optimized out>
+== c190301:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedSearchLmax 20 --seedSplitMin 1 --genomeDir out/star/idx --outFileNamePrefix out/star/
+Nov 15 00:19:04 ..... loading genome
+Nov 15 00:19:04 ..... started mapping
+
+Program received signal SIGSEGV, Segmentation fault.
+0x000000000050a6a5 in PackedArray::operator[] (ii=18446744073709550969, this=0x7fffffff3798) at /tmp/rcD_9111714/star_gdb/source/PackedArray.h:30
+30	   a1 = ((a1>>S)<<wordCompLength)>>wordCompLength;
+#0  0x000000000050a6a5 in PackedArray::operator[] (ii=18446744073709550969, this=0x7fffffff3798) at /tmp/rcD_9111714/star_gdb/source/PackedArray.h:30
+#1  ReadAlign::maxMappableLength2strands (this=this@entry=0x7fffe0f0d010, pieceStartIn=175, pieceLengthIn=20, iDir=iDir@entry=1, iSA1=<optimized out>, iSA1@entry=0, iSA2=<optimized out>, maxLbest=@0x7fffffff2a18: 0, iFrag=1) at ReadAlign_maxMappableLength2strands.cpp:42
+#2  0x00000000004fe04c in ReadAlign::mapOneRead (this=this@entry=0x7fffe0f0d010) at ReadAlign_mapOneRead.cpp:86
+#3  0x000000000050f47d in ReadAlign::oneRead (this=0x7fffe0f0d010) at ReadAlign_oneRead.cpp:84
+#4  0x0000000000506aea in ReadAlignChunk::mapChunk (this=0x633360) at ReadAlignChunk_mapChunk.cpp:32
+#5  0x0000000000502996 in ReadAlignChunk::processChunks (this=0x633360) at ReadAlignChunk_processChunks.cpp:249
+#6  0x0000000000543baf in mapThreadsSpawn (P=..., RAchunk=RAchunk@entry=0x7fffffff34e0) at mapThreadsSpawn.cpp:19
+#7  0x0000000000426fe6 in main (argInN=<optimized out>, argIn=<optimized out>) at STAR.cpp:201
+b = 18446744073709528971
+B = 2305843009213691121
+S = 3
+a1 = <error reading variable a1 (Cannot access memory at address 0x200000000062a421)>
+b = <optimized out>
+B = <optimized out>
+S = <optimized out>
+a1 = <optimized out>
+== c187905:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedSearchLmax 1000 --seedSplitMin 1 --seedPerReadNmax 2 --genomeDir out/star/idx --outFileNamePrefix out/star/
+Nov 15 00:19:05 ..... loading genome
+Nov 15 00:19:05 ..... started mapping
+
+Program received signal SIGSEGV, Segmentation fault.
+0x000000000050a6a5 in PackedArray::operator[] (ii=18446744073709551604, this=0x7fffffff3778) at /tmp/rcD_9111714/star_gdb/source/PackedArray.h:30
+30	   a1 = ((a1>>S)<<wordCompLength)>>wordCompLength;
+#0  0x000000000050a6a5 in PackedArray::operator[] (ii=18446744073709551604, this=0x7fffffff3778) at /tmp/rcD_9111714/star_gdb/source/PackedArray.h:30
+#1  ReadAlign::maxMappableLength2strands (this=this@entry=0x7fffe0f40010, pieceStartIn=2, pieceLengthIn=3, iDir=iDir@entry=1, iSA1=<optimized out>, iSA1@entry=0, iSA2=<optimized out>, maxLbest=@0x7fffffff29f8: 0, iFrag=1) at ReadAlign_maxMappableLength2strands.cpp:42
+#2  0x00000000004fe04c in ReadAlign::mapOneRead (this=this@entry=0x7fffe0f40010) at ReadAlign_mapOneRead.cpp:86
+#3  0x000000000050f47d in ReadAlign::oneRead (this=0x7fffe0f40010) at ReadAlign_oneRead.cpp:84
+#4  0x0000000000506aea in ReadAlignChunk::mapChunk (this=0x633130) at ReadAlignChunk_mapChunk.cpp:32
+#5  0x0000000000502996 in ReadAlignChunk::processChunks (this=0x633130) at ReadAlignChunk_processChunks.cpp:249
+#6  0x0000000000543baf in mapThreadsSpawn (P=..., RAchunk=RAchunk@entry=0x7fffffff34c0) at mapThreadsSpawn.cpp:19
+#7  0x0000000000426fe6 in main (argInN=<optimized out>, argIn=<optimized out>) at STAR.cpp:201
+b = 18446744073709551196
+B = 2305843009213693899
+S = 4
+a1 = <error reading variable a1 (Cannot access memory at address 0x200000000062ad6b)>
+b = <optimized out>
+B = <optimized out>
+S = <optimized out>
+a1 = <optimized out>
+== c362616:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --outSAMattributes NH HI AS nM NM MD jM jI XS MC --seedPerReadNmax 5 --genomeDir out/star/idx --outFileNamePrefix out/star/
+Program received signal SIGABRT, Aborted.
+0x00007fffe116606c in __pthread_kill_implementation () from /lib64/libc.so.6
+#0  0x00007fffe116606c in __pthread_kill_implementation () from /lib64/libc.so.6
+#1  0x00007fffe1118b86 in raise () from /lib64/libc.so.6
+#2  0x00007fffe1102873 in abort () from /lib64/libc.so.6
+#3  0x00007fffe11031b2 in __libc_message.cold () from /lib64/libc.so.6
+#4  0x00007fffe1170157 in malloc_printerr () from /lib64/libc.so.6
+#5  0x00007fffe11703ec in munmap_chunk () from /lib64/libc.so.6
+#6  0x00007fffe11744da in free () from /lib64/libc.so.6
+#7  0x00007fffe11a4789 in tzset_internal () from /lib64/libc.so.6
+#8  0x00007fffe11a4995 in __tz_convert () from /lib64/libc.so.6
+#9  0x0000000000531226 in timeMonthDayTime[abi:cxx11](long&) (rawTime=@0x7fffffff25e8: 1794719946) at TimeFunctions.cpp:16
+#10 0x0000000000531430 in exitWithError (messageOut=..., streamOut1=..., streamOut2=..., errorInt=errorInt@entry=103, P=...) at ErrorWarning.cpp:15
+#11 0x00000000004faab5 in ReadAlign::storeAligns (this=this@entry=0x7fffe0f9e010, iDir=iDir@entry=1, Shift=Shift@entry=99, Nrep=1, L=81, indStartEnd=indStartEnd@entry=0x7fffffff2890, iFrag=0) at ReadAlign_storeAligns.cpp:50
+#12 0x000000000050a86f in ReadAlign::maxMappableLength2strands (this=this@entry=0x7fffe0f9e010, pieceStartIn=99, pieceLengthIn=100, iDir=iDir@entry=1, iSA1=<optimized out>, iSA1@entry=0, iSA2=<optimized out>, maxLbest=@0x7fffffff29c8: 81, iFrag=0) at ReadAlign_maxMappableLength2strands.cpp:111
+#13 0x00000000004fe0de in ReadAlign::mapOneRead (this=this@entry=0x7fffe0f9e010) at ReadAlign_mapOneRead.cpp:73
+#14 0x000000000050f47d in ReadAlign::oneRead (this=0x7fffe0f9e010) at ReadAlign_oneRead.cpp:84
+#15 0x0000000000506aea in ReadAlignChunk::mapChunk (this=0x622f00) at ReadAlignChunk_mapChunk.cpp:32
+#16 0x0000000000502996 in ReadAlignChunk::processChunks (this=0x622f00) at ReadAlignChunk_processChunks.cpp:249
+#17 0x0000000000543baf in mapThreadsSpawn (P=..., RAchunk=RAchunk@entry=0x7fffffff3490) at mapThreadsSpawn.cpp:19
+#18 0x0000000000426fe6 in main (argInN=<optimized out>, argIn=<optimized out>) at STAR.cpp:201
+No symbol table info available.
+== c187892:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --seedPerReadNmax 5 --seedSplitMin 2 --outSAMattributes NH HI AS nM NM MD jM jI XS MC --genomeDir out/star/idx --outFileNamePrefix out/star/
+Nov 15 00:19:07 ..... loading genome
+Nov 15 00:19:07 ..... started mapping
+
+EXITING because of FATAL error: too many pieces pere read
+SOLUTION: increase input parameter --seedPerReadNmax
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007fffe117448b in free () from /lib64/libc.so.6
+#0  0x00007fffe117448b in free () from /lib64/libc.so.6
+#1  0x00007fffe11a4789 in tzset_internal () from /lib64/libc.so.6
+#2  0x00007fffe11a4995 in __tz_convert () from /lib64/libc.so.6
+#3  0x0000000000531226 in timeMonthDayTime[abi:cxx11](long&) (rawTime=@0x7fffffff25b8: 1794719947) at TimeFunctions.cpp:16
+#4  0x0000000000531430 in exitWithError (messageOut=..., streamOut1=..., streamOut2=..., errorInt=errorInt@entry=103, P=...) at ErrorWarning.cpp:15
+#5  0x00000000004faab5 in ReadAlign::storeAligns (this=this@entry=0x7fffe1008010, iDir=iDir@entry=0, Shift=Shift@entry=111, Nrep=1, L=40, indStartEnd=indStartEnd@entry=0x7fffffff2860, iFrag=0) at ReadAlign_storeAligns.cpp:50
+#6  0x000000000050aa5e in ReadAlign::maxMappableLength2strands (this=this@entry=0x7fffe1008010, pieceStartIn=pieceStartIn@entry=111, pieceLengthIn=40, iDir=iDir@entry=0, iSA1=<optimized out>, iSA1@entry=0, iSA2=<optimized out>, maxLbest=@0x7fffffff2998: 40, iFrag=0) at ReadAlign_maxMappableLength2strands.cpp:111
+#7  0x00000000004fe15a in ReadAlign::mapOneRead (this=this@entry=0x7fffe1008010) at ReadAlign_mapOneRead.cpp:73
+#8  0x000000000050f47d in ReadAlign::oneRead (this=0x7fffe1008010) at ReadAlign_oneRead.cpp:84
+#9  0x0000000000506aea in ReadAlignChunk::mapChunk (this=0x6247e0) at ReadAlignChunk_mapChunk.cpp:32
+#10 0x0000000000502996 in ReadAlignChunk::processChunks (this=0x6247e0) at ReadAlignChunk_processChunks.cpp:249
+#11 0x0000000000543baf in mapThreadsSpawn (P=..., RAchunk=RAchunk@entry=0x7fffffff3460) at mapThreadsSpawn.cpp:19
+#12 0x0000000000426fe6 in main (argInN=<optimized out>, argIn=<optimized out>) at STAR.cpp:201
+No symbol table info available.
+rc=0

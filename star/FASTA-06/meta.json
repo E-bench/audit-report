@@ -1,0 +1,54 @@
+{
+ "id": "FASTA-06",
+ "title": "STAR's SAindex builder assumes that the first suffix has genomeSAindexNbases valid bases: 'BUG: next index is smaller than previous' or a stray N flag",
+ "area": "input file: fasta",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "STAR defect (false internal error; stray flag in SAindex)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387642",
+ "other_bugs_in_input": [],
+ "difference": "differs: exit: STAR error exit, rustar ok",
+ "fix": [
+  {
+   "file": "fix_star.diff",
+   "side": "STAR",
+   "applies_to": "STAR 2.7.11b"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "FASTA-06",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR error exit, rustar ok",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: exit: STAR error exit, rustar ok",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: exit: STAR error exit, rustar ok",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

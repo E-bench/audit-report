@@ -1,0 +1,80 @@
+diff -ruN a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs
++++ b/src/align/stitch.rs
+@@ -608,6 +608,12 @@
+         actual_start: u64,
+         actual_end: u64,
+         alive: bool, // false = merged into another window (STAR kills merged windows)
++        // STAR's window slot alignWindowsPerReadNmax-1: createExtendWindowsWithAlign
++        // writes the window that reaches the limit into that slot, sets nW back to
++        // the limit minus one and returns TOO_MANY_WINDOWS. The slot keeps its bins
++        // in winBin, so seeds that fall there are swallowed, but it is never
++        // stitched (the window loops run over iW < nW).
++        sink: bool,
+         // STAR's WALrec: persistent minimum non-anchor length threshold.
+         // Non-anchor seeds shorter than this are rejected early (before capacity check).
+         // Updated during capacity eviction. Matches STAR's assignAlignToWindow behavior.
+@@ -646,7 +652,7 @@
+             continue;
+         }
+ 
+-        for (sa_pos, strand) in anchor.genome_positions(index) {
++        'sa: for (sa_pos, strand) in anchor.genome_positions(index) {
+             // STAR uses MMP length directly without per-position verification.
+             // All SA positions in the range match for the full MMP length by definition.
+             let full_length = anchor.length;
+@@ -750,6 +756,12 @@
+                     _ => {
+                         // No merge: create new window
+                         let new_idx = windows.len();
++                        // STAR: `++nW; if (nW>=alignWindowsPerReadNmax) {nW=Nmax-1;
++                        // return TOO_MANY_WINDOWS}`: the window that would be number
++                        // Nmax goes to the overflow slot, and the caller stops
++                        // scanning this piece's loci (`break`).
++                        let n_slots = windows.iter().filter(|w| !w.sink).count();
++                        let sink = n_slots + 1 >= params.align_windows_per_read_nmax;
+                         win_bin.insert((strand, anchor_bin), new_idx);
+                         windows.push(Window {
+                             bin_start: anchor_bin,
+@@ -762,7 +774,11 @@
+                             actual_end: forward_pos + length as u64,
+                             alive: true,
+                             wa_lrec: 0,
++                            sink,
+                         });
++                        if sink {
++                            break 'sa;
++                        }
+                     }
+                 }
+             }
+@@ -777,7 +793,8 @@
+     // Phase 3: Extend windows by ±win_flank_nbins (matches STAR's flanking extension)
+     // Update winBin for newly covered bins
+     for (win_idx, window) in windows.iter_mut().enumerate() {
+-        if !window.alive {
++        // STAR extends the flanks of windows iWin < nW only.
++        if !window.alive || window.sink {
+             continue;
+         }
+         let old_start = window.bin_start;
+@@ -879,6 +896,10 @@
+                     Some(&idx) if windows[idx].alive && windows[idx].chr_idx == chr_idx => idx,
+                     _ => continue,
+                 };
++                // A seed in a bin of the overflow slot is recorded there and never used.
++                if windows[win_idx].sink {
++                    continue;
++                }
+ 
+                 let derived_read_pos = seed.read_pos + read_off;
+                 let ps_rstart = if windows[win_idx].is_reverse {
+@@ -1069,7 +1090,7 @@
+     // a full Vec<WindowAlignment> copy per window per read, thrown away one
+     // statement later.
+     for window in &mut windows {
+-        if !window.alive || window.alignments.is_empty() {
++        if !window.alive || window.sink || window.alignments.is_empty() {
+             continue;
+         }
+ 

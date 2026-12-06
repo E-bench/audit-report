@@ -1,0 +1,24 @@
+diff --git a/src/align/read_align.rs b/src/align/read_align.rs
+index d5bcb0b..fb9e524 100644
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -852,6 +852,19 @@ pub fn align_paired_read(
+         let mut chim_window: Vec<crate::chimeric::WinTr> = Vec::new();
+         let str_ = u8::from(stitch_is_reverse);
+         for wt in &wts {
++            if debug_pe {
++                eprintln!(
++                    "  [DEBUG-WT {}] rev={} score={} mm={} exons={:?}",
++                    read_name,
++                    stitch_is_reverse,
++                    wt.score,
++                    wt.n_mismatch,
++                    wt.exons
++                        .iter()
++                        .map(|e| (e.read_start, e.read_end, e.genome_start, e.genome_end, e.mate_id))
++                        .collect::<Vec<_>>()
++                );
++            }
+             let split_result =
+                 split_combined_wt(wt, len1, len2, stitch_is_reverse, scorer.align_intron_min);
+             if let Some((m1_wt, m2_wt)) = split_result {

@@ -1,0 +1,85 @@
+diff -ru a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs	2026-11-14 22:35:09
++++ b/src/lib.rs	2026-11-14 22:35:41
+@@ -411,6 +411,19 @@
+ 
+     // Redefine window parameters based on genome size (STAR's Genome_genomeLoad.cpp)
+     let mut params = params.clone();
++    // STAR takes genomeChrBinNbits from the index's genomeParameters.txt at
++    // mapping time (`Genome_genomeLoad.cpp:104-107`), not from the command
++    // line, and caps winBinNbits at it (`:393-397`).
++    if let Ok(txt) = std::fs::read_to_string(params.genome_dir.join("genomeParameters.txt")) {
++        for line in txt.lines() {
++            let mut f = line.split('\t');
++            if f.next() == Some("genomeChrBinNbits")
++                && let Some(v) = f.next().and_then(|v| v.trim().parse::<u32>().ok())
++            {
++                params.genome_chr_bin_nbits = v;
++            }
++        }
++    }
+     params.redefine_window_params(index.genome.n_genome);
+ 
+     // Use the transcriptome index loaded alongside the genome (populated
+diff -ru a/src/params/mod.rs b/src/params/mod.rs
+--- a/src/params/mod.rs	2026-11-14 22:35:09
++++ b/src/params/mod.rs	2026-11-14 22:35:41
+@@ -1728,32 +1728,43 @@
+     pub fn redefine_window_params(&mut self, n_genome: u64) {
+         let intron_max = self.align_intron_max as u64;
+         let gap_max = self.align_mates_gap_max as u64;
++        let both_zero = intron_max == 0 && gap_max == 0;
+ 
+-        if intron_max == 0 && gap_max == 0 {
++        if both_zero {
+             // STAR: no redefinition when both are 0. Log effective max intron.
+             let max_intron = (1u64 << self.win_bin_nbits) * self.win_anchor_dist_nbins as u64;
+             log::info!(
+                 "alignIntronMax=alignMatesGapMax=0, max intron ~= (2^winBinNbits)*winAnchorDistNbins={max_intron}"
+             );
+-            return;
+-        }
++        } else {
++            // STAR: max(max(4, alignIntronMax), alignMatesGapMax==0 ? 1000 : alignMatesGapMax)
++            let max_span = std::cmp::max(
++                std::cmp::max(4u64, intron_max),
++                if gap_max == 0 { 1000 } else { gap_max },
++            );
+ 
+-        // STAR: max(max(4, alignIntronMax), alignMatesGapMax==0 ? 1000 : alignMatesGapMax)
+-        let max_span = std::cmp::max(
+-            std::cmp::max(4u64, intron_max),
+-            if gap_max == 0 { 1000 } else { gap_max },
+-        );
++            // winBinNbits = floor(log2(max_span / 4) + 0.5)
++            self.win_bin_nbits = ((max_span as f64 / 4.0).log2() + 0.5).floor() as u32;
+ 
+-        // winBinNbits = floor(log2(max_span / 4) + 0.5)
+-        self.win_bin_nbits = ((max_span as f64 / 4.0).log2() + 0.5).floor() as u32;
++            // max with genome-based value: floor(log2(nGenome/40000 + 1) + 0.5)
++            let genome_based = ((n_genome as f64 / 40000.0 + 1.0).log2() + 0.5).floor() as u32;
++            self.win_bin_nbits = self.win_bin_nbits.max(genome_based);
++        }
+ 
+-        // max with genome-based value: floor(log2(nGenome/40000 + 1) + 0.5)
+-        let genome_based = ((n_genome as f64 / 40000.0 + 1.0).log2() + 0.5).floor() as u32;
+-        self.win_bin_nbits = self.win_bin_nbits.max(genome_based);
+-
+-        // Cap at genomeChrBinNbits
++        // Cap at the index's genomeChrBinNbits. STAR does this whatever
++        // alignIntronMax / alignMatesGapMax are (`Genome_genomeLoad.cpp:393-397`).
+         if self.win_bin_nbits > self.genome_chr_bin_nbits {
++            log::info!(
++                "winBinNbits={} > genomeChrBinNbits={}, redefining winBinNbits={}",
++                self.win_bin_nbits,
++                self.genome_chr_bin_nbits,
++                self.genome_chr_bin_nbits
++            );
+             self.win_bin_nbits = self.genome_chr_bin_nbits;
++        }
++
++        if both_zero {
++            return;
+         }
+ 
+         // Redefine winFlankNbins and winAnchorDistNbins

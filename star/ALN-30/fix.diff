@@ -1,0 +1,19 @@
+diff -ruN a/src/params/sam.rs b/src/params/sam.rs
+--- a/src/params/sam.rs
++++ b/src/params/sam.rs
+@@ -363,7 +363,14 @@
+             return Ok(());
+         };
+         let mut acc = Self::empty();
+-        for tok in values {
++        // STAR looks for a preset in the first word only: with None / All / Standard
++        // there, the rest of the list is ignored (Parameters_samAttributes.cpp:50-57).
++        let values: Vec<&String> = values.collect();
++        let values = match values.first().map(|v| v.as_str()) {
++            Some("None" | "All" | "Standard") => &values[..1],
++            _ => &values[..],
++        };
++        for tok in values.iter().copied() {
+             let flag = tok.parse().map_err(|e| {
+                 use clap::error::{ContextKind, ContextValue, ErrorKind};
+                 let mut err = clap::Error::new(ErrorKind::InvalidValue);

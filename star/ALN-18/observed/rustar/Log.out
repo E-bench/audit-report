@@ -1,0 +1,41 @@
+STAR version=0.2.0
+STAR compilation time,server,dir=2026-11-17T21:28:31-05:00 :
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --clip5pNbases 2 --chimSegmentMin 12 --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+##### Initial USER parameters from Command Line:
+outFileNamePrefix                out/rustar/
+###### All USER parameters from Command Line:
+runMode                       alignReads     ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+outSAMtype                    SAM     ~RE-DEFINED
+readFilesIn                   reads_1.fq     ~RE-DEFINED
+clip5pNbases                  2     ~RE-DEFINED
+chimSegmentMin                12     ~RE-DEFINED
+genomeDir                     out/rustar/idx     ~RE-DEFINED
+outFileNamePrefix             out/rustar/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           alignReads
+runThreadN                        1
+outSAMtype                        SAM
+readFilesIn                       reads_1.fq
+clip5pNbases                      2
+chimSegmentMin                    12
+genomeDir                         out/rustar/idx
+outFileNamePrefix                 out/rustar/
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --clip5pNbases 2 --chimSegmentMin 12 --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+----------------------------------------
+
+Number of real (reference) chromosomes= 1
+1	chr1	20000	0
+Started loading the genome: Tue Nov 17 21:28:31 2026
+
+Finished loading the genome: Tue Nov 17 21:28:31 2026
+
+Nov 17 21:28:31 ..... finished mapping
+ALL DONE!

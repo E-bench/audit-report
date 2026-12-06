@@ -1,0 +1,56 @@
+{
+ "id": "ALN-22",
+ "title": "polyA is a keyword in STAR (adapter of 650 A) and a literal 5-base adapter in rustar: nothing is clipped",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "Y8-1"
+ ],
+ "side_at_fault": "rustar bug",
+ "parameters": "clip3pAdapterSeq",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c228919",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Log.final.out`: % of reads unmapped: other: 50.00% (STAR) vs 0.00% (rustar); ...",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-22",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Log.final.out`: % of reads unmapped: other: 50.00% (STAR) vs 0.00% (rustar); ...",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

@@ -1,0 +1,38 @@
+[2026-11-18T02:28:30Z INFO  rustar_aligner::params] --outSAMattributes contains XS, therefore rustar-aligner will use --outSAMstrandField intronMotif
+[2026-11-18T02:28:30Z INFO  rustar_aligner] rustar-aligner 0.2.0
+[2026-11-18T02:28:30Z INFO  rustar_aligner] 32fbbc1 - linux/x86-64 (baseline) - built 2026-11-14T21:20:29Z
+[2026-11-18T02:28:30Z INFO  rustar_aligner] CPU: AVX2 SSE4.2 POPCNT detected
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Use the x86-64-v3 build for better performance.
+[2026-11-18T02:28:30Z INFO  rustar_aligner] runMode: alignReads
+[2026-11-18T02:28:30Z INFO  rustar_aligner] runThreadN: 1
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Starting read alignment...
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Using single-threaded mode
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Loading genome index from out/rustar/idx
+[2026-11-18T02:28:30Z INFO  rustar_aligner::index::io] Loading genome from out/rustar/idx...
+[2026-11-18T02:28:30Z INFO  rustar_aligner::index::io] Genome version is compatible with current STAR
+[2026-11-18T02:28:30Z INFO  rustar_aligner::index::io] Loaded genome: 20 chromosomes, 21272 bytes
+[2026-11-18T02:28:30Z INFO  rustar_aligner::index::io] Loaded suffix array: 15068 entries
+[2026-11-18T02:28:30Z INFO  rustar_aligner::index::io] Loaded SA index: nbases=5, 1364 indices
+[2026-11-18T02:28:30Z INFO  rustar_aligner::index::io] Loaded sjdbInfo.txt: 8 junctions, sjdbOverhang=49
+[2026-11-18T02:28:30Z INFO  rustar_aligner::index::io] Loaded 8 annotated junctions from index sjdbInfo.txt
+[2026-11-18T02:28:30Z INFO  rustar_aligner::index::io] Loading transcriptome index files from out/rustar/idx
+[2026-11-18T02:28:30Z INFO  rustar_aligner::index::io] Transcriptome index ready: 8 transcripts, 8 genes
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Loaded 20 chromosomes, 21272 bases
+[2026-11-18T02:28:30Z INFO  rustar_aligner::params] alignIntronMax=alignMatesGapMax=0, max intron ~= (2^winBinNbits)*winAnchorDistNbins=589824
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Running single-pass alignment
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Writing SAM to out/rustar/Aligned.out.sam
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Reading single-end from reads_1.fq
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Aligning reads...
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Processed 1 reads...
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Writing splice junction statistics to out/rustar/SJ.out.tab
+[2026-11-18T02:28:30Z INFO  rustar_aligner::junction::sj_output] Wrote 1 junctions to out/rustar/SJ.out.tab (0 filtered by outSJfilter*)
+[2026-11-18T02:28:30Z INFO  rustar_aligner::stats] === Alignment Summary ===
+[2026-11-18T02:28:30Z INFO  rustar_aligner::stats] Number of input reads: 1
+[2026-11-18T02:28:30Z INFO  rustar_aligner::stats] Uniquely mapped reads: 1 (100.00%)
+[2026-11-18T02:28:30Z INFO  rustar_aligner::stats] Multi-mapped reads: 0 (0.00%)
+[2026-11-18T02:28:30Z INFO  rustar_aligner::stats] Unmapped reads: 0 (0.00%)
+[2026-11-18T02:28:30Z INFO  rustar_aligner::stats] Total mapped: 1 (100.00%)
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Wrote out/rustar/Log.final.out
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Wrote out/rustar/Log.out
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Wrote out/rustar/Log.progress.out
+[2026-11-18T02:28:30Z INFO  rustar_aligner] Alignment complete!

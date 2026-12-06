@@ -1,0 +1,12 @@
+diff -ruN a/source/twoPassRunPass1.cpp b/source/twoPassRunPass1.cpp
+--- a/source/twoPassRunPass1.cpp	2026-11-15 00:27:17
++++ b/source/twoPassRunPass1.cpp	2026-11-15 00:27:18
+@@ -34,6 +34,8 @@
+ 
+     P1.outFilterBySJoutStage=0;
+ 
++    P1.outSJ.yes=true; //the 1st pass collects its junctions whatever --outSJtype says (chunkOutSJ is not allocated otherwise)
++
+     P1.outReadsUnmapped="None";
+ 
+     P1.outFileNamePrefix=P.twoPass.dir;

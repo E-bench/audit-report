@@ -1,0 +1,26 @@
+diff -ru a/src/solo/mod.rs b/src/solo/mod.rs
+--- a/src/solo/mod.rs	2026-11-14 22:35:09
++++ b/src/solo/mod.rs	2026-11-14 22:36:34
+@@ -1550,6 +1550,22 @@
+                         path.display()
+                     );
+                     let wl = CbWhitelist::load(&path)?;
++                    // STAR exits when a whitelist barcode is not --soloCBlen
++                    // long (`ParametersSolo.cpp:312-318`).
++                    if let CbWhitelist::List { len, .. } = &wl
++                        && *len != params.solo_cb_len as usize
++                    {
++                        return Err(Error::from(std::io::Error::new(
++                            std::io::ErrorKind::InvalidInput,
++                            format!(
++                                "EXITING because of FATAL ERROR in input CB whitelist file: {} \
++                                 the total length of barcode sequence is {len} not equal to \
++                                 expected {} (--soloCBlen)",
++                                path.display(),
++                                params.solo_cb_len
++                            ),
++                        )));
++                    }
+                     log::info!("STARsolo: {} whitelist barcodes loaded", wl.len());
+                     wl
+                 }

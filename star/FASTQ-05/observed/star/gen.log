@@ -1,0 +1,16 @@
+	/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode genomeGenerate --runThreadN 1 --genomeFastaFiles genome.fa --genomeSAindexNbases 6 --sjdbGTFfile annotation.gtf --sjdbOverhang 49 --genomeDir out/star/idx --outFileNamePrefix out/star/idx_
+	STAR version: 2.7.11b   compiled: 2026-11-14T16:37:56-05:00 node1923.oscar.ccv.brown.edu:/oscar/scratch/zli532/star_rustar_fuzz/build/star_ref
+Nov 17 21:28:34 ..... started STAR run
+Nov 17 21:28:34 ... starting to generate Genome files
+Nov 17 21:28:34 ..... processing annotations GTF
+Nov 17 21:28:34 ... starting to sort Suffix Array. This may take a long time...
+Nov 17 21:28:34 ... sorting Suffix Array chunks and saving them to disk...
+Nov 17 21:28:34 ... loading chunks from disk, packing SA...
+Nov 17 21:28:34 ... finished generating suffix array
+Nov 17 21:28:34 ... generating Suffix Array index
+Nov 17 21:28:34 ... completed Suffix Array index
+Nov 17 21:28:34 ..... inserting junctions into the genome indices
+Nov 17 21:28:34 ... writing Genome to disk ...
+Nov 17 21:28:34 ... writing Suffix Array to disk ...
+Nov 17 21:28:34 ... writing SAindex to disk
+Nov 17 21:28:34 ..... finished successfully

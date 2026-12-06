@@ -1,0 +1,54 @@
+{
+ "id": "SOLO-01",
+ "title": "STARsolo Summary.csv: STAR prints uninitialized filteredCells counters when no cell barcode is detected (STAR defect, solo-specific)",
+ "area": "STARsolo",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "STAR defect",
+ "parameters": "default (--soloCellFilter not None)",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c004508",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Solo.out/Gene/Summary.csv` differs",
+ "fix": [
+  {
+   "file": "fix_star.diff",
+   "side": "STAR",
+   "applies_to": "STAR 2.7.11b"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "SOLO-01",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Solo.out/Gene/Summary.csv` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Solo.out/Gene/Summary.csv` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Solo.out/Gene/Summary.csv` differs",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

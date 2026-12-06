@@ -1,0 +1,51 @@
+diff -ru a/src/align/score.rs b/src/align/score.rs
+--- a/src/align/score.rs	2026-11-14 20:05:42
++++ b/src/align/score.rs	2026-11-14 20:18:55
+@@ -476,6 +476,7 @@
+             }
+         }
+         // jr1 is now one past where we stopped; the scan will start from jr1
++        let dbg_scan_start = jr1;
+ 
+         // Phase 2: Scan RIGHT through all jR1 positions
+         score1 = 0;
+@@ -566,6 +567,7 @@
+             }
+         }
+ 
++        let dbg_pre_flush = best_jr;
+         // Phase 3: Repeat detection around best_jr + left-flush for non-canonical/deletion
+         // Count matching bases between donor and acceptor sides around best_jr
+         // STAR: jjL = left repeat, jjR = right repeat
+@@ -641,6 +643,14 @@
+             }
+         }
+ 
++        if std::env::var_os("RUSTAR_DBG_SCAN").is_some() {
++            eprintln!(
++                "[SCAN] rAend(excl)={} gAend(excl)={} rGap={} gGap={} del={} exonA_len={} seedB_len={} | scan jR from {} to {} | best jR={} (score {}) -> after flush jR={} motif={:?} pen={} jjL={} jjR={}",
++                r_a_end, g_a_end, r_gap, g_gap, del, prev_exon_len, next_seed_len,
++                dbg_scan_start, r_gap as i32 + next_seed_len as i32 - 1,
++                dbg_pre_flush, max_score2, best_jr, best_motif, best_motif_score, jj_l, jj_r
++            );
++        }
+         (
+             best_jr,
+             best_motif,
+diff -ru a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs	2026-11-14 20:05:42
++++ b/src/align/stitch.rs	2026-11-14 20:18:55
+@@ -1540,7 +1540,13 @@
+         if is_splice {
+             // Check stitch mismatch limit
+             if !scorer.stitch_mismatch_allowed(&motif, gap_mm) {
++                if std::env::var_os("RUSTAR_DBG_SCAN").is_some() {
++                    eprintln!("[STITCH] reject junction: jR={} motif={:?} gap_mm={} (alignSJstitchMismatchNmax)", jr_shift, motif, gap_mm);
++                }
+                 return None;
++            }
++            if std::env::var_os("RUSTAR_DBG_SCAN").is_some() {
++                eprintln!("[STITCH] accept junction: jR={} motif={:?} gap_mm={} d_score_so_far={}", jr_shift, motif, gap_mm, d_score);
+             }
+ 
+             // Annotated strand of a database hit (STAR `sjdbStrand`); the sjdb

@@ -1,0 +1,23 @@
+diff -ruN a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -881,7 +881,9 @@
+                     (Some(first), Some(last)) => last.genome_end - first.genome_start,
+                     _ => t1.genome_end.max(t2.genome_end) - t1.genome_start.min(t2.genome_start),
+                 };
+-                let combined_wt_score = wt.score + scorer.genomic_length_penalty(combined_span);
++                // STAR clamps the final score at 0 (stitchWindowAligns.cpp:221-225).
++                let combined_wt_score =
++                    (wt.score + scorer.genomic_length_penalty(combined_span)).max(0);
+                 // trBest keeps STAR's own score and length: the penalty is taken over
+                 // first exon start to last exon end in transcript order, which differs
+                 // from the span of the two mates when they overlap or protrude
+@@ -891,7 +893,7 @@
+                     _ => combined_span,
+                 };
+                 note_best(
+-                    wt.score + scorer.genomic_length_penalty(star_g_length),
++                    (wt.score + scorer.genomic_length_penalty(star_g_length)).max(0),
+                     t1.n_mismatch + t2.n_mismatch,
+                     star_g_length,
+                 );

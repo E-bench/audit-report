@@ -1,0 +1,57 @@
+{
+ "id": "ALN-11",
+ "title": "Forced end extension only in finalize_transcript: candidates are scored, gated and ordered with Local scores, inner mate ends stay soft-clipped, and the AS of a pair is the Local score",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "R2",
+  "R3"
+ ],
+ "side_at_fault": "rustar bug",
+ "parameters": "alignEndsType",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c156471",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Aligned.out.sam`: only STAR 4, only rustar 4",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-11",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 4, only rustar 4",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

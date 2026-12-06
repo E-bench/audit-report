@@ -1,0 +1,12 @@
+diff -ruN a/source/readLoad.cpp b/source/readLoad.cpp
+--- a/source/readLoad.cpp
++++ b/source/readLoad.cpp
+@@ -68,7 +68,7 @@
+             errOut << readName <<'\n'<< Seq <<'\n'<< Qual <<'\n'<< "SOLUTION: fix your fastq file\n";
+             exitWithError(errOut.str(),std::cerr, P.inOut->logMain, EXIT_CODE_INPUT_FILES, P);
+         };
+-        if (P.outQSconversionAdd!=0) {
++        if (P.outQSconversionAdd!=0 && P.outFilterBySJoutStage!=2) {//2nd stage of BySJout re-reads the held reads, whose qualities were converted in the 1st stage
+             for (uint ii=0;ii<LreadOriginal;ii++) {
+                 int qs=int(Qual[ii])+P.outQSconversionAdd;
+                 if (qs<33) {

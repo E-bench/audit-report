@@ -1,0 +1,54 @@
+{
+ "id": "FASTQ-01",
+ "title": "Last byte of a FASTQ sequence or quality line below 33 (control byte, space) or >= 0x80: STAR drops it, rustar keeps it as a base",
+ "area": "input file: fastq",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "difference; STAR's stripping is deliberate ('remove control char at the end'), rustar lacks it (rustar patch available)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387677",
+ "other_bugs_in_input": [],
+ "difference": "differs: exit: STAR ok, error exit, rustar ok, ok",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "FASTQ-01",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, error exit, rustar ok, ok",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same (both exit with an error)",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same (both exit with an error)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same (both exit with an error)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

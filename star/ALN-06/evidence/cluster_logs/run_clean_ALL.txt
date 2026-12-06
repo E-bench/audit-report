@@ -1,0 +1,211 @@
+##### c000257
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c000261
+##### c000262
+##### c000263
+##### c000726
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c000731
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c000732
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c000744
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c000763
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001144
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001158
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001466
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001470
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001471
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001500
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001711
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c001839
+1d0
+< r0	163	chr1	11809	255	17M4I55M	=	11895	292	NH:i:1	HI:i:1	AS:i:144	nM:i:1
+2a2
+> r0	163	chr1	11809	255	17M4I55M	=	11895	292	NH:i:1	HI:i:1	AS:i:144	nM:i:1
+##### c001998
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004009
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004038
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004054
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004131
+##### c004133
+##### c004143
+##### c004163
+##### c004243
+##### c004276
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004277
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004288
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004364
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004371
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004372
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004374
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004383
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004392
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004398
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004401
+##### c004403
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004409
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004411
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004414
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004491
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004492
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004494
+##### c004496
+14c14
+<                       Mismatch rate per base, % |	-nan%
+---
+>                       Mismatch rate per base, % |	0.00%
+##### c004508
+diff -r out/star/Solo.out/Gene/Summary.csv out/rustar/Solo.out/Gene/Summary.csv
+10,20c10,20
+< Estimated Number of Cells,3472328279047811120
+< Unique Reads in Cells Mapped to Gene,3184097920075968560
+< Fraction of Unique Reads in Cells,inf
+< Mean Reads per Cell,3184097920075968560
+< Median Reads per Cell,3471202396320837680
+< UMIs in Cells,3472328296227680304
+< Mean UMI per Cell,3472328296227679280
+< Median UMI per Cell,3472328296227680300
+< Mean Gene per Cell,3472328279047811120
+< Median Gene per Cell,3472328296160571440
+< Total Gene Detected,3472323898181169200
+---
+> Estimated Number of Cells,0
+> Unique Reads in Cells Mapped to Gene,0
+> Fraction of Unique Reads in Cells,-nan
+> Mean Reads per Cell,0
+> Median Reads per Cell,0
+> UMIs in Cells,0
+> Mean UMI per Cell,0
+> Median UMI per Cell,0
+> Mean Gene per Cell,0
+> Median Gene per Cell,0
+> Total Gene Detected,0

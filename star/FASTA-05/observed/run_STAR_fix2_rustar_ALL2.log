@@ -1,0 +1,7 @@
+star exit=104
+rustar exit=1
+differs: chrLength.txt
+differs: chrNameLength.txt
+differs: chrName.txt
+differs: chrStart.txt
+differs: Log.out

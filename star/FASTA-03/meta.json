@@ -1,0 +1,63 @@
+{
+ "id": "FASTA-03",
+ "title": "FASTA accepted by STAR and rejected by rustar: header without a name, record without sequence, byte that is not UTF-8",
+ "area": "input file: fasta",
+ "status": "known",
+ "known_ids": [
+  "Y12-2"
+ ],
+ "side_at_fault": "rustar stricter than STAR (defensible, but it aborts where STAR builds an index)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387645",
+ "other_bugs_in_input": [],
+ "difference": "differs: exit: STAR ok, rustar error exit",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [
+   "FASTA-01",
+   "FASTA-02",
+   "FASTA-04"
+  ],
+  "removed_by_other_fixes": [
+   "FASTA-02",
+   "FASTA-04"
+  ]
+ },
+ "distinct_bug": "FASTA-01",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, rustar error exit",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

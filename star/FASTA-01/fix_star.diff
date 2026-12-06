@@ -1,0 +1,26 @@
+--- a/source/SequenceFuns.cpp	2026-11-14 22:33:58
++++ b/source/SequenceFuns.cpp	2026-11-14 22:33:58
+@@ -172,18 +172,18 @@
+     for (uint jj=0;jj<Lread;jj++) {
+         switch (int(R0[jj])){
+             case (65): case(97):
+-                R1[jj]=char(0);break;//A
++                R1[iR1]=char(0);break;//A
+             case (67): case(99):
+-                R1[jj]=char(1);break;//C
++                R1[iR1]=char(1);break;//C
+             case (71): case(103):
+-                R1[jj]=char(2);break;//G
++                R1[iR1]=char(2);break;//G
+             case (84): case(116):
+-                R1[jj]=char(3);break;//T
++                R1[iR1]=char(3);break;//T
+             default:
+                 if (int(R0[jj]) < 32) {//control characters are skipped
+                     continue;
+                 } else {//all non-control non-ACGT characters are convreted to N
+-                    R1[jj]=char(4);//anything else
++                    R1[iR1]=char(4);//anything else
+                 };
+         };
+         ++iR1;

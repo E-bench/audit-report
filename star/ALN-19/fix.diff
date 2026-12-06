@@ -1,0 +1,35 @@
+diff -ruN a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -2062,6 +2062,14 @@
+                     // Collect chimeric alignments if enabled
+                     if params.chim_segment_min > 0 && stage2.is_none() {
+                         chimeric_alns.extend(chimeric_results);
++                        // --outSAMreadID Number replaces the read name everywhere in
++                        // STAR (ReadAlignChunk_processChunks.cpp:117), also in
++                        // Chimeric.out.junction.
++                        if params.out_sam_read_id == crate::params::OutSamReadId::Number {
++                            for c in &mut chimeric_alns {
++                                c.read_name.clone_from(&out_read_name);
++                            }
++                        }
+                         if !chimeric_alns.is_empty() {
+                             stats.record_chimeric();
+                         }
+@@ -3709,7 +3717,15 @@
+                     let pe_chimeric = if stage2.is_some() {
+                         Vec::new()
+                     } else {
+-                        pe_chimeric
++                        // --outSAMreadID Number: the number is the read name in
++                        // Chimeric.out.junction as well.
++                        let mut v = pe_chimeric;
++                        if out_read_id_number {
++                            for c in &mut v {
++                                c.read_name.clone_from(&out_read_name);
++                            }
++                        }
++                        v
+                     };
+ 
+                     // --chimOutType WithinBAM: the chimera replaces the read's

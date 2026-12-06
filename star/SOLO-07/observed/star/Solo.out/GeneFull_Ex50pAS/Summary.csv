@@ -1,0 +1,20 @@
+Number of Reads,1
+Reads With Valid Barcodes,1
+Sequencing Saturation,-nan
+Q30 Bases in CB+UMI,1
+Q30 Bases in RNA read,1
+Reads Mapped to Genome: Unique+Multiple,1
+Reads Mapped to Genome: Unique,1
+Reads Mapped to GeneFull_Ex50pAS: Unique+Multiple GeneFull_Ex50pAS,NoMulti
+Reads Mapped to GeneFull_Ex50pAS: Unique GeneFull_Ex50pAS,0
+Estimated Number of Cells,2319389130445824032
+Unique Reads in Cells Mapped to GeneFull_Ex50pAS,7233174018584742502
+Fraction of Unique Reads in Cells,inf
+Mean Reads per Cell,2314885530818453513
+Median Reads per Cell,4211821571210240620
+UMIs in Cells,8245883154081718320
+Mean UMI per Cell,6868068957525379386
+Median UMI per Cell,7453010364938404965
+Mean GeneFull_Ex50pAS per Cell,3461362021782613343
+Median GeneFull_Ex50pAS per Cell,7449363276406337801
+Total GeneFull_Ex50pAS Detected,7378697629483820664

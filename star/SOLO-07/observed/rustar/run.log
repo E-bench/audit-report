@@ -1,0 +1,5 @@
+error: unsupported --soloFeatures 'GeneFull_Ex50pAS'; supported: Gene, GeneFull, SJ, Velocyto, Transcript3p
+
+Usage: rustar-aligner [OPTIONS]
+
+For more information, try '--help'.

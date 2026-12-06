@@ -1,0 +1,30 @@
+
+VCFtools - 0.1.17
+(C) Adam Auton and Anthony Marcketta 2009
+
+Parameters as interpreted:
+	--vcf /home/antigravity/E-bench/audit-report/vcftools/bugs/bcf-extra-format-subfields-oob/in.vcf
+	--out /tmp/vcf_oob_test
+	--recode-bcf
+
+After filtering, kept 2 out of 2 Individuals
+Outputting BCF file...
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==17024==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000002 (pc 0x7f88b845468b bp 0x7ffcfba91d80 sp 0x7ffcfba91d40 T0)
+==17024==The signal is caused by a WRITE memory access.
+==17024==Hint: address points to the zero page.
+    #0 0x7f88b845468b in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (/lib/x86_64-linux-gnu/libstdc++.so.6+0x16868b) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #1 0x555b40f5432d in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /usr/include/c++/13/bits/basic_string.h:1608
+    #2 0x555b40f5432d in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /usr/include/c++/13/bits/basic_string.h:814
+    #3 0x555b40f5432d in vcf_entry::parse_FORMAT() vcftools-0.1.17/src/cpp/vcf_entry.cpp:239
+    #4 0x555b40f58683 in vcf_entry::print_bcf(BGZF*, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool) vcftools-0.1.17/src/cpp/vcf_entry.cpp:379
+    #5 0x555b40f8b0ae in vcf_file::print_bcf(parameters const&) vcftools-0.1.17/src/cpp/vcf_file.cpp:199
+    #6 0x555b40f97557 in main vcftools-0.1.17/src/cpp/vcftools.cpp:102
+    #7 0x7f88b79d41c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x7f88b79d428a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x555b40b41dd4 in _start (vcftools-0.1.17/vcftools_asan+0xb0fdd4) (BuildId: d047ca26821a7f4b53c19157b5cf49aa4b898e20)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/lib/x86_64-linux-gnu/libstdc++.so.6+0x16868b) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b) in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+==17024==ABORTING

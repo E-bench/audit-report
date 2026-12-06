@@ -1,0 +1,102 @@
+######## c162962
+c162962 star exit=0 rustar exit=0 | Log.final.out
+######## c008073
+c008073 star exit=0 rustar exit=0 | Log.final.out
+######## c008070
+c008070 star exit=0 rustar exit=0 | Log.final.out
+######## c171303
+c171303 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Chimeric.out.junction Log.final.out
+######## c355915
+c355915 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Chimeric.out.junction Log.final.out
+######## c171305
+c171305 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Chimeric.out.junction Log.final.out
+######## c188701
+c188701 star exit=139 rustar exit=0 | Log.final.out
+######## c188005
+c188005 star exit=139 rustar exit=0 | Log.final.out
+######## c188064
+c188064 star exit=139 rustar exit=0 | Log.final.out
+######## c187950
+c187950 star exit=139 rustar exit=0 | Log.final.out
+######## c188106
+c188106 star exit=139 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+######## c360645
+c360645 star exit=139 rustar exit=1 | SAME
+######## c355939
+c355939 star exit=0 rustar exit=0 | Chimeric.out.junction
+######## c000091
+c000091 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+######## c171344
+c171344 star exit=0 rustar exit=0 | Chimeric.out.junction
+######## c000093
+c000093 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+######## c355965
+c355965 star exit=0 rustar exit=0 | Chimeric.out.junction
+######## c225372
+c225372 star exit=0 rustar exit=0 | Log.final.out
+######## c171384
+c171384 star exit=0 rustar exit=0 | Chimeric.out.junction
+######## c176028
+c176028 star exit=102 rustar exit=0 | Aligned.out.sam Log.final.out
+######## c188111
+c188111 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+######## c188113
+c188113 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+######## c008104
+c008104 star exit=0 rustar exit=0 | Log.final.out
+######## c161245
+c161245 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+######## c188114
+c188114 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+######## c008107
+c008107 star exit=0 rustar exit=0 | Log.final.out
+######## c161100
+c161100 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+######## c161105
+c161105 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+######## c149710
+c149710 star exit=0 rustar exit=0 | Aligned.out.sam
+######## c174538
+c174538 star exit=102 rustar exit=0 | Aligned.out.sam Log.final.out
+######## c158299
+c158299 star exit=0 rustar exit=0 | Aligned.out.sam
+######## c152800
+c152800 star exit=0 rustar exit=0 | Aligned.out.sam
+######## c142046
+c142046 star exit=0 rustar exit=0 | Aligned.out.sam
+######## c142047
+c142047 star exit=0 rustar exit=0 | Aligned.out.sam
+######## c142548
+c142548 star exit=0 rustar exit=0 | Aligned.out.sam
+######## c153881
+c153881 star exit=0 rustar exit=0 | Aligned.out.sam
+######## c362616
+c362616 star exit=134 rustar exit=1 | SAME
+######## c187892
+c187892 star exit=139 rustar exit=1 | SAME
+######## c142114
+c142114 star exit=0 rustar exit=0 | Aligned.out.sam
+######## c324733
+c324733 star exit=0 rustar exit=0 | Aligned.out.sam
+######## c141974
+c141974 star exit=0 rustar exit=0 | SAME
+######## c142041
+c142041 star exit=0 rustar exit=0 | SAME
+######## c142129
+c142129 star exit=0 rustar exit=0 | SAME
+######## c142020
+c142020 star exit=0 rustar exit=0 | SAME
+######## c190294
+c190294 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+######## c000574
+c000574 star exit=0 rustar exit=0 | Log.final.out
+######## c000575
+c000575 star exit=0 rustar exit=0 | Log.final.out
+######## c008108
+c008108 star exit=0 rustar exit=0 | Log.final.out
+######## c161267
+c161267 star exit=0 rustar exit=0 | SJ.out.tab
+######## c187905
+c187905 star exit=139 rustar exit=1 | SAME
+######## c190301
+c190301 star exit=139 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out

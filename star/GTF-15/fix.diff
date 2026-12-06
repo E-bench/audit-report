@@ -1,0 +1,21 @@
+diff -ruN a/src/index/mod.rs b/src/index/mod.rs
+--- a/src/index/mod.rs	2026-11-14 22:28:45
++++ b/src/index/mod.rs	2026-11-14 22:28:45
+@@ -339,6 +339,17 @@
+             raw.extend(extra);
+         }
+ 
++        // A junction outside the genome would index past the sequence in
++        // `sjdb_insert::compute_shifts` (STAR reads out of bounds there too).
++        if let Some(&(chr_idx, s, e, _)) = raw
++            .iter()
++            .find(|&&(_, s, e, _)| s > e || e >= n_genome_real)
++        {
++            return Err(Error::Index(format!(
++                "splice junction with genome coordinates {s}..{e} (chromosome index {chr_idx}) lies outside the genome of {n_genome_real} bases"
++            )));
++        }
++
+         let (junction_db, prepared_junctions) = if !raw.is_empty() {
+             // Source priorities: GTF 20 (`GTF_transcriptGeneSJ.cpp:173`),
+             // `--sjdbFileChrStartEnd` 10 (`sjdbLoadFromFiles.cpp:19`).

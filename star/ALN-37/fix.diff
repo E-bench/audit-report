@@ -1,0 +1,17 @@
+diff -ruN a/src/io/sam.rs b/src/io/sam.rs
+--- a/src/io/sam.rs
++++ b/src/io/sam.rs
+@@ -1524,7 +1524,12 @@
+     default_signed: i32,
+     params: &Parameters,
+ ) -> i32 {
+-    if params.out_sam_tlen != 2 {
++    // STAR implements --outSAMtlen 2 in its BAM writer only
++    // (ReadAlign_alignBAM.cpp:85-88,566-575); its SAM writer always prints the
++    // mode-1 value (ReadAlign_outputTranscriptSAM.cpp:222-224).
++    if params.out_sam_tlen != 2
++        || params.out_sam_type.format == crate::params::OutSamFormat::Sam
++    {
+         return default_signed;
+     }
+     let span = (mate1.genome_end.max(mate2.genome_end) - mate1.genome_start.min(mate2.genome_start))

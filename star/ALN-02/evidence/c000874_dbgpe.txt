@@ -1,0 +1,12 @@
+[DBG-PE] window rev=true n_wt=3
+[DBG-PE]   wt[0] score=169 nmm=7 exons=m1:r0-100@g198 m0:r101-173@g2008 m0:r173-185@g4997
+[DBG-PE]   wt[1] score=168 nmm=0 exons=m1:r0-100@g198 m0:r101-170@g2008 m0:r170-178@g5001
+[DBG-PE]   wt[2] score=167 nmm=0 exons=m1:r0-100@g198 m0:r101-168@g2008 m0:r168-177@g5000
+[DBG-PE]   pair m1=2008:72M2917N12M16S m2=198:100M score=166 kept=true
+[DBG-PE]   pair m1=2008:69M2924N8M23S m2=198:100M score=165 kept=true
+[DBG-PE]   pair m1=2008:67M2925N9M24S m2=198:100M score=164 kept=true
+[DBG-PE] window rev=false n_wt=1
+[DBG-PE]   wt[0] score=7 nmm=0 exons=m0:r0-7@g11235
+[DBG-PE] after exact dedup: 3 pairs
+[DBG-PE] after subset dedup: 1 pairs
+[DBG-PE] after score range: 1 pairs

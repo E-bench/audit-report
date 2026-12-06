@@ -1,0 +1,15 @@
+diff -ru a/src/io/sam.rs b/src/io/sam.rs
+--- a/src/io/sam.rs	2026-11-14 22:46:24
++++ b/src/io/sam.rs	2026-11-14 22:46:24
+@@ -1453,7 +1453,10 @@
+     }
+     let span = (mate1.genome_end.max(mate2.genome_end) - mate1.genome_start.min(mate2.genome_start))
+         as i64;
+-    let mate1_is_leftmost = mate1.genome_start <= mate2.genome_start;
++    // STAR (ReadAlign_alignBAM.cpp:87): leftMostMate is taken in transcript
++    // order, so on equal starts the forward-strand mate gets the '+'.
++    let mate1_is_leftmost = mate1.genome_start < mate2.genome_start
++        || (mate1.genome_start == mate2.genome_start && !mate1.is_reverse);
+     let this_is_leftmost = mate1_is_leftmost == is_first_mate;
+     let span = span as i32;
+     if this_is_leftmost { span } else { -span }

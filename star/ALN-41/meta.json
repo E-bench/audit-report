@@ -1,0 +1,46 @@
+{
+ "id": "ALN-41",
+ "title": "peOverlap: Log.final.out indel statistics copied from the merged single-end alignment in STAR",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "Y14-2"
+ ],
+ "side_at_fault": "STAR defect",
+ "parameters": "peOverlapNbasesMin",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c000571",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Log.final.out`: Deletion rate per base: 0.28% (STAR) vs 0.56% (rustar)",
+ "fix": [],
+ "fix_check": null,
+ "distinct_bug": "ALN-41",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Log.final.out`: Deletion rate per base: 0.28% (STAR) vs 0.56% (rustar)",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Log.final.out`: Deletion rate per base: 0.28% (STAR) vs 0.56% (rustar)",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Log.final.out`: Deletion rate per base: 0.28% (STAR) vs 0.56% (rustar)",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Log.final.out`: Deletion rate per base: 0.28% (STAR) vs 0.56% (rustar)",
+   "differs": true
+  }
+ },
+ "run": "./run.sh"
+}

@@ -1,0 +1,5 @@
+
+EXITING because of FATAL ERROR in input CB whitelist file: whitelist.txt the total length of barcode sequence is 16 not equal to expected 0
+SOLUTION: make sure that the barcode read is the second in --readFilesIn and check that is has the correct formatting
+
+Nov 17 21:28:38 ...... FATAL ERROR, exiting

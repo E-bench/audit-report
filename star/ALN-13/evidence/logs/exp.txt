@@ -1,0 +1,696 @@
+
+################ RC-D1 (F2): the three cases without --chimSegmentMin (STAR_ref vs rustar_ALLRS)
+c171303 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+1d0
+< r0	89	chr2	5150	255	1S38M696N61M	*	0	0	AAAGGGGTGG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+1d0
+< chr2	5188	5883	1	1	1	1	0	38
+--- Log.final.out
+5,10c5,10
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	99.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+---
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+27,28c27,28
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+---
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+c355915 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+1c1
+< r0	0	chr1	22070	255	9S30M113N88M	*	0	0	ACACATGCCT..127	IIIIIIIIII..127	NH:i:1	HI:i:1	AS:i:118	nM:i:0
+---
+> r0	0	chr1	22213	255	39S88M	*	0	0	ACACATGCCT..127	IIIIIIIIII..127	NH:i:1	HI:i:1	AS:i:86	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+1d0
+< chr1	22100	22212	2	2	1	1	0	30
+--- Log.final.out
+7,10c7,10
+<  Average mapped length |	118.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+---
+>  Average mapped length |	88.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+c171305 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+1d0
+< r0	73	ctg19	36	255	65M120N35M	*	0	0	GTATATTGGG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:100	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+1d0
+< ctg19	101	220	2	2	1	1	0	35
+--- Log.final.out
+5,10c5,10
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	100.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+---
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+15,16c15,16
+<  Deletion rate per base |	120.00%
+<  Deletion average length |	120.00
+---
+>  Deletion rate per base |	0.00%
+>  Deletion average length |	0.00
+27,28c27,28
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+---
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+
+################ RC-D1: without the intron limit
+c171303 star exit=0 rustar exit=0 | SAME
+c355915 star exit=0 rustar exit=0 | SAME
+c171305 star exit=0 rustar exit=0 | SAME
+
+################ RC-D1: rustar_f2 (patch alone), with and without --chimSegmentMin
+c171303 star exit=0 rustar exit=0 | SAME
+c171303 star exit=0 rustar exit=0 | SAME
+c355915 star exit=0 rustar exit=0 | SAME
+c355915 star exit=0 rustar exit=0 | SAME
+c171305 star exit=0 rustar exit=0 | Log.final.out
+--- Log.final.out
+15,16c15,16
+<  Deletion rate per base |	120.00%
+<  Deletion average length |	120.00
+---
+>  Deletion rate per base |	0.00%
+>  Deletion average length |	0.00
+c171305 star exit=0 rustar exit=0 | Log.final.out
+
+################ RC-D1: c171305 Log.final.out against STAR with the statistics patch (STAR_fixD)
+c171305 star exit=0 rustar exit=0 | SAME
+
+################ RC-D2 (Y5-3): rustar_y53
+grep: out/rustar/SJ.out.tab: No such file or directory
+c142114 star exit=0 rustar exit=0 | Aligned.out.sam
+--- Aligned.out.sam STAR
+r0	1003	chrM	3043	255	100M	=	3193	250	TGTGATCCAC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+r0	1019	chrM	3193	255	100M	=	3043	-250	GGTTCTATGC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+--- Aligned.out.sam rustar
+r0	747	chrM	3043	255	100M	=	3193	250	TGTGATCCAC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+r0	763	chrM	3193	255	100M	=	3043	-250	GGTTCTATGC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+c142114 star exit=0 rustar exit=0 | SAME
+grep: out/rustar/SJ.out.tab: No such file or directory
+c324733 star exit=0 rustar exit=0 | Aligned.out.sam
+--- Aligned.out.sam STAR
+r0	1000	chr1	4955	255	100M	*	0	0	TCACTCACGT..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+--- Aligned.out.sam rustar
+r0	744	chr1	4955	255	100M	*	0	0	TCACTCACGT..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+c324733 star exit=0 rustar exit=0 | SAME
+
+################ RC-D3 (Y7-6): rustar_y76
+c171344 star exit=0 rustar exit=0 | Chimeric.out.junction
+--- Chimeric.out.junction (STAR < > rustar)
+1c1
+< chr1	4389	+	chr1	1918	+	0	0	0	r0	4356	33M67S	1919	33S66M1S
+---
+> chr1	4389	+	chr1	1918	+	0	0	0	r0	4356	33M66S	1919	33S66M
+c171344 star exit=0 rustar exit=0 | SAME
+c355965 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+--- Chimeric.out.junction (STAR < > rustar)
+1c1
+< chr1	18498	+	chr1	14968	+	0	0	1	r0	18436	62M38S	14969	62S36M2S
+---
+> chr1	18498	+	chr1	14968	+	0	0	1	r0	18436	62M36S	14969	62S36M
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+c355965 star exit=0 rustar exit=0 | SAME
+c355939 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+--- Chimeric.out.junction (STAR < > rustar)
+1c1
+< chr1	12458	+	chr1	22457	+	0	0	1	r0	12321	137M183S	22458	137S182M1S
+---
+> chr1	12458	+	chr1	22457	+	0	0	1	r0	12321	137M182S	22458	137S182M
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+c355939 star exit=0 rustar exit=0 | SAME
+
+################ RC-D3: other clip values on c355965 (STAR_ref vs rustar_ALLRS, then rustar_y76)
+c355965 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+--- Chimeric.out.junction (STAR < > rustar)
+1c1
+< chr1	18498	+	chr1	14968	+	0	0	1	r0	18435	63M37S	14969	63S36M1S
+---
+> chr1	18498	+	chr1	14968	+	0	0	1	r0	18435	63M36S	14969	63S36M
+c355965 star exit=0 rustar exit=0 | SAME
+c355965 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+--- Chimeric.out.junction (STAR < > rustar)
+1c1
+< chr1	18498	+	chr1	14968	+	0	0	1	r0	18439	59M41S	14969	59S36M5S
+---
+> chr1	18498	+	chr1	14968	+	0	0	1	r0	18439	59M36S	14969	59S36M
+c355965 star exit=0 rustar exit=0 | SAME
+c355965 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+--- Chimeric.out.junction (STAR < > rustar)
+1c1
+< chr1	18498	+	chr1	14968	+	0	0	1	r0	18454	44M56S	14969	44S36M20S
+---
+> chr1	18498	+	chr1	14968	+	0	0	1	r0	18454	44M36S	14969	44S36M
+c355965 star exit=0 rustar exit=0 | SAME
+
+################ RC-D4: outSAMreadID Number, rustar_chimname
+c171384 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+--- Chimeric.out.junction (STAR < > rustar)
+1c1
+< chr1	4086	+	chr1	2586	+	0	0	1	1	4031	55M45S	2587	55S45M
+---
+> chr1	4086	+	chr1	2586	+	0	0	1	r0	4031	55M45S	2587	55S45M
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+c171384 star exit=0 rustar exit=0 | SAME
+
+################ RC-D5: mate clipped to length 0. rustar_y76 alone, then rustar_emptymate (= RC-D5 + RC-D3 patches)
+c000091 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+c000091 star exit=0 rustar exit=0 | SAME
+c000093 star exit=0 rustar exit=0 | Chimeric.out.junction Log.final.out
+c000093 star exit=0 rustar exit=0 | SAME
+c008104 star exit=0 rustar exit=0 | Log.final.out
+c008104 star exit=0 rustar exit=0 | Log.final.out
+--- Log.final.out
+15,16c15,16
+<  Deletion rate per base |	0.65%
+<  Deletion average length |	1.00
+---
+>  Deletion rate per base |	1.29%
+>  Deletion average length |	2.00
+c161245 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c161245 star exit=0 rustar exit=0 | SAME
+
+################ RC-D5: without the clip parameter
+c000091 star exit=0 rustar exit=0 | SAME
+c000093 star exit=0 rustar exit=0 | SAME
+c008104 star exit=0 rustar exit=0 | SAME
+c161245 star exit=0 rustar exit=0 | SAME
+
+################ RC-D5: variant, c142020 with only --clip3pNbases 5 5 (mate 1 has 5 bases): rustar_ALLRS, rustar_emptymate, and with --outSAMunmapped Within
+grep: out/rustar/SJ.out.tab: No such file or directory
+c142020 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+--- Aligned.out.sam STAR
+r0	137	chr1	1851	255	95M5S	*	0	0	CAAGTAAACG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:93	nM:i:0
+--- Aligned.out.sam rustar
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+--- Log.final.out
+5,7c5,7
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	95.00
+---
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+29,30c29,30
+<  Number of reads unmapped: other |	0
+<  % of reads unmapped: other |	0.00%
+---
+>  Number of reads unmapped: other |	1
+>  % of reads unmapped: other |	100.00%
+grep: out/rustar/SJ.out.tab: No such file or directory
+c142020 star exit=0 rustar exit=0 | SAME
+--- Aligned.out.sam STAR
+r0	137	chr1	1851	255	95M5S	*	0	0	CAAGTAAACG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:93	nM:i:0
+--- Aligned.out.sam rustar
+r0	137	chr1	1851	255	95M5S	*	0	0	CAAGTAAACG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:93	nM:i:0
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+grep: out/rustar/SJ.out.tab: No such file or directory
+c142020 star exit=0 rustar exit=0 | Aligned.out.sam
+--- Aligned.out.sam STAR
+r0	137	chr1	1851	255	95M5S	*	0	0	CAAGTAAACG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:93	nM:i:0
+r0	69	*	0	0	*	chr1	1851	0	TTTTT	IIIII	NH:i:0	HI:i:0	AS:i:93	nM:i:0	uT:A:4
+--- Aligned.out.sam rustar
+r0	69	*	0	0	*	chr1	1851	0	TTTTT	IIIII	NH:i:0	HI:i:0	AS:i:93	nM:i:0	uT:A:4
+r0	137	chr1	1851	255	95M5S	*	0	0	CAAGTAAACG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:93	nM:i:0
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+
+################ RC-D6: c161267 with jM/jI tags (STAR_ref vs rustar_ALLRS)
+c161267 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+--- Aligned.out.sam STAR
+r0	99	chr1	10137	3	130M558N128M4212N42M	=	10917	5092	AGCCAGCCGA..300	IIIIIIIIII..300	NH:i:2	HI:i:1	AS:i:405	nM:i:0	jM:B:c,21,0	jI:B:i,10267,10824,10953,15164
+r0	147	chr1	10917	3	36M4212N64M	=	10137	-5092	TTTGCTACGC..100	IIIIIIIIII..100	NH:i:2	HI:i:1	AS:i:405	nM:i:0	jM:B:c,0	jI:B:i,10953,15164
+r0	355	chr1	10137	3	130M558N128M8212N42M	=	10917	9092	AGCCAGCCGA..300	IIIIIIIIII..300	NH:i:2	HI:i:2	AS:i:405	nM:i:0	jM:B:c,21,0	jI:B:i,10267,10824,10953,19164
+r0	403	chr1	10917	3	36M8212N64M	=	10137	-9092	TTTGCTACGC..100	IIIIIIIIII..100	NH:i:2	HI:i:2	AS:i:405	nM:i:0	jM:B:c,0	jI:B:i,10953,19164
+r1	153	chr1	10159	1	108M558N128M4212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:1	AS:i:302	nM:i:0	jM:B:c,21,0	jI:B:i,10267,10824,10953,15164
+r1	409	chr1	10159	1	108M558N128M8212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:2	AS:i:302	nM:i:0	jM:B:c,21,0	jI:B:i,10267,10824,10953,19164
+r1	409	chr1	10159	1	108M558N128M212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:3	AS:i:301	nM:i:0	jM:B:c,21,21	jI:B:i,10267,10824,10953,11164
+r2	99	chr1	10137	3	130M558N128M4212N42M	=	10917	5092	AGCCAGCCGA..300	IIIIIIIIII..300	NH:i:2	HI:i:1	AS:i:405	nM:i:0	jM:B:c,21,0	jI:B:i,10267,10824,10953,15164
+r2	147	chr1	10917	3	36M4212N64M	=	10137	-5092	TTTGCTACGC..100	IIIIIIIIII..100	NH:i:2	HI:i:1	AS:i:405	nM:i:0	jM:B:c,0	jI:B:i,10953,15164
+r2	355	chr1	10137	3	130M558N128M8212N42M	=	10917	9092	AGCCAGCCGA..300	IIIIIIIIII..300	NH:i:2	HI:i:2	AS:i:405	nM:i:0	jM:B:c,21,0	jI:B:i,10267,10824,10953,19164
+r2	403	chr1	10917	3	36M8212N64M	=	10137	-9092	TTTGCTACGC..100	IIIIIIIIII..100	NH:i:2	HI:i:2	AS:i:405	nM:i:0	jM:B:c,0	jI:B:i,10953,19164
+--- Aligned.out.sam rustar
+r0	99	chr1	10137	3	130M558N128M4212N42M	=	10917	5092	AGCCAGCCGA..300	IIIIIIIIII..300	NH:i:2	HI:i:1	AS:i:405	nM:i:0	jM:B:c,20,0	jI:B:i,10267,10824,10953,15164
+r0	147	chr1	10917	3	36M4212N64M	=	10137	-5092	TTTGCTACGC..100	IIIIIIIIII..100	NH:i:2	HI:i:1	AS:i:405	nM:i:0	jM:B:c,0	jI:B:i,10953,15164
+r0	355	chr1	10137	3	130M558N128M8212N42M	=	10917	9092	AGCCAGCCGA..300	IIIIIIIIII..300	NH:i:2	HI:i:2	AS:i:405	nM:i:0	jM:B:c,20,0	jI:B:i,10267,10824,10953,19164
+r0	403	chr1	10917	3	36M8212N64M	=	10137	-9092	TTTGCTACGC..100	IIIIIIIIII..100	NH:i:2	HI:i:2	AS:i:405	nM:i:0	jM:B:c,0	jI:B:i,10953,19164
+r1	153	chr1	10159	1	108M558N128M4212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:1	AS:i:302	nM:i:0	jM:B:c,20,0	jI:B:i,10267,10824,10953,15164
+r1	409	chr1	10159	1	108M558N128M8212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:2	AS:i:302	nM:i:0	jM:B:c,20,0	jI:B:i,10267,10824,10953,19164
+r1	409	chr1	10159	1	108M558N128M212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:3	AS:i:301	nM:i:0	jM:B:c,20,20	jI:B:i,10267,10824,10953,11164
+r2	99	chr1	10137	3	130M558N128M4212N42M	=	10917	5092	AGCCAGCCGA..300	IIIIIIIIII..300	NH:i:2	HI:i:1	AS:i:405	nM:i:0	jM:B:c,20,0	jI:B:i,10267,10824,10953,15164
+r2	147	chr1	10917	3	36M4212N64M	=	10137	-5092	TTTGCTACGC..100	IIIIIIIIII..100	NH:i:2	HI:i:1	AS:i:405	nM:i:0	jM:B:c,0	jI:B:i,10953,15164
+r2	355	chr1	10137	3	130M558N128M8212N42M	=	10917	9092	AGCCAGCCGA..300	IIIIIIIIII..300	NH:i:2	HI:i:2	AS:i:405	nM:i:0	jM:B:c,20,0	jI:B:i,10267,10824,10953,19164
+r2	403	chr1	10917	3	36M8212N64M	=	10137	-9092	TTTGCTACGC..100	IIIIIIIIII..100	NH:i:2	HI:i:2	AS:i:405	nM:i:0	jM:B:c,0	jI:B:i,10953,19164
+--- SJ.out.tab STAR
+chr1	10267	10824	1	1	1	0	3	128
+chr1	10953	11164	1	1	1	0	1	64
+--- SJ.out.tab rustar
+chr1	10267	10824	0	0	1	0	3	128
+chr1	10953	11164	0	0	1	0	1	64
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+
+################ RC-D6: scoreGapNoncan values, rustar_ALLRS then rustar_y141
+c161267 star exit=0 rustar exit=0 | SAME
+c161267 star exit=0 rustar exit=0 | SAME
+c161267 star exit=0 rustar exit=0 | SAME
+c161267 star exit=0 rustar exit=0 | SAME
+c161267 star exit=0 rustar exit=0 | SJ.out.tab Log.final.out
+c161267 star exit=0 rustar exit=0 | SAME
+c161267 star exit=0 rustar exit=0 | SJ.out.tab
+c161267 star exit=0 rustar exit=0 | SAME
+c161267 star exit=0 rustar exit=0 | SJ.out.tab
+c161267 star exit=0 rustar exit=0 | SAME
+c161267 star exit=0 rustar exit=0 | SJ.out.tab
+c161267 star exit=0 rustar exit=0 | SAME
+
+################ RC-D6: SJ.out.tab with rustar_ref, with the RC-B5 patch alone (rc_parB/bin/rustar_SB5), with rustar_ALLRS
+-- $SRF/bin/rustar_ref
+c161267 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+5,7c5,6
+< r1	153	chr1	10159	1	108M558N128M4212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:1	AS:i:302	nM:i:0
+< r1	409	chr1	10159	1	108M558N128M212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:3	AS:i:301	nM:i:0
+< r1	409	chr1	10159	1	108M558N128M8212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:2	AS:i:302	nM:i:0
+---
+--
+--- SJ.out.tab (STAR < > rustar)
+1,2c1,2
+< chr1	10267	10824	1	1	1	0	3	128
+< chr1	10953	11164	1	1	1	0	1	64
+---
+> chr1	10267	10824	1	1	1	1	2	128
+> chr1	10953	19164	0	0	0	1	2	64
+-- $SRF/rc_parB/bin/rustar_SB5
+c161267 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+5,7c5,6
+< r1	153	chr1	10159	1	108M558N128M4212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:1	AS:i:302	nM:i:0
+< r1	409	chr1	10159	1	108M558N128M212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:3	AS:i:301	nM:i:0
+< r1	409	chr1	10159	1	108M558N128M8212N64M	*	0	0	TGAAGGGCTA..300	IIIIIIIIII..300	NH:i:3	HI:i:2	AS:i:302	nM:i:0
+---
+--
+--- SJ.out.tab (STAR < > rustar)
+1,2c1,2
+< chr1	10267	10824	1	1	1	0	3	128
+< chr1	10953	11164	1	1	1	0	1	64
+---
+> chr1	10267	10824	0	0	1	1	2	128
+> chr1	10953	19164	0	0	0	1	2	64
+-- $SRF/bin/rustar_ALLRS
+c161267 star exit=0 rustar exit=0 | SJ.out.tab
+--- SJ.out.tab (STAR < > rustar)
+1,2c1,2
+< chr1	10267	10824	1	1	1	0	3	128
+< chr1	10953	11164	1	1	1	0	1	64
+---
+> chr1	10267	10824	0	0	1	0	3	128
+> chr1	10953	11164	0	0	1	0	1	64
+
+################ RC-D7 (Y9-4 a): rustar_y94a
+c225372 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+1c1
+< r0	4	*	0	0	*	*	0	0	ACTTGCCGTC..70	IIIIIIIIII..70	NH:i:0	HI:i:0	AS:i:0	nM:i:0	uT:A:0
+---
+> r0	4	*	0	0	*	*	0	0	ACTTGCCGTC..70	IIIIIIIIII..70	NH:i:0	HI:i:0	AS:i:68	nM:i:0	uT:A:1
+--- Log.final.out
+27,30c27,30
+<  Number of reads unmapped: too short |	1
+<  % of reads unmapped: too short |	50.00%
+<  Number of reads unmapped: other |	1
+<  % of reads unmapped: other |	50.00%
+---
+>  Number of reads unmapped: too short |	2
+>  % of reads unmapped: too short |	100.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+c225372 star exit=0 rustar exit=0 | SAME
+c008107 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	141	*	0	0	*	*	0	0	TTTAGGGCTGGCGATAAC	IIIIIIIIIIIIIIIIII	NH:i:0	HI:i:0	AS:i:0	nM:i:0	uT:A:0
+< r0	77	*	0	0	*	*	0	0	AATGTACGGG..45	IIIIIIIIII..45	NH:i:0	HI:i:0	AS:i:0	nM:i:0	uT:A:0
+---
+> r0	141	*	0	0	*	*	0	0	TTTAGGGCTGGCGATAAC	IIIIIIIIIIIIIIIIII	NH:i:0	HI:i:0	AS:i:61	nM:i:0	uT:A:1
+> r0	77	*	0	0	*	*	0	0	AATGTACGGG..45	IIIIIIIIII..45	NH:i:0	HI:i:0	AS:i:61	nM:i:0	uT:A:1
+--- Log.final.out
+17c17
+<  Insertion rate per base |	0.63%
+---
+>  Insertion rate per base |	1.27%
+27,30c27,30
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+<  Number of reads unmapped: other |	1
+<  % of reads unmapped: other |	50.00%
+---
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+c008107 star exit=0 rustar exit=0 | Log.final.out
+--- Log.final.out
+17c17
+<  Insertion rate per base |	0.63%
+---
+>  Insertion rate per base |	1.27%
+
+################ RC-D8 (Y9-4 b): c162962, STAR_DBG trace of r0 (all transcripts have score 0), then rustar_ALLRS and rustar_y94b with --outSAMunmapped Within
+== c162962:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --alignEndsType EndToEnd --genomeDir out/star/idx --outFileNamePrefix out/star/
+exit=0 time=.067711704
+DBG READ @r0 Lread=123 nP=10 nW=2 nWall=2 mapMarker=0
+DBG   FIN score=0 gLen=7924 nMM=18 win0=0 ex=[2,0,107]0 [109,7910,14]0 
+DBG   FIN score=0 gLen=18465 nMM=11 win0=0 ex=[2,0,108]0 [110,10971,7]0 [117,18459,6]0 
+DBG   FIN score=0 gLen=10984 nMM=17 win0=0 ex=[2,0,108]0 [110,10971,13]0 
+DBG   FIN score=0 gLen=18465 nMM=17 win0=0 ex=[2,0,108]1 [110,18452,13]0 
+DBG   FIN score=0 gLen=121 nMM=22 win0=0 ex=[2,0,121]0 
+DBG   FIN score=0 gLen=3181 nMM=86 win0=0 ex=[2,7803,108]0 [110,10971,13]0 
+DBG   FIN score=0 gLen=121 nMM=87 win0=0 ex=[2,7803,121]0 
+DBG   FIN score=0 gLen=7602 nMM=80 win0=0 ex=[2,10863,115]0 [117,18459,6]0 
+DBG   FIN score=0 gLen=121 nMM=86 win0=0 ex=[2,10863,121]0 
+DBG   FIN score=0 gLen=121 nMM=88 win0=0 ex=[2,2139,121]0 
+DBG   FIN score=0 gLen=121 nMM=85 win0=0 ex=[2,9420,121]0 
+DBG   FIN score=0 gLen=121 nMM=91 win0=0 ex=[2,6784,121]0 
+DBG   FIN score=0 gLen=121 nMM=88 win0=0 ex=[2,6463,121]0 
+DBG   FIN score=0 gLen=121 nMM=86 win0=0 ex=[2,18344,121]0 
+DBG   FIN score=0 gLen=3178 nMM=67 win0=0 ex=[0,8498,6]0 [6,11561,115]0 
+DBG   FIN score=0 gLen=121 nMM=80 win0=0 ex=[0,8498,121]0 
+DBG   FIN score=0 gLen=10078 nMM=67 win0=0 ex=[0,1598,6]0 [6,11561,115]0 
+DBG   FIN score=0 gLen=121 nMM=92 win0=0 ex=[0,1598,121]0 
+DBG   FIN score=0 gLen=3937 nMM=67 win0=0 ex=[0,7739,6]0 [6,11561,115]0 
+DBG   FIN score=0 gLen=121 nMM=82 win0=0 ex=[0,7739,121]0 
+DBG   FIN score=0 gLen=8060 nMM=67 win0=0 ex=[0,3616,6]0 [6,11561,115]0 
+DBG   FIN score=0 gLen=121 nMM=88 win0=0 ex=[0,3616,121]0 
+DBG   FIN score=0 gLen=3933 nMM=67 win0=0 ex=[0,7743,6]0 [6,11561,115]0 
+c162962 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+1,2c1,2
+< r0	141	*	0	0	*	*	0	0	TGGGTGTCTG..121	IIIIIIIIII..121	NH:i:0	HI:i:0	AS:i:0	nM:i:0	uT:A:0
+< r0	77	*	0	0	*	*	0	0	C	I	NH:i:0	HI:i:0	AS:i:0	nM:i:0	uT:A:0
+---
+> r0	141	*	0	0	*	*	0	0	TGGGTGTCTG..121	IIIIIIIIII..121	NH:i:0	HI:i:0	AS:i:0	nM:i:87	uT:A:1
+> r0	77	*	0	0	*	*	0	0	C	I	NH:i:0	HI:i:0	AS:i:0	nM:i:87	uT:A:1
+--- Log.final.out
+27,30c27,30
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+<  Number of reads unmapped: other |	1
+<  % of reads unmapped: other |	50.00%
+---
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+>  Number of reads unmapped: other |	0
+>  % of reads unmapped: other |	0.00%
+c162962 star exit=0 rustar exit=0 | SAME
+
+################ RC-D9 (F6 a): rustar_ALLRS, without --outSAMtlen, rustar_f6a
+grep: out/rustar/SJ.out.tab: No such file or directory
+c142129 star exit=0 rustar exit=0 | Aligned.out.sam
+--- Aligned.out.sam STAR
+r0	161	chr2	432	255	1M	=	422	5	A	I	NH:i:1	HI:i:1	AS:i:15	nM:i:0
+r0	81	chr2	422	255	15M	=	432	-5	GATGAGTTATAGGGC	IIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:15	nM:i:0
+--- Aligned.out.sam rustar
+r0	161	chr2	432	255	1M	=	422	-15	A	I	NH:i:1	HI:i:1	AS:i:15	nM:i:0
+r0	81	chr2	422	255	15M	=	432	15	GATGAGTTATAGGGC	IIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:15	nM:i:0
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+c142129 star exit=0 rustar exit=0 | SAME
+c142129 star exit=0 rustar exit=0 | SAME
+grep: out/rustar/SJ.out.tab: No such file or directory
+c142020 star exit=0 rustar exit=0 | Aligned.out.sam
+--- Aligned.out.sam STAR
+r0	161	chr1	1851	255	100M	=	1911	65	CAAGTAAACG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:103	nM:i:0
+r0	81	chr1	1911	255	5M	=	1851	-65	AAAAA	IIIII	NH:i:1	HI:i:1	AS:i:103	nM:i:0
+--- Aligned.out.sam rustar
+r0	161	chr1	1851	255	100M	=	1911	100	CAAGTAAACG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:103	nM:i:0
+r0	81	chr1	1911	255	5M	=	1851	-100	AAAAA	IIIII	NH:i:1	HI:i:1	AS:i:103	nM:i:0
+--- SJ.out.tab STAR
+--- SJ.out.tab rustar
+c142020 star exit=0 rustar exit=0 | SAME
+c142020 star exit=0 rustar exit=0 | SAME
+
+################ RC-D10 / RC-D11: parameter checks, rustar_parchk
+c176028 star exit=102 rustar exit=0 | Aligned.out.sam Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	0	chr1	1711	255	100M	*	0	0	CATTCAGTGT..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+--- Log.final.out: star missing, rustar present
+EXITING because of fatal PARAMETERS error: --chimMultimapNmax 0 (default old chimeric detection) and --peOverlapNbasesMin > 0 (merging ovelrapping mates) presently only works with --chimOutType WithinBAM
+Nov 15 00:59:33 ...... FATAL ERROR, exiting
+c176028 star exit=102 rustar exit=2 | SAME
+--- Log.final.out: star missing, rustar missing
+error: --chimMultimapNmax 0 (default old chimeric detection) and --peOverlapNbasesMin > 0 (merging overlapping mates) presently only works with --chimOutType WithinBAM
+EXITING because of fatal PARAMETERS error: --chimMultimapNmax 0 (default old chimeric detection) and --peOverlapNbasesMin > 0 (merging ovelrapping mates) presently only works with --chimOutType WithinBAM
+Nov 15 00:59:33 ...... FATAL ERROR, exiting
+c174538 star exit=102 rustar exit=0 | Aligned.out.sam Log.final.out
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	0	chr1	5362	255	100M	*	0	0	AAGACGCCCT..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+--- Log.final.out: star missing, rustar present
+EXITING because of FATAL input ERROR: --outFilterType BySJout requires --outSJtype Standard
+Nov 15 00:59:33 ...... FATAL ERROR, exiting
+c174538 star exit=102 rustar exit=2 | SAME
+--- Log.final.out: star missing, rustar missing
+error: --outFilterType BySJout requires --outSJtype Standard
+EXITING because of FATAL input ERROR: --outFilterType BySJout requires --outSJtype Standard
+Nov 15 00:59:33 ...... FATAL ERROR, exiting
+
+################ RC-D10: with --chimOutType WithinBAM and BAM output STAR accepts the combination; with --chimMultimapNmax 1 too
+c176028 star exit=0 rustar exit=0 | SAME
+c176028 star exit=0 rustar exit=0 | SAME
+
+################ RC-D12: outQSconversionAdd with BySJout: values 10, 5, -3 (STAR_ref, then STAR_qs2)
+c149710 star exit=0 rustar exit=0 | Aligned.out.sam
+--- Aligned.out.sam (STAR < > rustar)
+1c1
+< r0	0	chr1	14779	255	78M22S	*	0	0	CGACTGCCTC..100	]]]]]]]]]]..100	NH:i:1	HI:i:1	AS:i:76	nM:i:0
+---
+> r0	0	chr1	14779	255	78M22S	*	0	0	CGACTGCCTC..100	SSSSSSSSSS..100	NH:i:1	HI:i:1	AS:i:76	nM:i:0
+c149710 star exit=0 rustar exit=0 | SAME
+c149710 star exit=0 rustar exit=0 | Aligned.out.sam
+--- Aligned.out.sam (STAR < > rustar)
+1c1
+< r0	0	chr1	14779	255	78M22S	*	0	0	CGACTGCCTC..100	SSSSSSSSSS..100	NH:i:1	HI:i:1	AS:i:76	nM:i:0
+---
+> r0	0	chr1	14779	255	78M22S	*	0	0	CGACTGCCTC..100	NNNNNNNNNN..100	NH:i:1	HI:i:1	AS:i:76	nM:i:0
+c149710 star exit=0 rustar exit=0 | SAME
+c149710 star exit=0 rustar exit=0 | Aligned.out.sam
+--- Aligned.out.sam (STAR < > rustar)
+1c1
+< r0	0	chr1	14779	255	78M22S	*	0	0	CGACTGCCTC..100	CCCCCCCCCC..100	NH:i:1	HI:i:1	AS:i:76	nM:i:0
+---
+> r0	0	chr1	14779	255	78M22S	*	0	0	CGACTGCCTC..100	FFFFFFFFFF..100	NH:i:1	HI:i:1	AS:i:76	nM:i:0
+c149710 star exit=0 rustar exit=0 | SAME
+c149710 star exit=0 rustar exit=0 | SAME
+
+################ RC-D13: twopassMode Basic + outSJtype None, STAR_2pass
+c188111 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+c188111 star exit=0 rustar exit=0 | SAME
+c188113 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+c188113 star exit=0 rustar exit=0 | SAME
+c188114 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+c188114 star exit=0 rustar exit=0 | SAME
+c190294 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+c190294 star exit=0 rustar exit=0 | SAME
+
+################ RC-D14: storeAligns, STAR_store; and without --outSAMattributes (same overflow, no crash)
+c362616 star exit=134 rustar exit=1 | SAME
+c362616 star exit=103 rustar exit=1 | SAME
+c362616 star exit=103 rustar exit=1 | SAME
+c187892 star exit=139 rustar exit=1 | SAME
+c187892 star exit=103 rustar exit=1 | SAME
+c187892 star exit=103 rustar exit=1 | SAME
+
+################ RC-D14: valgrind without --outSAMattributes (the invalid write is there although STAR exits with 103)
+== c362616:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --seedPerReadNmax 5 --genomeDir out/star/idx --outFileNamePrefix out/star/
+Memcheck, a memory error detector
+Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+Command: $SRF/rc_res_alignB/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --seedPerReadNmax 5 --genomeDir out/star/idx --outFileNamePrefix out/star/
+Invalid write of size 8
+   at 0x4FA77A: ReadAlign::storeAligns(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long*, unsigned long long) (ReadAlign_storeAligns.cpp:41)
+   by 0x50A86E: ReadAlign::maxMappableLength2strands(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long&, unsigned long long) (ReadAlign_maxMappableLength2strands.cpp:111)
+   by 0x4FE0DD: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:73)
+   by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+   by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+   by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+   by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+   by 0x426FE5: main (STAR.cpp:201)
+ Address 0x4fe5910 is 0 bytes after a block of size 320 alloc'd
+
+################ RC-D15: seedSearchLmax backward search, STAR_lmax
+c190301 star exit=139 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c190301 star exit=0 rustar exit=0 | SAME
+c187905 star exit=139 rustar exit=1 | SAME
+c187905 star exit=103 rustar exit=1 | SAME
+c187905 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+c187905 star exit=0 rustar exit=0 | SAME
+-- c190301 seedSplitMin 3
+c190301 star exit=0 rustar exit=0 | SAME
+-- c190301 seedSplitMin 5
+c190301 star exit=0 rustar exit=0 | SAME
+-- c190301 seedSplitMin 6
+c190301 star exit=0 rustar exit=0 | SAME
+-- c190301 seedSplitMin 7
+c190301 star exit=0 rustar exit=0 | SAME
+-- c190301 seedSplitMin 12
+c190301 star exit=0 rustar exit=0 | SAME
+-- c190301 seedSearchLmax 1
+c190301 star exit=0 rustar exit=0 | SAME
+-- c190301 seedSearchLmax 5
+c190301 star exit=139 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+-- c190301 seedSearchLmax 6
+c190301 star exit=139 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+-- c190301 seedSearchLmax 7
+c190301 star exit=139 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+-- c190301 seedSearchLmax 20
+c190301 star exit=139 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+
+################ RC-D16: STAR run time against --seedPerWindowNmax (c192211), STAR_ref
+seedPerWindowNmax 50: exit=0 time=.066367355
+seedPerWindowNmax 100: exit=0 time=.074312257
+seedPerWindowNmax 150: exit=0 time=.073571099
+seedPerWindowNmax 160: exit=0 time=.074674488
+seedPerWindowNmax 170: exit=0 time=5.158601510
+seedPerWindowNmax 180: exit=0 time=5.160570413
+seedPerWindowNmax 190: exit=0 time=5.153320964
+seedPerWindowNmax 200: exit=0 time=5.166187057
+seedPerWindowNmax 210: exit=0 time=5.162892038
+seedPerWindowNmax 220: exit=0 time=5.155336694
+
+################ RC-D16: c192211 at 150 / 200 / 210 / 1000: rustar_ALLRS, then rustar_nocap (limits removed)
+c192211 star exit=0 rustar exit=0 | SAME
+c192211 star exit=0 rustar exit=0 | SAME
+c192211 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c192211 star exit=0 rustar exit=0 | SAME
+c192211 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c192211 star exit=0 rustar exit=0 | SAME
+c192211 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c192211 star exit=0 rustar exit=0 | SAME
+
+################ RC-D16: rustar_cap (prints when the recursion limit is reached)
+seedPerWindowNmax 150: 
+seedPerWindowNmax 200: DBGCAP recursion cap 10000000 reached: window of 166 seeds
+seedPerWindowNmax 1000: DBGCAP recursion cap 10000000 reached: window of 200 seeds
+
+################ RC-A6 (attribution): STAR_a6 (memory-safe overflow slot) vs rustar_ALLRS
+c188701 star exit=139 rustar exit=0 | Log.final.out
+c188701 star exit=0 rustar exit=0 | SAME
+c188005 star exit=139 rustar exit=0 | Log.final.out
+c188005 star exit=0 rustar exit=0 | SAME
+c188064 star exit=139 rustar exit=0 | Log.final.out
+c188064 star exit=0 rustar exit=0 | SAME
+c187950 star exit=139 rustar exit=0 | Log.final.out
+c187950 star exit=0 rustar exit=0 | SAME
+c188106 star exit=139 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c188106 star exit=0 rustar exit=0 | SAME
+c360645 star exit=139 rustar exit=1 | SAME
+c360645 star exit=103 rustar exit=1 | SAME
+
+################ RC-A13 repeated tag (attribution): NH NH HI replaced by NH HI
+c158299 star exit=0 rustar exit=0 | SAME
+c153881 star exit=0 rustar exit=0 | SAME
+c142548 star exit=0 rustar exit=0 | SAME
+c152800 star exit=0 rustar exit=0 | SAME
+c142046 star exit=0 rustar exit=0 | SAME
+c142047 star exit=0 rustar exit=0 | SAME
+
+################ RC-A4 / R1 (attribution): STAR trMult of c161100 and c161105 (nTr counts single-mate transcripts)
+== c161100:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --outFilterMultimapScoreRange 1000 --genomeDir out/star/idx --outFil
+exit=0 time=.069803805
+DBG READ @r0 Lread=201 nP=13 nW=2 nWall=2 mapMarker=0
+DBG MULT 0 chr=0 str=0 g=12145 score=200 gLen=408 nEx=3 primary=1 isBest=1
+DBG MULT 1 chr=0 str=0 g=12395 score=106 gLen=158 nEx=2 primary=0 isBest=0
+DBG MULT 2 chr=2 str=1 g=525340 score=7 gLen=8 nEx=1 primary=0 isBest=0
+DBG MULT 3 chr=2 str=1 g=526130 score=6 gLen=7 nEx=1 primary=0 isBest=0
+DBG FILTER unmapType=-1 nW=2 nTr=4 best score=200 nMatch=200 nMM=0 rLength=200 Lread=201 mapMarker=0
+DBG READ @r1 Lread=201 nP=10 nW=1 nWall=1 mapMarker=0
+DBG MULT 0 chr=0 str=0 g=4200 score=198 gLen=250 nEx=2 primary=1 isBest=1
+DBG FILTER unmapType=-1 nW=1 nTr=1 best score=198 nMatch=200 nMM=0 rLength=200 Lread=201 mapMarker=0
+DBG READ @r2 Lread=421 nP=32 nW=4 nWall=4 mapMarker=0
+DBG FILTER unmapType=3 nW=4 nTr=24 best score=399 nMatch=398 nMM=0 rLength=398 Lread=421 mapMarker=0
+== c161105:  --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --outFilterMultimapScoreRange 1000 --genomeDir out/star/idx --outFil
+exit=0 time=.069978759
+DBG READ @r0 Lread=201 nP=20 nW=4 nWall=4 mapMarker=0
+DBG FILTER unmapType=3 nW=4 nTr=21 best score=178 nMatch=178 nMM=0 rLength=178 Lread=201 mapMarker=0
+DBG READ @r1 Lread=201 nP=13 nW=1 nWall=1 mapMarker=0
+DBG MULT 0 chr=0 str=0 g=10306 score=200 gLen=563 nEx=3 primary=1 isBest=1
+DBG MULT 1 chr=0 str=0 g=10694 score=169 gLen=175 nEx=2 primary=0 isBest=0
+DBG MULT 2 chr=0 str=0 g=10306 score=130 gLen=563 nEx=2 primary=0 isBest=0
+DBG FILTER unmapType=-1 nW=1 nTr=3 best score=200 nMatch=200 nMM=0 rLength=200 Lread=201 mapMarker=0
+DBG READ @r2 Lread=202 nP=19 nW=2 nWall=2 mapMarker=0
+DBG FILTER unmapType=3 nW=2 nTr=11 best score=199 nMatch=200 nMM=1 rLength=201 Lread=202 mapMarker=0
+-- c161100 outFilterMultimapScoreRange 1
+c161100 star exit=0 rustar exit=0 | SAME
+-- c161100 outFilterMultimapScoreRange 50
+c161100 star exit=0 rustar exit=0 | SAME
+-- c161100 outFilterMultimapScoreRange 150
+c161100 star exit=0 rustar exit=0 | SAME
+-- c161100 outFilterMultimapScoreRange 1000
+c161100 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+-- c161105 outFilterMultimapScoreRange 1
+c161105 star exit=0 rustar exit=0 | SAME
+-- c161105 outFilterMultimapScoreRange 50
+c161105 star exit=0 rustar exit=0 | SAME
+-- c161105 outFilterMultimapScoreRange 150
+c161105 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab
+-- c161105 outFilterMultimapScoreRange 1000
+c161105 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+
+################ Y10-5 / Y10-2 only: c141974 c142041 raw and normalised
+c141974 star exit=0 rustar exit=0 | Aligned.out.sam
+c141974 star exit=0 rustar exit=0 | SAME
+c142041 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c142041 star exit=0 rustar exit=0 | SAME

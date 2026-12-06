@@ -1,0 +1,12 @@
+star genomeGenerate exit=0
+star align exit=0
+r0	153	chr1	7	255	18M3088N22M	*	0	0	NH:i:1	HI:i:1	AS:i:29	nM:i:4
+chr1	25	3112	2	2	0	1	0	18
+rustar_ref genomeGenerate exit=1
+Error: genome index error: sjdb flanking window (100 bp overhang) donor underflows for junction at original coords 24..3110 on chr 0
+rustar_ref align exit=1
+rustar_SB10 genomeGenerate exit=0
+rustar_SB10 align exit=0
+r0	101	*	0	0	*	chr1	7	0	NH:i:0	HI:i:0	AS:i:29	nM:i:4	uT:A:4
+r0	153	chr1	7	255	18M3088N22M	*	0	0	NH:i:1	HI:i:1	AS:i:29	nM:i:4
+chr1	25	3112	2	2	0	1	0	18

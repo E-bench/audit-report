@@ -1,0 +1,9 @@
+./run.sh: line 7: 1889351 Aborted                 (core dumped) $STAR --runMode genomeGenerate --runThreadN 1 --genomeSAindexNbases 4 --genomeFastaFiles raw.fa --genomeDir out/star/idx --outFileNamePrefix out/star/ > out/star/run.log 2>&1
+star exit=134
+rustar exit=1
+differs: chrLength.txt
+differs: chrNameLength.txt
+differs: chrName.txt
+differs: chrStart.txt
+differs: Log.out
+differs: SA_0

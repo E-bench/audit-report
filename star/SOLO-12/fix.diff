@@ -1,0 +1,104 @@
+diff --git a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs
++++ b/src/solo/count.rs
+@@ -1803,8 +1934,28 @@
+ 
+         // --soloMultiMappers: UniqueAndMult-<method>.mtx alongside raw.
+         let (mut multi_counted, mut multi_dropped) = (0u64, 0u64);
++        let mut multi_posterior_dropped = 0u64;
+         if !multi_methods.is_empty() {
+             let mut mg = recorder.multi_gene.lock().unwrap();
++            // A multi-gene read with a 1MM_multi barcode: its cell is the
++            // posterior's choice, as for every other record
++            // (`SoloReadFeature_inputRecords.cpp:68-106`).
++            mg.retain_mut(|r| {
++                if r.candidates.is_empty() {
++                    return true;
++                }
++                match resolve_multi_cb(&r.candidates, &exact_counts, pseudocount) {
++                    Some(cb) => {
++                        r.cb = cb;
++                        r.candidates.clear();
++                        true
++                    }
++                    None => {
++                        multi_posterior_dropped += 1;
++                        false
++                    }
++                }
++            });
+             let before = mg.len();
+             mg.retain(|r| cb_passes_one_exact(one_exact, &exact_counts, r.cb));
+             multi_counted = mg.len() as u64;
+@@ -1837,7 +1988,10 @@
+                 F::NO_MM_TO_WL_WITHOUT_EXACT,
+                 mstats.dropped_one_exact + multi_dropped,
+             );
+-            st.add(F::NO_TOO_MANY_WL_MATCHES, mstats.dropped_posterior);
++            st.add(
++                F::NO_TOO_MANY_WL_MATCHES,
++                mstats.dropped_posterior + multi_posterior_dropped,
++            );
+             st.add(F::YES_WL_MATCH, mstats.unique_reads + multi_counted);
+             st.add(F::YES_SUB_WL_MATCH_UNIQUE_FEATURE, mstats.unique_reads);
+             st.add(F::YES_UMIS, mstats.cells.iter().map(|c| c.n_umis).sum());
+diff --git a/src/solo/mod.rs b/src/solo/mod.rs
+--- a/src/solo/mod.rs
++++ b/src/solo/mod.rs
+@@ -1208,6 +1208,12 @@
+     pub cb: u32,
+     pub umi: u64,
+     pub genes: Vec<u32>,
++    /// The whitelist candidates of a 1MM_multi barcode (several whitelist
++    /// entries at one mismatch), empty for a resolved barcode. STAR writes the
++    /// multi-gene records with the same barcode string as any other record
++    /// (`outputReadCB`, `SoloReadFeature_record.cpp:239-243`) and resolves it
++    /// by the posterior in `inputRecords`; `cb` is set when the matrix is built.
++    pub candidates: Vec<CbCandidate>,
+ }
+ 
+ /// Thread-safe sink for the records produced during alignment.
+@@ -2101,18 +2107,31 @@
+                     GeneAssignment::Gene(g) => g,
+                     GeneAssignment::Ambiguous => {
+                         // Gene-ambiguous read: record its gene set for
+-                        // --soloMultiMappers distribution (resolved CB only).
+-                        if let Some(cb) = cb_resolved {
+-                            let genes = match feature {
+-                                SoloFeature::Gene => &class.gene_multi,
+-                                SoloFeature::GeneFull => &class.gene_full_multi,
+-                            };
+-                            if !genes.is_empty() {
+-                                fo.multi_gene = Some(MultiGeneRecord {
+-                                    cb,
+-                                    umi,
+-                                    genes: genes.clone(),
+-                                });
++                        // --soloMultiMappers distribution; a 1MM_multi
++                        // barcode keeps its candidates, resolved at collation.
++                        let genes = match feature {
++                            SoloFeature::Gene => &class.gene_multi,
++                            SoloFeature::GeneFull => &class.gene_full_multi,
++                        };
++                        if !genes.is_empty() {
++                            match (cb_resolved, &cb_match) {
++                                (Some(cb), _) => {
++                                    fo.multi_gene = Some(MultiGeneRecord {
++                                        cb,
++                                        umi,
++                                        genes: genes.clone(),
++                                        candidates: Vec::new(),
++                                    });
++                                }
++                                (None, CbMatch::Multi(cands)) => {
++                                    fo.multi_gene = Some(MultiGeneRecord {
++                                        cb: u32::MAX,
++                                        umi,
++                                        genes: genes.clone(),
++                                        candidates: cands.clone(),
++                                    });
++                                }
++                                (None, _) => {}
+                             }
+                         }
+                         // readInfo: the resolved cell and the raw UMI, whether

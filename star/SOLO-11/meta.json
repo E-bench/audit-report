@@ -1,0 +1,58 @@
+{
+ "id": "SOLO-11",
+ "title": "EM: STAR starts from unique + uniform counts, zeroes shares below 0.01 each round and stops at a change below 0.01; rustar starts from the unique counts and iterates to 1e-6",
+ "area": "STARsolo",
+ "status": "known",
+ "known_ids": [
+  "Y13-3"
+ ],
+ "side_at_fault": "rustar differs from STAR",
+ "parameters": "--soloMultiMappers EM",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c423903",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Solo.out/Gene/raw/UniqueAndMult-EM.mtx` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": [
+   "SOLO-16"
+  ]
+ },
+ "distinct_bug": "SOLO-09",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 5, only rustar 2; `Log.final.out`: % of reads mapped to multiple loci: 100.00% (STAR) vs 50.00% (rustar); ...; `Solo.out/Gene/Features.stats` differs; `Solo.out/Gene/Summary.csv` differs; `Solo.out/Gene/filtered/matrix.mtx` differs; 3 more files",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Solo.out/Gene/raw/UniqueAndMult-EM.mtx` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

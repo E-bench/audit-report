@@ -1,0 +1,19 @@
+[2026-11-18T02:28:36Z INFO  rustar_aligner] rustar-aligner 0.2.0
+[2026-11-18T02:28:36Z INFO  rustar_aligner] 32fbbc1 - linux/x86-64 (baseline) - built 2026-11-14T21:20:29Z
+[2026-11-18T02:28:36Z INFO  rustar_aligner] CPU: AVX2 SSE4.2 POPCNT detected
+[2026-11-18T02:28:36Z INFO  rustar_aligner] Use the x86-64-v3 build for better performance.
+[2026-11-18T02:28:36Z INFO  rustar_aligner] runMode: genomeGenerate
+[2026-11-18T02:28:36Z INFO  rustar_aligner] runThreadN: 1
+[2026-11-18T02:28:36Z INFO  rustar_aligner] genomeDir: out/rustar/idx
+[2026-11-18T02:28:36Z INFO  rustar_aligner] genomeFastaFiles: ["genome.fa"]
+[2026-11-18T02:28:36Z WARN  rustar_aligner] --limitGenomeGenerateRAM 33285996544 accepted but not enforced; rustar manages genome-generation memory independently
+[2026-11-18T02:28:36Z INFO  rustar_aligner] Building genome index (streaming SA + on-the-fly SAindex)...
+[2026-11-18T02:28:36Z INFO  rustar_aligner::index] Loading FASTA files...
+[2026-11-18T02:28:36Z INFO  rustar_aligner::index] Loaded 3 chromosomes, total padded genome size: 786432 bytes
+[2026-11-18T02:28:36Z WARN  rustar_aligner::quant::transcriptome] quantMode TranscriptomeSAM: transcript G1.t1 has inconsistent chromosome/strand across exons — skipping
+[2026-11-18T02:28:36Z INFO  rustar_aligner::index] Transcriptome index built from GTF: 0 transcripts, 0 genes
+[2026-11-18T02:28:36Z INFO  rustar_aligner::index] Extracted 1 annotated junctions from GTF
+
+thread 'main' (2363475) panicked at src/junction/sjdb_insert.rs:234:17:
+index out of bounds: the len is 786432 but the index is 1018548
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

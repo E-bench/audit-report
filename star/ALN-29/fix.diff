@@ -1,0 +1,66 @@
+diff -ruN a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -2016,7 +2016,8 @@
+                         }
+                         let unmapped_m1 = if write_unmapped_fastq {
+                             vec![(
+-                                out_read_name.clone(),
++                                // STAR: name + " <mate>:<readFilter>: " + rest of the header
++                                format!("{out_read_name} 0:N: "),
+                                 read.sequence.clone(),
+                                 read.quality.clone(),
+                             )]
+@@ -2232,7 +2233,8 @@
+                     };
+                     let unmapped_m1 = if write_unmapped_fastq && is_unmapped_se {
+                         vec![(
+-                            out_read_name.clone(),
++                            // STAR: name + " <mate>:<readFilter>: " + rest of the header
++                            format!("{out_read_name} 0:N: "),
+                             read.sequence.clone(),
+                             read.quality.clone(),
+                         )]
+@@ -3645,12 +3647,12 @@
+                         let (um1, um2) = if write_unmapped_fastq {
+                             (
+                                 vec![(
+-                                    fastx_name1.clone(),
++                                    format!("{fastx_name1} 0:N:  00"),
+                                     paired_read.mate1.sequence.clone(),
+                                     paired_read.mate1.quality.clone(),
+                                 )],
+                                 vec![(
+-                                    fastx_name2.clone(),
++                                    format!("{fastx_name2} 1:N:  00"),
+                                     paired_read.mate2.sequence.clone(),
+                                     paired_read.mate2.quality.clone(),
+                                 )],
+@@ -3971,9 +3973,25 @@
+                     let (unmapped_mate1, unmapped_mate2) = if write_unmapped_fastq {
+                         let pair_unmapped = results.is_empty() || has_half_mapped;
+                         if pair_unmapped {
++                            // STAR appends the mapped status of the two mates
++                            // (mateMapped, set from trBest in writeSAM).
++                            let (mm1, mm2) = match results.first() {
++                                Some(PairedAlignmentResult::HalfMapped {
++                                    mate1_is_mapped, ..
++                                }) => (u8::from(*mate1_is_mapped), u8::from(!*mate1_is_mapped)),
++                                _ => (0, 0),
++                            };
+                             (
+-                                vec![(fastx_name1.clone(), m1_seq.clone(), m1_qual.clone())],
+-                                vec![(fastx_name2.clone(), m2_seq.clone(), m2_qual.clone())],
++                                vec![(
++                                    format!("{fastx_name1} 0:N:  {mm1}{mm2}"),
++                                    m1_seq.clone(),
++                                    m1_qual.clone(),
++                                )],
++                                vec![(
++                                    format!("{fastx_name2} 1:N:  {mm1}{mm2}"),
++                                    m2_seq.clone(),
++                                    m2_qual.clone(),
++                                )],
+                             )
+                         } else {
+                             (Vec::new(), Vec::new())

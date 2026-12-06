@@ -1,0 +1,18 @@
+diff -ruN a/src/params/mod.rs b/src/params/mod.rs
+--- a/src/params/mod.rs
++++ b/src/params/mod.rs
+@@ -2249,6 +2249,14 @@
+                 ),
+             ));
+         }
++        // `Parameters.cpp:1178-1182`: the BySJout filter reads the junctions it
++        // collected for SJ.out.tab.
++        if params.out_filter_type == OutFilterType::BySJout && params.out_sj_type == "None" {
++            return Err(command.error(
++                ErrorKind::InvalidValue,
++                "--outFilterType BySJout requires --outSJtype Standard",
++            ));
++        }
+         // Validate --outSJfilterReads.
+         if !matches!(params.out_sj_filter_reads.as_str(), "All" | "Unique") {
+             return Err(command.error(

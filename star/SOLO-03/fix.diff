@@ -1,0 +1,106 @@
+diff -ru a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs	2026-11-14 22:35:09
++++ b/src/solo/count.rs	2026-11-14 22:38:23
+@@ -490,6 +490,11 @@
+     pub dropped_one_exact: u64,
+     /// 1MM_multi reads whose posterior picked no barcode (`noTooManyWLmatches`).
+     pub dropped_posterior: u64,
++    /// With `--soloUMIfiltering MultiGeneUMI[_All]`: each cell's UMIs seen on
++    /// unique-gene reads (STAR's `umiGeneMapCount` keys,
++    /// `SoloFeature_collapseUMIall.cpp:57-60, 79-82`). The multi-gene pass
++    /// skips these UMIs (`:306-307`).
++    pub unique_umis: HashMap<u32, std::collections::HashSet<u64>>,
+ }
+ 
+ /// Stream the per-cell deduplicated counts into a plain temporary MatrixMarket
+@@ -516,6 +521,11 @@
+     let mut cell_stats: Vec<CellStat> = Vec::new();
+     let (unique_reads, dropped_one_exact);
+     let mut dropped_posterior = 0u64;
++    let mut unique_umis: HashMap<u32, std::collections::HashSet<u64>> = HashMap::default();
++    let collect_umis = matches!(
++        filtering,
++        UmiFiltering::MultiGeneUmi | UmiFiltering::MultiGeneUmiAll
++    );
+ 
+     {
+         let mut body = std::io::BufWriter::new(body_tmp.as_file_mut());
+@@ -565,6 +575,8 @@
+         // run it in parallel and emit the pre-formatted bodies sequentially in CB
+         // order. This keeps the matrix byte-identical to the serial version.
+         struct CellOut {
++            cb: u32,
++            umis: Vec<u64>,
+             body: Vec<u8>,
+             stat: Option<CellStat>,
+             genes: Vec<u32>,
+@@ -660,6 +672,12 @@
+                     n_genes,
+                 });
+                 CellOut {
++                    cb,
++                    umis: if collect_umis {
++                        umi_genes.keys().copied().collect()
++                    } else {
++                        Vec::new()
++                    },
+                     body: cbody,
+                     stat,
+                     genes,
+@@ -691,6 +709,9 @@
+             }
+         }
+         for co in cell_outs {
++            if !co.umis.is_empty() {
++                unique_umis.insert(co.cb, co.umis.iter().copied().collect());
++            }
+             body.write_all(&co.body).map_err(|e| Error::io(e, dir))?;
+             nnz += co.genes.len();
+             if let Some(s) = co.stat {
+@@ -716,6 +737,7 @@
+             unique_reads,
+             dropped_one_exact,
+             dropped_posterior,
++            unique_umis,
+         },
+     ))
+ }
+@@ -928,6 +950,7 @@
+ fn build_multi_matrices(
+     raw_body: &tempfile::NamedTempFile,
+     multi_records: &[crate::solo::MultiGeneRecord],
++    unique_umis: &HashMap<u32, std::collections::HashSet<u64>>,
+     methods: &[MultiMethod],
+     dir: &Path,
+     matrix_name: &str,
+@@ -957,12 +980,18 @@
+     // Gather one cell's multi molecules (gene sets, one per deduped UMI).
+     let cell_molecules = |cb: u32, mptr: &mut usize| -> Vec<Vec<u32>> {
+         let mut by_umi: HashMap<u64, std::collections::BTreeSet<u32>> = HashMap::default();
++        // STAR skips a multi-gene UMI that is also among the cell's
++        // unique-gene UMIs when UMI filtering filled `umiGeneMapCount`
++        // (`SoloFeature_collapseUMIall.cpp:306-307, 316-317`).
++        let skip = unique_umis.get(&cb);
+         while *mptr < multi.len() && multi[*mptr].cb == cb {
+             let r = multi[*mptr];
+-            by_umi
+-                .entry(r.umi)
+-                .or_default()
+-                .extend(r.genes.iter().copied());
++            if !skip.is_some_and(|s| s.contains(&r.umi)) {
++                by_umi
++                    .entry(r.umi)
++                    .or_default()
++                    .extend(r.genes.iter().copied());
++            }
+             *mptr += 1;
+         }
+         by_umi
+@@ -1739,6 +1768,7 @@
+             build_multi_matrices(
+                 &body,
+                 &mg,
++                &mstats.unique_umis,
+                 &multi_methods,
+                 &raw_dir,
+                 &matrix_name,

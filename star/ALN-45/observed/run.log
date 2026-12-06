@@ -1,0 +1,18 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	101	*	0	0	*	chr1	52	0	A	I	NH:i:0	HI:i:0	AS:i:98	nM:i:0	uT:A:4
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+1c1
+< N_unmapped	0	0	0
+---
+> N_unmapped	1	1	1
+3c3
+< N_noFeature	1	1	1
+---
+> N_noFeature	0	0	0

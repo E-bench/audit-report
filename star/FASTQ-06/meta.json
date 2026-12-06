@@ -1,0 +1,46 @@
+{
+ "id": "FASTQ-06",
+ "title": "SAM SEQ: STAR prints the read bytes as given, rustar prints A/C/G/T/N",
+ "area": "input file: fastq",
+ "status": "known",
+ "known_ids": [
+  "Y5-4"
+ ],
+ "side_at_fault": "rustar (documented difference)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387672",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+ "fix": [],
+ "fix_check": null,
+ "distinct_bug": "FASTQ-06",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Aligned.out.sam`: only STAR 1, only rustar 1",
+   "differs": true
+  }
+ },
+ "run": "./run.sh"
+}

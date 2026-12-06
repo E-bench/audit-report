@@ -1,0 +1,28 @@
+[2026-11-18T02:28:35Z INFO  rustar_aligner] rustar-aligner 0.2.0
+[2026-11-18T02:28:35Z INFO  rustar_aligner] 32fbbc1 - linux/x86-64 (baseline) - built 2026-11-14T21:20:29Z
+[2026-11-18T02:28:35Z INFO  rustar_aligner] CPU: AVX2 SSE4.2 POPCNT detected
+[2026-11-18T02:28:35Z INFO  rustar_aligner] Use the x86-64-v3 build for better performance.
+[2026-11-18T02:28:35Z INFO  rustar_aligner] runMode: alignReads
+[2026-11-18T02:28:35Z INFO  rustar_aligner] runThreadN: 1
+[2026-11-18T02:28:35Z INFO  rustar_aligner] Starting read alignment...
+[2026-11-18T02:28:35Z INFO  rustar_aligner] Using single-threaded mode
+[2026-11-18T02:28:35Z INFO  rustar_aligner] Loading genome index from out/rustar/idx
+[2026-11-18T02:28:35Z INFO  rustar_aligner::index::io] Loading genome from out/rustar/idx...
+[2026-11-18T02:28:35Z INFO  rustar_aligner::index::io] Genome version is compatible with current STAR
+[2026-11-18T02:28:35Z INFO  rustar_aligner::index::io] Loaded genome: 3 chromosomes, 789996 bytes
+[2026-11-18T02:28:35Z INFO  rustar_aligner::index::io] Loaded suffix array: 57056 entries
+[2026-11-18T02:28:35Z INFO  rustar_aligner::index::io] Loaded SA index: nbases=6, 5460 indices
+[2026-11-18T02:28:35Z INFO  rustar_aligner::index::io] Loaded sjdbInfo.txt: 36 junctions, sjdbOverhang=49
+[2026-11-18T02:28:35Z INFO  rustar_aligner::index::io] Loaded 36 annotated junctions from index sjdbInfo.txt
+[2026-11-18T02:28:35Z INFO  rustar_aligner::index::io] Loading transcriptome index files from out/rustar/idx
+[2026-11-18T02:28:35Z INFO  rustar_aligner::index::io] Transcriptome index ready: 22 transcripts, 13 genes
+[2026-11-18T02:28:35Z INFO  rustar_aligner] Loaded 3 chromosomes, 789996 bases
+[2026-11-18T02:28:35Z INFO  rustar_aligner::params] alignIntronMax=alignMatesGapMax=0, max intron ~= (2^winBinNbits)*winAnchorDistNbins=589824
+[2026-11-18T02:28:35Z INFO  rustar_aligner] Running single-pass alignment
+[2026-11-18T02:28:35Z INFO  rustar_aligner] Writing SAM to out/rustar/Aligned.out.sam
+[2026-11-18T02:28:35Z INFO  rustar_aligner] Reading single-end from raw.fq
+[2026-11-18T02:28:35Z INFO  rustar_aligner] Aligning reads...
+Error: I/O error: invalid name prefix (<unknown>)
+
+Caused by:
+    invalid name prefix

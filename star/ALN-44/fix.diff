@@ -1,0 +1,55 @@
+diff --git a/src/align/read_align.rs b/src/align/read_align.rs
+index 3b1ab9a..7926d44 100644
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -1137,6 +1137,26 @@ pub fn align_paired_read(
+             }
+             if !converted.is_empty() {
+                 pe_overlap_replaced = true;
++                // STAR's peOverlapSEtoPE (ReadAlign_peOverlapMergeMap.cpp:266-305)
++                // re-points trBest at the best converted transcript (the first of
++                // the maxima in window order), whatever the pair pass had found:
++                // also at an equal or lower score. Its score and mismatches go on
++                // the unmapped records.
++                let mut best_conv: Option<&PairedAlignment> = None;
++                for p in &converted {
++                    if best_conv.is_none_or(|b| p.combined_wt_score > b.combined_wt_score) {
++                        best_conv = Some(p);
++                    }
++                }
++                best_tr = best_conv.map(|p| {
++                    (
++                        BestTr {
++                            score: p.combined_wt_score,
++                            n_mm: p.mate1_transcript.n_mismatch + p.mate2_transcript.n_mismatch,
++                        },
++                        0,
++                    )
++                });
+                 joint_pairs = converted;
+             }
+         }
+@@ -1299,20 +1319,9 @@ pub fn align_paired_read(
+         );
+     }
+ 
+-    // `--peOverlapNbasesMin` may have replaced the pairs: fold the final ones into
+-    // trBest too (the best pair is STAR's trBest whenever a pair exists).
+-    for p in joint_pairs.iter().filter(|_| pe_overlap_replaced) {
+-        let score = p.combined_wt_score;
+-        if best_tr.is_none_or(|(b, _)| score > b.score) {
+-            best_tr = Some((
+-                BestTr {
+-                    score,
+-                    n_mm: p.mate1_transcript.n_mismatch + p.mate2_transcript.n_mismatch,
+-                },
+-                0,
+-            ));
+-        }
+-    }
++    // (`--peOverlapNbasesMin`: trBest was re-pointed at the best converted
++    // transcript where the pairs were replaced.)
++    let _ = pe_overlap_replaced;
+     let best_tr = best_tr.map_or_else(BestTr::default, |(b, _)| b);
+ 
+     // No pair in the score range, but single-mate transcripts are: STAR's

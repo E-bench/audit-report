@@ -1,0 +1,119 @@
+diff -ruN a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs
++++ b/src/align/stitch.rs
+@@ -1228,6 +1228,12 @@
+         // extendToEnd=false (local mode); spacer at position 150 naturally stops the extension.
+         // nMatch approximated as score + n_mismatch (exact for seeds-only paths, approx otherwise).
+         let n_match_m1 = (wt.score + wt.n_mismatch as i32).max(0) as usize;
++        // STAR passes alignEndsType.ext[iFrag][1] (the mate's 3' end) to both inner
++        // extensions (stitchAlignToTranscript.cpp:374-375, 390-392).
++        let ends_ext = scorer.align_ends_type.ext;
++        let frag_of = |m: u8| if m >= 2 { 0usize } else { m as usize };
++        let a_to_end = ends_ext[frag_of(last_exon.mate_id)][1];
++        let b_to_end = ends_ext[frag_of(wa.mate_id)][1];
+         let right_ext = extend_alignment(
+             read_seq,
+             last_exon.read_end,
+@@ -1240,8 +1246,11 @@
+             scorer.p_mm_max,
+             index,
+             cluster.is_reverse,
+-            false, // internal stitch extension: alignEndsType applied at finalize
++            a_to_end,
+         );
++        if right_ext.max_score == EXTEND_TO_END_KILL {
++            return None;
++        }
+         if right_ext.extend_len > 0 {
+             let last = new_wt.exons.last_mut().unwrap();
+             last.read_end += right_ext.extend_len;
+@@ -1281,7 +1290,10 @@
+         let extlen = {
+             let raw = (wa.sa_pos as i64) - (first_exon.genome_start as i64)
+                 + (first_exon.read_start as i64);
+-            if raw > 0 {
++            if b_to_end {
++                // forced end: STAR uses DEF_readSeqLengthMax; the spacer stops it
++                10_000
++            } else if raw > 0 {
+                 (raw as usize).min(wa.read_pos)
+             } else {
+                 0
+@@ -1300,8 +1312,11 @@
+             scorer.p_mm_max,
+             index,
+             cluster.is_reverse,
+-            false, // internal stitch extension: alignEndsType applied at finalize
++            b_to_end,
+         );
++        if left_ext.max_score == EXTEND_TO_END_KILL {
++            return None;
++        }
+         if left_ext.extend_len > 0 {
+             let last = new_wt.exons.last_mut().unwrap();
+             last.read_start -= left_ext.extend_len;
+@@ -2603,6 +2618,16 @@
+                 n_mismatch: 0,
+             };
+ 
++            // STAR forces the read ends here, before the score gate and the dedup
++            // (stitchWindowAligns.cpp:44-46, 64-66): ext[imate][iEnd], iEnd 0 = 5'.
++            let ends_ext = scorer.align_ends_type.ext;
++            let str_ = original_is_reverse as usize;
++            let frag_of = |m: u8| if m >= 2 { 0usize } else { m as usize };
++            let m_first = frag_of(wt.exons.first().unwrap().mate_id);
++            let m_last = frag_of(wt.exons.last().unwrap().mate_id);
++            let left_to_end = ends_ext[m_first][(str_ != m_first) as usize];
++            let right_to_end = ends_ext[m_last][(str_ == m_last) as usize];
++
+             let do_left_first = !original_is_reverse;
+             let first_ext = if do_left_first {
+                 // Left extension (5' of forward read)
+@@ -2619,7 +2644,7 @@
+                         scorer.p_mm_max,
+                         index,
+                         cluster.is_reverse,
+-                        false, // internal stitch extension: alignEndsType applied at finalize
++                        left_to_end,
+                     )
+                 } else {
+                     zero_ext.clone()
+@@ -2639,7 +2664,7 @@
+                         scorer.p_mm_max,
+                         index,
+                         cluster.is_reverse,
+-                        false, // internal stitch extension: alignEndsType applied at finalize
++                        right_to_end,
+                     )
+                 } else {
+                     zero_ext.clone()
+@@ -2665,7 +2690,7 @@
+                         scorer.p_mm_max,
+                         index,
+                         cluster.is_reverse,
+-                        false, // internal stitch extension: alignEndsType applied at finalize
++                        right_to_end,
+                     )
+                 } else {
+                     zero_ext
+@@ -2686,12 +2711,19 @@
+                         scorer.p_mm_max,
+                         index,
+                         cluster.is_reverse,
+-                        false, // internal stitch extension: alignEndsType applied at finalize
++                        left_to_end,
+                     )
+                 } else {
+                     zero_ext
+                 }
+             };
++
++            // A forced extension that runs into a chromosome end kills the transcript.
++            if first_ext.max_score == EXTEND_TO_END_KILL
++                || second_ext.max_score == EXTEND_TO_END_KILL
++            {
++                return;
++            }
+ 
+             // Apply the extensions to wt
+             if do_left_first {

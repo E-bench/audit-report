@@ -1,0 +1,50 @@
+diff --git a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs
++++ b/src/solo/count.rs
+@@ -993,8 +1056,15 @@
+     let mut nnz = vec![0usize; methods.len()];
+ 
+     // Gather one cell's multi molecules (gene sets, one per deduped UMI).
++    // STAR keeps, for a UMI seen on several multi-gene reads, only the genes
++    // that every one of these reads has (`geneReadCount == nRumi`,
++    // `SoloFeature_collapseUMIall.cpp:302-341`): the intersection of the
++    // reads' gene sets, which can be empty (the UMI then counts for no gene).
+     let cell_molecules = |cb: u32, mptr: &mut usize| -> Vec<Vec<u32>> {
+-        let mut by_umi: HashMap<u64, std::collections::BTreeSet<u32>> = HashMap::default();
++        // UMI -> (number of reads, gene -> number of reads with that gene),
++        // in UMI order as STAR sorts them.
++        let mut by_umi: std::collections::BTreeMap<u64, (u32, std::collections::BTreeMap<u32, u32>)> =
++            std::collections::BTreeMap::new();
+         // STAR skips a multi-gene UMI that is also among the cell's
+         // unique-gene UMIs when UMI filtering filled `umiGeneMapCount`
+         // (`SoloFeature_collapseUMIall.cpp:306-307, 316-317`).
+@@ -1002,16 +1072,24 @@
+         while *mptr < multi.len() && multi[*mptr].cb == cb {
+             let r = multi[*mptr];
+             if !skip.is_some_and(|s| s.contains(&r.umi)) {
+-                by_umi
+-                    .entry(r.umi)
+-                    .or_default()
+-                    .extend(r.genes.iter().copied());
++                let (n_reads, gene_reads) = by_umi.entry(r.umi).or_default();
++                *n_reads += 1;
++                for &g in &r.genes {
++                    *gene_reads.entry(g).or_insert(0) += 1;
++                }
+             }
+             *mptr += 1;
+         }
+         by_umi
+             .into_values()
+-            .map(|s| s.into_iter().collect())
++            .map(|(n_reads, gene_reads)| {
++                gene_reads
++                    .into_iter()
++                    .filter(|&(_, n)| n == n_reads)
++                    .map(|(g, _)| g)
++                    .collect::<Vec<u32>>()
++            })
++            .filter(|genes| !genes.is_empty())
+             .collect()
+     };
+ 

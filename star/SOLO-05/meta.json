@@ -1,0 +1,57 @@
+{
+ "id": "SOLO-05",
+ "title": "STAR binarySearch2 returns -2 for an unlisted junction whose donor is the last start in SJ.out.tab: counted under matrix row 4294967295; rustar drops it",
+ "area": "STARsolo",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "STAR defect",
+ "parameters": "--soloFeatures SJ",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c446569",
+ "other_bugs_in_input": [
+  "ALN-01",
+  "SOLO-06"
+ ],
+ "difference": "differs: `Solo.out/Gene/Features.stats` differs; `Solo.out/Gene/Summary.csv` differs; `Solo.out/Gene/raw/barcodes.tsv` differs; `Solo.out/Gene/raw/features.tsv` differs; `Solo.out/Gene/raw/matrix.mtx` differs; 3 more files",
+ "fix": [
+  {
+   "file": "fix_star.diff",
+   "side": "STAR",
+   "applies_to": "STAR 2.7.11b"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "SOLO-05",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Solo.out/Gene/Features.stats` differs; `Solo.out/Gene/Summary.csv` differs; `Solo.out/Gene/raw/barcodes.tsv` differs; `Solo.out/Gene/raw/features.tsv` differs; `Solo.out/Gene/raw/matrix.mtx` differs; 3 more files",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Solo.out/SJ/Features.stats` differs; `Solo.out/SJ/Summary.csv` differs; `Solo.out/SJ/raw/matrix.mtx` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Solo.out/SJ/Features.stats` differs; `Solo.out/SJ/Summary.csv` differs; `Solo.out/SJ/raw/matrix.mtx` differs",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

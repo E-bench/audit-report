@@ -1,0 +1,65 @@
+diff -ruN a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs
++++ b/src/align/read_align.rs
+@@ -813,6 +813,17 @@
+         );
+         let mut chim_window: Vec<crate::chimeric::WinTr> = Vec::new();
+         let str_ = u8::from(stitch_is_reverse);
++        if debug_pe {
++            eprintln!("[DBG-PE] window rev={} n_wt={}", stitch_is_reverse, wts.len());
++            for (i, wt) in wts.iter().enumerate() {
++                let ex: Vec<String> = wt
++                    .exons
++                    .iter()
++                    .map(|e| format!("m{}:r{}-{}@g{}", e.mate_id, e.read_start, e.read_end, e.genome_start))
++                    .collect();
++                eprintln!("[DBG-PE]   wt[{}] score={} nmm={} exons={}", i, wt.score, wt.n_mismatch, ex.join(" "));
++            }
++        }
+         for wt in &wts {
+             let split_result =
+                 split_combined_wt(wt, len1, len2, stitch_is_reverse, scorer.align_intron_min);
+@@ -941,6 +952,13 @@
+                         combined_len,
+                     ));
+                 }
++                if debug_pe {
++                    eprintln!(
++                        "[DBG-PE]   pair m1={}:{} m2={}:{} score={} kept={}",
++                        t1.genome_start, t1.cigar_string(), t2.genome_start, t2.cigar_string(),
++                        combined_wt_score, pair.is_some()
++                    );
++                }
+                 if let Some(pair) = pair {
+                     joint_pairs.push(pair);
+                 }
+@@ -1147,6 +1165,9 @@
+         });
+     }
+ 
++    if debug_pe {
++        eprintln!("[DBG-PE] after exact dedup: {} pairs", joint_pairs.len());
++    }
+     // Post-finalization mate2-exon-subset dedup.
+     {
+         use crate::align::transcript::Exon;
+@@ -1213,6 +1234,9 @@
+             .collect();
+     }
+ 
++    if debug_pe {
++        eprintln!("[DBG-PE] after subset dedup: {} pairs", joint_pairs.len());
++    }
+     // Step 2: score-range filter (STAR's multMapSelect).
+     if !joint_pairs.is_empty() {
+         let best_score = joint_pairs
+@@ -1224,6 +1248,9 @@
+         joint_pairs.retain(|pa| pa.combined_wt_score >= score_threshold);
+     }
+ 
++    if debug_pe {
++        eprintln!("[DBG-PE] after score range: {} pairs", joint_pairs.len());
++    }
+     if params.out_multimapper_order == MultimapperOrder::Random {
+         // Under Random, the tied top-score prefix is shuffled with a per-read seed
+         // (deterministic per read, so thread-count invariant).

@@ -1,0 +1,56 @@
+{
+ "id": "SOLO-10",
+ "title": "UniqueAndMult matrices: STAR writes an entry for every gene of a multi-gene UMI, also with value 0; rustar drops values below 1e-9",
+ "area": "STARsolo",
+ "status": "known",
+ "known_ids": [
+  "Y13-2"
+ ],
+ "side_at_fault": "rustar differs from STAR",
+ "parameters": "--soloMultiMappers PropUnique or EM",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c428878",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Solo.out/Gene/raw/UniqueAndMult-PropUnique.mtx` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "SOLO-10",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 5, only rustar 2; `Log.final.out`: % of reads unmapped: too short: 0.00% (STAR) vs 50.00% (rustar); ...; `Solo.out/Gene/Features.stats` differs; `Solo.out/Gene/Summary.csv` differs; `Solo.out/Gene/raw/UniqueAndMult-PropUnique.mtx` differs; 1 more files",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Solo.out/Gene/raw/UniqueAndMult-PropUnique.mtx` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

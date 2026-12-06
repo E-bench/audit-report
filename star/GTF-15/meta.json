@@ -1,0 +1,75 @@
+{
+ "id": "GTF-15",
+ "title": "Exon start outside its chromosome (end inside): junction outside the genome. STAR reads out of bounds (sig11); rustar panics at src/junction/sjdb_insert.rs:234",
+ "area": "input file: gtf",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "both: STAR out-of-bounds reads (SIGSEGV or a silently wrong index), rustar panic",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387696",
+ "other_bugs_in_input": [
+  "GTF-02",
+  "GTF-05",
+  "GTF-08",
+  "GTF-10"
+ ],
+ "difference": "differs: exit: STAR ok, rustar error exit",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [],
+  "removed_by_other_fixes": [
+   "GTF-01",
+   "GTF-02",
+   "GTF-03",
+   "GTF-04",
+   "GTF-05",
+   "GTF-06",
+   "GTF-07",
+   "GTF-08",
+   "GTF-09",
+   "GTF-10",
+   "GTF-11",
+   "GTF-12",
+   "GTF-13",
+   "GTF-14",
+   "GTF-16"
+  ]
+ },
+ "distinct_bug": "GTF-01",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, rustar error exit",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

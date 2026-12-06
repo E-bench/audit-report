@@ -1,0 +1,40 @@
+STAR version=2.7.11b
+STAR compilation time,server,dir=2026-11-14T16:37:56-05:00 node1923.oscar.ccv.brown.edu:/oscar/scratch/zli532/star_rustar_fuzz/build/star_ref
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode genomeGenerate --runThreadN 1 --genomeSAindexNbases 4 --genomeFastaFiles raw.fa --genomeDir out/star/idx --outFileNamePrefix out/star/
+##### Initial USER parameters from Command Line:
+outFileNamePrefix                 out/star/
+###### All USER parameters from Command Line:
+runMode                       genomeGenerate        ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+genomeSAindexNbases           4     ~RE-DEFINED
+genomeFastaFiles              raw.fa        ~RE-DEFINED
+genomeDir                     out/star/idx     ~RE-DEFINED
+outFileNamePrefix             out/star/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           genomeGenerate   
+runThreadN                        1
+genomeDir                         out/star/idx
+genomeFastaFiles                  raw.fa   
+genomeSAindexNbases               4
+outFileNamePrefix                 out/star/
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode genomeGenerate      --runThreadN 1   --genomeDir out/star/idx   --genomeFastaFiles raw.fa      --genomeSAindexNbases 4   --outFileNamePrefix out/star/
+----------------------------------------
+
+Number of fastq files for each mate = 1
+ParametersSolo: --soloCellFilterType CellRanger2.2 filtering parameters:  3000 0.99 10
+Finished loading and checking parameters
+--genomeDir directory exists and will be overwritten: out/star/idx/
+Nov 17 21:28:34 ... starting to generate Genome files
+
+EXITING because of INPUT ERROR: the file format of the genomeFastaFile: raw.fa is not fasta: the first character is '
+' (10), not '>'.
+ Solution: check formatting of the fasta file. Make sure the file is uncompressed (unzipped).
+
+Nov 17 21:28:34 ...... FATAL ERROR, exiting

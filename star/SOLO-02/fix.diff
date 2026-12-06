@@ -1,0 +1,43 @@
+diff -ru a/src/solo/count.rs b/src/solo/count.rs
+--- a/src/solo/count.rs	2026-11-14 22:35:09
++++ b/src/solo/count.rs	2026-11-14 22:38:23
+@@ -156,6 +156,21 @@
+     diff == 1
+ }
+ 
++/// STAR's 1-mismatch test in the 1MM_All graph collapse
++/// (`SoloFeature_collapseUMI_Graph.cpp:28-35, 89-95`): two passes over the
++/// sorted UMIs, the second with the halves swapped (`umiSwapHalves`). A pair is
++/// compared only when its upper `len` bits agree, and passes when the XOR,
++/// shifted right by an even number of trailing zeros, is at most 3. For an even
++/// `len` this is [`hamming1`]. For an odd `len` the halves split a base and the
++/// swapped bases sit at odd bit offsets, so STAR misses a mismatch that flips
++/// both bits of a base in the upper half and accepts some two-base differences;
++/// this reproduces it (DATAPOINTS Y6-2).
++fn graph_1mm(a: u64, b: u64, len: usize) -> bool {
++    let mask_low = (1u64 << len) - 1;
++    let one = |x: u64| x != 0 && x <= mask_low && (x >> ((x.trailing_zeros() / 2) * 2)) <= 3;
++    one(a ^ b) || one(swap_halves(a, len) ^ swap_halves(b, len))
++}
++
+ /// Deduplicate the UMIs observed for one `(cell, gene)` pair into a molecule
+ /// count. `umis` maps each packed UMI to its read multiplicity.
+ #[allow(clippy::implicit_hasher)] // always called with the default hasher
+@@ -228,7 +243,7 @@
+     }
+     for i in 0..n {
+         for j in (i + 1)..n {
+-            if hamming1(keys[i], keys[j], umi_len) {
++            if graph_1mm(keys[i], keys[j], umi_len) {
+                 let ri = find(&mut parent, i);
+                 let rj = find(&mut parent, j);
+                 if ri != rj {
+@@ -314,7 +329,7 @@
+     }
+     for i in 0..n {
+         for j in (i + 1)..n {
+-            if hamming1(keys[i], keys[j], umi_len) {
++            if graph_1mm(keys[i], keys[j], umi_len) {
+                 let (ri, rj) = (find(&mut parent, i), find(&mut parent, j));
+                 if ri != rj {
+                     parent[ri] = rj;

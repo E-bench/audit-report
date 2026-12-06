@@ -1,0 +1,4 @@
+chr1		exon	0	69		-		transcript_id G3.t1
+chr1	s	exon	2	56	.	+	.	gene_id"G3;transcript_id G3.t1
+chr1	f	exon	96	5	.	+	.	gene_id"G3;transcript_id G3.t1
+chr1		exon	6	6		+		gene_id G3;transcript_id "

@@ -1,0 +1,8 @@
+@HD	VN:1.4
+@SQ	SN:chr1	LN:14000
+@SQ	SN:KI270728.1	LN:6000
+@SQ	SN:chrUn_gl000220	LN:3000
+@PG	ID:rustar-aligner	PN:rustar-aligner	VN:0.2.0	CL:/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --quantMode GeneCounts --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+@CO	user command line: /users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --quantMode GeneCounts --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+r0	101	*	0	0	*	chr1	52	0	A	I	NH:i:0	HI:i:0	AS:i:98	nM:i:0	uT:A:4
+r0	153	chr1	52	255	100M	*	0	0	ACTCCTAACAACCAATTTCTGAATAAGACTTAACCAGACAATCCTGCCACCCCACATCCTCTAAGATCAATATCTTGACGACTACGTAGGTACCCTAGAG	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:98	nM:i:0

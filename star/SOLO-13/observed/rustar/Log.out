@@ -1,0 +1,70 @@
+STAR version=0.2.0
+STAR compilation time,server,dir=2026-11-17T21:28:37-05:00 :
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn cdna.fq barcode.fq --soloType CB_UMI_Simple --soloCBwhitelist whitelist.txt --soloMultiMappers Uniform --soloCellFilter None --soloUMIdedup NoDedup --soloUMIfiltering MultiGeneUMI --soloFeatures Gene GeneFull --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+##### Initial USER parameters from Command Line:
+outFileNamePrefix                out/rustar/
+###### All USER parameters from Command Line:
+runMode                       alignReads     ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+outSAMtype                    SAM     ~RE-DEFINED
+readFilesIn                   cdna.fq barcode.fq     ~RE-DEFINED
+soloType                      CB_UMI_Simple     ~RE-DEFINED
+soloCBwhitelist               whitelist.txt     ~RE-DEFINED
+soloMultiMappers              Uniform     ~RE-DEFINED
+soloCellFilter                None     ~RE-DEFINED
+soloUMIdedup                  NoDedup     ~RE-DEFINED
+soloUMIfiltering              MultiGeneUMI     ~RE-DEFINED
+soloFeatures                  Gene GeneFull     ~RE-DEFINED
+genomeDir                     out/rustar/idx     ~RE-DEFINED
+outFileNamePrefix             out/rustar/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           alignReads
+runThreadN                        1
+outSAMtype                        SAM
+readFilesIn                       cdna.fq barcode.fq
+soloType                          CB_UMI_Simple
+soloCBwhitelist                   whitelist.txt
+soloMultiMappers                  Uniform
+soloCellFilter                    None
+soloUMIdedup                      NoDedup
+soloUMIfiltering                  MultiGeneUMI
+soloFeatures                      Gene GeneFull
+genomeDir                         out/rustar/idx
+outFileNamePrefix                 out/rustar/
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn cdna.fq barcode.fq --soloType CB_UMI_Simple --soloCBwhitelist whitelist.txt --soloMultiMappers Uniform --soloCellFilter None --soloUMIdedup NoDedup --soloUMIfiltering MultiGeneUMI --soloFeatures Gene GeneFull --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+----------------------------------------
+
+Number of real (reference) chromosomes= 20
+1	ctg0	60	0
+2	ctg1	90	1024
+3	ctg2	150	2048
+4	ctg3	300	3072
+5	ctg4	450	4096
+6	ctg5	600	5120
+7	ctg6	900	6144
+8	ctg7	60	7168
+9	ctg8	90	8192
+10	ctg9	150	9216
+11	ctg10	300	10240
+12	ctg11	450	11264
+13	ctg12	600	12288
+14	ctg13	900	13312
+15	ctg14	60	14336
+16	ctg15	90	15360
+17	ctg16	150	16384
+18	ctg17	300	17408
+19	ctg18	450	18432
+20	ctg19	600	19456
+Started loading the genome: Tue Nov 17 21:28:37 2026
+
+Finished loading the genome: Tue Nov 17 21:28:37 2026
+
+Nov 17 21:28:37 ..... finished mapping
+ALL DONE!

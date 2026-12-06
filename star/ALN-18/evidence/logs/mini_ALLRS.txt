@@ -1,0 +1,114 @@
+c000091	-chimSegmentMin	c000091 star exit=0 rustar exit=0 | Log.final.out
+c000091	-clip3pNbases	c000091 star exit=0 rustar exit=0 | Log.final.out
+c000093	-chimSegmentMin	c000093 star exit=0 rustar exit=0 | Log.final.out
+c000093	-clip5pNbases	c000093 star exit=0 rustar exit=0 | Log.final.out
+c008070	-alignEndsType	c008070 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c008070	-peOverlapNbasesMin	c008070 star exit=0 rustar exit=0 | Aligned.out.sam
+c008070	-scoreGenomicLengthLog2scale	c008070 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c008073	-alignEndsType	c008073 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c008073	-peOverlapNbasesMin	c008073 star exit=0 rustar exit=0 | Log.final.out
+c008104	-clip3pNbases	c008104 star exit=0 rustar exit=0 | SAME
+c008104	-peOverlapNbasesMin	c008104 star exit=0 rustar exit=0 | Log.final.out
+c008107	-outFilterMatchNmin	c008107 star exit=0 rustar exit=0 | Log.final.out
+c008107	-peOverlapNbasesMin	c008107 star exit=0 rustar exit=0 | Log.final.out
+c008108	-peOverlapNbasesMin	c008108 star exit=0 rustar exit=0 | SAME
+c008108	-seedMapMin	c008108 star exit=0 rustar exit=0 | Log.final.out
+c141974	-outSAMflagOR	c141974 star exit=0 rustar exit=0 | Aligned.out.sam
+c141974	-outSAMtlen	c141974 star exit=0 rustar exit=0 | Aligned.out.sam
+c142020	-outSAMtlen	c142020 star exit=0 rustar exit=0 | Aligned.out.sam
+c142020	-peOverlapNbasesMin	c142020 star exit=0 rustar exit=0 | SAME
+c142020	-readQualityScoreBase	c142020 star exit=0 rustar exit=0 | Aligned.out.sam
+c142041	-outSAMflagOR	c142041 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c142041	-readQualityScoreBase	c142041 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c142046	-outSAMattributes	c142046 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c142046	-outSAMflagAND	c142046 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c142046	-readQualityScoreBase	c142046 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c142047	-outSAMattributes	c142047 star exit=0 rustar exit=0 | Aligned.out.sam
+c142047	-outSAMflagOR	c142047 star exit=0 rustar exit=0 | Aligned.out.sam
+c142047	-readQualityScoreBase	c142047 star exit=0 rustar exit=0 | Aligned.out.sam
+c142114	-outSAMflagOR	c142114 star exit=0 rustar exit=0 | SAME
+c142114	-outSAMprimaryFlag	c142114 star exit=0 rustar exit=0 | SAME
+c142129	-outSAMtlen	c142129 star exit=0 rustar exit=0 | Aligned.out.sam
+c142129	-peOverlapNbasesMin	c142129 star exit=0 rustar exit=0 | SAME
+c142548	-outSAMattributes	c142548 star exit=0 rustar exit=0 | SAME
+c142548	-peOverlapNbasesMin	c142548 star exit=0 rustar exit=0 | Aligned.out.sam
+c149710	-outFilterType	c149710 star exit=0 rustar exit=0 | SAME
+c149710	-outQSconversionAdd	c149710 star exit=0 rustar exit=0 | SAME
+c152800	-outSAMattributes	c152800 star exit=0 rustar exit=0 | Aligned.out.sam
+c152800	-outSAMflagAND	c152800 star exit=0 rustar exit=0 | Aligned.out.sam
+c153881	-outSAMattributes	c153881 star exit=0 rustar exit=0 | Log.final.out
+c153881	-readQualityScoreBase	c153881 star exit=0 rustar exit=0 | Aligned.out.sam Log.final.out
+c161245	-clip3pNbases	c161245 star exit=0 rustar exit=0 | Aligned.out.sam
+c161245	-seedSearchLmax	c161245 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c171303	-alignIntronMax	c171303 star exit=0 rustar exit=0 | Aligned.out.sam
+c171303	-chimSegmentMin	c171303 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c171305	-alignIntronMin	c171305 star exit=0 rustar exit=0 | SAME
+c171305	-chimSegmentMin	c171305 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c171344	-chimSegmentMin	c171344 star exit=0 rustar exit=0 | SAME
+c171344	-clip3pNbases	c171344 star exit=0 rustar exit=0 | SAME
+c171384	-chimSegmentMin	c171384 star exit=0 rustar exit=0 | Log.final.out
+c171384	-outSAMreadID	c171384 star exit=0 rustar exit=0 | Log.final.out
+c174538	-outFilterType	c174538 star exit=0 rustar exit=0 | SAME
+c174538	-outSJtype	c174538 star exit=0 rustar exit=0 | SAME
+c176028	-chimSegmentMin	c176028 star exit=0 rustar exit=0 | SAME
+c176028	-peOverlapNbasesMin	c176028 star exit=0 rustar exit=0 | SAME
+c187892	-outSAMattributes	c187892 star exit=103 rustar exit=1 | SAME
+c187892	-seedPerReadNmax	c187892 star exit=0 rustar exit=0 | SAME
+c187892	-seedSplitMin	c187892 star exit=139 rustar exit=1 | SAME
+c187905	-seedPerReadNmax	c187905 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+c187905	-seedSearchLmax	c187905 star exit=103 rustar exit=1 | SAME
+c187905	-seedSplitMin	c187905 star exit=103 rustar exit=1 | SAME
+c187950	-alignWindowsPerReadNmax	c187950 star exit=0 rustar exit=0 | SAME
+c187950	-clip5pAfterAdapterNbases	c187950 star exit=139 rustar exit=0 | Log.final.out
+c188005	-alignWindowsPerReadNmax	c188005 star exit=0 rustar exit=0 | SAME
+c188005	-clip3pAdapterMMp	c188005 star exit=139 rustar exit=0 | Log.final.out
+c188064	-alignWindowsPerReadNmax	c188064 star exit=0 rustar exit=0 | SAME
+c188064	-clip3pAfterAdapterNbases	c188064 star exit=139 rustar exit=0 | Log.final.out
+c188106	-alignWindowsPerReadNmax	c188106 star exit=0 rustar exit=0 | SAME
+c188106	-clip5pAfterAdapterNbases	c188106 star exit=139 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c188106	-twopassMode	c188106 star exit=0 rustar exit=0 | SAME
+c188111	-clip3pAdapterMMp	c188111 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+c188111	-outSJtype	c188111 star exit=0 rustar exit=0 | SAME
+c188111	-twopassMode	c188111 star exit=0 rustar exit=0 | SAME
+c188113	-clip3pAfterAdapterNbases	c188113 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+c188113	-outSJtype	c188113 star exit=0 rustar exit=0 | SAME
+c188113	-twopassMode	c188113 star exit=0 rustar exit=0 | SAME
+c188114	-clip5pAfterAdapterNbases	c188114 star exit=139 rustar exit=0 | Aligned.out.sam Log.final.out
+c188114	-outSJtype	c188114 star exit=0 rustar exit=0 | SAME
+c188114	-twopassMode	c188114 star exit=0 rustar exit=0 | SAME
+c190294	-outSJtype	c190294 star exit=0 rustar exit=0 | SAME
+c190294	-twopassMode	c190294 star exit=0 rustar exit=0 | SAME
+c190301	-seedSearchLmax	c190301 star exit=0 rustar exit=0 | SAME
+c190301	-seedSplitMin	c190301 star exit=0 rustar exit=0 | SAME
+c192163	-seedPerReadNmax	c192163 star exit=124 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c192163	-seedPerWindowNmax	c192163 star exit=103 rustar exit=1 | Aligned.out.sam
+c192163	-seedSearchLmax	c192163 star exit=103 rustar exit=1 | Aligned.out.sam
+c192163	-seedSearchStartLmax	c192163 star exit=103 rustar exit=1 | Aligned.out.sam
+c192166	-clip3pAdapterMMp	c192166 star exit=124 rustar exit=0 | Aligned.out.sam Log.final.out
+c192166	-seedPerWindowNmax	c192166 star exit=0 rustar exit=0 | SAME
+c192166	-seedSearchLmax	c192166 star exit=0 rustar exit=0 | SAME
+c192166	-seedSearchStartLmax	c192166 star exit=124 rustar exit=0 | Aligned.out.sam Log.final.out
+c192167	-clip3pAfterAdapterNbases	c192167 star exit=124 rustar exit=0 | Aligned.out.sam Log.final.out
+c192167	-seedPerWindowNmax	c192167 star exit=0 rustar exit=0 | SAME
+c192167	-seedSearchLmax	c192167 star exit=0 rustar exit=0 | SAME
+c192211	-seedPerWindowNmax	c192211 star exit=0 rustar exit=0 | Log.final.out
+c192211	-seedSearchStartLmax	c192211 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c225372	-chimSegmentMin	c225372 star exit=0 rustar exit=0 | Log.final.out
+c225372	-outFilterMatchNmin	c225372 star exit=0 rustar exit=0 | SAME
+c324733	-outSAMflagOR	c324733 star exit=0 rustar exit=0 | SAME
+c324733	-outSAMprimaryFlag	c324733 star exit=0 rustar exit=0 | SAME
+c355915	-alignIntronMax	c355915 star exit=0 rustar exit=0 | SAME
+c355915	-chimSegmentMin	c355915 star exit=0 rustar exit=0 | Aligned.out.sam SJ.out.tab Log.final.out
+c355939	-chimSegmentMin	c355939 star exit=0 rustar exit=0 | Log.final.out
+c355939	-clip3pAdapterSeq	c355939 star exit=0 rustar exit=0 | Log.final.out
+c355965	-chimSegmentMin	c355965 star exit=0 rustar exit=0 | Log.final.out
+c355965	-clip5pNbases	c355965 star exit=0 rustar exit=0 | Log.final.out
+c360645	-alignWindowsPerReadNmax	c360645 star exit=103 rustar exit=1 | Aligned.out.sam
+c360645	-seedPerReadNmax	c360645 star exit=139 rustar exit=0 | Log.final.out
+c362616	-outSAMattributes	c362616 star exit=103 rustar exit=1 | SAME
+c362616	-seedPerReadNmax	c362616 star exit=0 rustar exit=0 | SAME
+c365589	-seedPerWindowNmax	c365589 star exit=0 rustar exit=0 | SAME
+c365589	-seedSearchLmax	c365589 star exit=0 rustar exit=0 | SAME
+c365618	-seedPerWindowNmax	c365618 star exit=0 rustar exit=0 | SAME
+c365618	-seedSearchLmax	c365618 star exit=0 rustar exit=0 | SAME
+c365618	-seedSearchStartLmax	c365618 star exit=0 rustar exit=0 | SAME

@@ -1,0 +1,83 @@
+c388668 ref star exit=0 rustar exit=2  noSAM | diff: rustar/Solo.out: No such file or directory  
+c390090 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Rescue.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt Velocyto/Features.stats Velocyto/filtered/ambiguous.mtx Velocyto/filtered/barcodes.tsv Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c391306 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt GeneFull/Features.stats GeneFull/raw/UniqueAndMult-PropUnique.mtx GeneFull/Summary.csv  
+c393540 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c394401 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt SJ/Features.stats SJ/Summary.csv  
+c394432 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt Velocyto/Features.stats Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c398498 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt SJ/Features.stats SJ/Summary.csv  
+c398727 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt SJ/Features.stats SJ/Summary.csv  
+c399698 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt SJ/Features.stats SJ/raw/matrix.mtx SJ/Summary.csv  SJfeatures_diff
+c401581 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt GeneFull/Features.stats GeneFull/raw/UniqueAndMult-PropUnique.mtx GeneFull/Summary.csv  
+c405432 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Uniform.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt Velocyto/filtered/ambiguous.mtx Velocyto/filtered/barcodes.tsv Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c408257 ref star exit=0 rustar exit=0  SAMsame | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt Velocyto/filtered/ambiguous.mtx Velocyto/filtered/barcodes.tsv Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx  
+c408740 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats onlyRUSTAR:/Gene/filtered Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt Velocyto/Features.stats onlyRUSTAR:/Velocyto/filtered Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c409441 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats onlyRUSTAR:/Gene/filtered Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Rescue.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt GeneFull/Features.stats GeneFull/Summary.csv  
+c409841 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats onlyRUSTAR:/Gene/filtered Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Uniform.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt SJ/Features.stats SJ/Summary.csv  
+c414268 ref star exit=0 rustar exit=0  SAMsame | Gene/Features.stats onlySTAR:/Gene/filtered Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Rescue.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt onlySTAR:/Velocyto/filtered  
+c415575 ref star exit=0 rustar exit=0  SAMsame | Gene/Features.stats onlySTAR:/Gene/filtered Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Uniform.mtx Gene/Summary.csv Gene/UMIperCellSorted.txt onlySTAR:/Velocyto/filtered  
+c419462 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv GeneFull/Features.stats GeneFull/filtered/barcodes.tsv GeneFull/filtered/matrix.mtx GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-EM.mtx GeneFull/Summary.csv GeneFull/UMIperCellSorted.txt  
+c419978 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv Velocyto/Features.stats onlyRUSTAR:/Velocyto/filtered Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c420954 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Uniform.mtx Gene/Summary.csv Velocyto/Features.stats Velocyto/filtered/ambiguous.mtx Velocyto/filtered/barcodes.tsv Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c422144 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/Summary.csv onlyRUSTAR:/Velocyto/filtered Velocyto/Summary.csv  
+c423242 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/barcodes.tsv Gene/raw/matrix.mtx Gene/Summary.csv Velocyto/filtered/barcodes.tsv Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx  
+c423740 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv onlySTAR:/Velocyto/filtered Velocyto/Summary.csv  
+c423903 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv Velocyto/Summary.csv  
+c426965 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv  
+c427073 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv  
+c427076 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/filtered/matrix.mtx Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv SJ/Features.stats SJ/Summary.csv  
+c427858 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv  
+c427861 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv GeneFull/Features.stats GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-EM.mtx GeneFull/Summary.csv  
+c427885 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv Velocyto/Features.stats Velocyto/filtered/spliced.mtx Velocyto/raw/spliced.mtx  
+c428015 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv Velocyto/Summary.csv  
+c428121 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-EM.mtx Gene/Summary.csv GeneFull/Features.stats GeneFull/raw/UniqueAndMult-EM.mtx GeneFull/Summary.csv  
+c428878 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv  
+c428882 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv GeneFull/Features.stats GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-PropUnique.mtx GeneFull/Summary.csv  
+c428885 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv Velocyto/Features.stats Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c429003 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv GeneFull/Features.stats GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-PropUnique.mtx GeneFull/Summary.csv  
+c429031 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv Velocyto/Summary.csv  
+c429507 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/UniqueAndMult-PropUnique.mtx Gene/Summary.csv SJ/Summary.csv  
+c429813 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Rescue.mtx Gene/Summary.csv Velocyto/Features.stats Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c429827 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/UniqueAndMult-Rescue.mtx Gene/Summary.csv SJ/Features.stats SJ/Summary.csv  
+c430873 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Uniform.mtx Gene/Summary.csv Velocyto/Features.stats Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c431013 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Uniform.mtx Gene/Summary.csv GeneFull/Features.stats GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-Uniform.mtx GeneFull/Summary.csv  
+c431428 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/raw/matrix.mtx Gene/raw/UniqueAndMult-Uniform.mtx Gene/Summary.csv Velocyto/Features.stats Velocyto/raw/spliced.mtx Velocyto/Summary.csv  
+c434479 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/Summary.csv GeneFull/Features.stats GeneFull/filtered/matrix.mtx GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-EM.mtx GeneFull/Summary.csv  
+c434482 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/Summary.csv GeneFull/Features.stats GeneFull/filtered/matrix.mtx GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-PropUnique.mtx GeneFull/Summary.csv  
+c436797 ref star exit=0 rustar exit=0  SAMdiff | Gene/Features.stats Gene/Summary.csv Velocyto/Features.stats Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx  
+c459075 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-EM.mtx  
+c459131 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-EM.mtx GeneFull/raw/UniqueAndMult-EM.mtx  
+c459198 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-EM.mtx  
+c459231 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-EM.mtx GeneFull/raw/UniqueAndMult-EM.mtx  
+c459248 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-EM.mtx GeneFull/raw/UniqueAndMult-EM.mtx  
+c459255 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-EM.mtx Velocyto/Features.stats Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c459257 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-EM.mtx Velocyto/Features.stats Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx  
+c459326 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-PropUnique.mtx  
+c459339 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-PropUnique.mtx GeneFull/raw/UniqueAndMult-PropUnique.mtx  
+c459348 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-PropUnique.mtx GeneFull/raw/UniqueAndMult-PropUnique.mtx  
+c459443 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-Rescue.mtx  
+c459454 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-Rescue.mtx  
+c459476 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-Rescue.mtx GeneFull/raw/UniqueAndMult-Rescue.mtx  
+c459479 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-Rescue.mtx GeneFull/raw/UniqueAndMult-Rescue.mtx  
+c459482 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-Rescue.mtx Velocyto/Features.stats Velocyto/filtered/ambiguous.mtx Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx  
+c459598 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-Uniform.mtx GeneFull/raw/UniqueAndMult-Uniform.mtx  
+c459612 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-Uniform.mtx GeneFull/raw/UniqueAndMult-Uniform.mtx  
+c459614 ref star exit=0 rustar exit=0  SAMsame | Gene/raw/UniqueAndMult-Uniform.mtx SJ/Features.stats SJ/raw/matrix.mtx SJ/Summary.csv  
+c460268 ref star exit=0 rustar exit=0  SAMdiff | GeneFull/Features.stats GeneFull/filtered/matrix.mtx GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-EM.mtx GeneFull/Summary.csv GeneFull/UMIperCellSorted.txt  
+c462199 ref star exit=0 rustar exit=0  SAMdiff | GeneFull/Features.stats GeneFull/filtered/matrix.mtx GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-PropUnique.mtx GeneFull/Summary.csv  
+c462318 ref star exit=0 rustar exit=0  SAMdiff | GeneFull/Features.stats GeneFull/raw/matrix.mtx GeneFull/raw/UniqueAndMult-PropUnique.mtx GeneFull/Summary.csv  
+c462338 ref star exit=0 rustar exit=0  SAMsame | GeneFull/Features.stats GeneFull/raw/UniqueAndMult-PropUnique.mtx GeneFull/Summary.csv  
+c463386 ref star exit=0 rustar exit=0  SAMsame | GeneFull/raw/UniqueAndMult-EM.mtx  
+c463450 ref star exit=0 rustar exit=0  SAMsame | GeneFull/raw/UniqueAndMult-EM.mtx  
+c463468 ref star exit=0 rustar exit=0  SAMsame | GeneFull/raw/UniqueAndMult-PropUnique.mtx  
+c463515 ref star exit=0 rustar exit=0  SAMsame | GeneFull/raw/UniqueAndMult-PropUnique.mtx  
+c463579 ref star exit=0 rustar exit=0  SAMsame | GeneFull/raw/UniqueAndMult-Rescue.mtx  
+c463625 ref star exit=0 rustar exit=0  SAMsame | GeneFull/raw/UniqueAndMult-Uniform.mtx  
+c463781 ref star exit=0 rustar exit=0  SAMsame | Velocyto/Features.stats Velocyto/filtered/ambiguous.mtx Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c463830 ref star exit=0 rustar exit=0  SAMsame | Velocyto/Features.stats Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx Velocyto/Summary.csv  
+c463872 ref star exit=0 rustar exit=0  SAMsame | Velocyto/Features.stats Velocyto/filtered/ambiguous.mtx Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx  
+c463893 ref star exit=0 rustar exit=0  SAMsame | Velocyto/Features.stats Velocyto/filtered/spliced.mtx Velocyto/raw/spliced.mtx  
+c463897 ref star exit=0 rustar exit=0  SAMsame | Velocyto/Features.stats Velocyto/filtered/unspliced.mtx Velocyto/raw/unspliced.mtx  
+c463945 ref star exit=0 rustar exit=0  SAMsame | Velocyto/Features.stats Velocyto/raw/unspliced.mtx  
+c463946 ref star exit=0 rustar exit=0  SAMsame | Velocyto/Features.stats Velocyto/raw/unspliced.mtx  
+c463950 ref star exit=0 rustar exit=0  SAMsame | Velocyto/filtered/ambiguous.mtx Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx  
+c463951 ref star exit=0 rustar exit=0  SAMsame | Velocyto/filtered/ambiguous.mtx Velocyto/filtered/spliced.mtx Velocyto/filtered/unspliced.mtx Velocyto/raw/ambiguous.mtx Velocyto/raw/spliced.mtx Velocyto/raw/unspliced.mtx  

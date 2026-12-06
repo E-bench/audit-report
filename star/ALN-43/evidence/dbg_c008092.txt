@@ -1,0 +1,1014 @@
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+=== STAR trace
+DBG TOO_MANY_ANCHORS win=1 new r=0 len=7 g=3191 anchor=1 nrep=4
+DBG READ @r0 Lread=216 nP=60 nW=0 nWall=6 mapMarker=999905
+DBG PC 0 r=0 len=9 dir=0 nrep=1 frag=0 sa=42044
+DBG PC 1 r=0 len=8 dir=1 nrep=1 frag=0 sa=51982
+DBG PC 2 r=8 len=7 dir=1 nrep=1 frag=0 sa=6388
+DBG PC 3 r=9 len=7 dir=0 nrep=2 frag=0 sa=41171
+DBG PC 4 r=15 len=10 dir=1 nrep=1 frag=0 sa=6909
+DBG PC 5 r=16 len=10 dir=0 nrep=1 frag=0 sa=20886
+DBG PC 6 r=25 len=57 dir=1 nrep=1 frag=0 sa=578
+DBG PC 7 r=25 len=16 dir=1 nrep=1 frag=0 sa=3087
+DBG PC 8 r=25 len=11 dir=1 nrep=2 frag=0 sa=12580
+DBG PC 9 r=26 len=61 dir=0 nrep=1 frag=0 sa=32966
+DBG PC 10 r=36 len=64 dir=1 nrep=1 frag=0 sa=26946
+DBG PC 11 r=41 len=64 dir=0 nrep=1 frag=0 sa=24378
+DBG PC 12 r=82 len=23 dir=0 nrep=1 frag=0 sa=30357
+DBG PC 13 r=87 len=18 dir=0 nrep=1 frag=0 sa=50021
+DBG PC 14 r=100 len=9 dir=1 nrep=1 frag=0 sa=56776
+DBG PC 15 r=100 len=8 dir=1 nrep=3 frag=0 sa=56187
+DBG PC 16 r=105 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 17 r=108 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 18 r=109 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 19 r=112 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 20 r=115 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 21 r=116 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 22 r=119 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 23 r=122 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 24 r=123 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 25 r=126 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 26 r=129 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 27 r=130 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 28 r=133 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 29 r=136 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 30 r=137 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 31 r=140 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 32 r=143 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 33 r=144 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 34 r=147 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 35 r=150 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 36 r=151 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 37 r=154 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 38 r=157 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 39 r=158 len=6 dir=0 nrep=18 frag=0 sa=0
+DBG PC 40 r=165 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 41 r=167 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG PC 42 r=170 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG PC 43 r=172 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 44 r=174 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG PC 45 r=177 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG PC 46 r=179 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 47 r=181 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG PC 48 r=184 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG PC 49 r=186 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 50 r=188 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG PC 51 r=190 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 52 r=193 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 53 r=195 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG PC 54 r=197 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 55 r=200 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 56 r=202 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG PC 57 r=204 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 58 r=207 len=7 dir=0 nrep=4 frag=1 sa=0
+DBG PC 59 r=209 len=7 dir=1 nrep=4 frag=1 sa=57011
+DBG WIN 0 chr=2 str=0 bins=8-11 nWA=45 WALrec=0
+DBG   WA 0 r=0 len=9 g=526455 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=105 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 2 r=108 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 3 r=109 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 4 r=112 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 5 r=115 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 6 r=116 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 7 r=119 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 8 r=122 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 9 r=123 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 10 r=126 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 11 r=129 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 12 r=130 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 13 r=133 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 14 r=136 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 15 r=137 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 16 r=140 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 17 r=143 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 18 r=144 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 19 r=147 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 20 r=150 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 21 r=151 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 22 r=154 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 23 r=157 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 24 r=158 len=6 g=528400 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 25 r=165 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 26 r=167 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 27 r=170 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 28 r=172 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 29 r=174 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 30 r=177 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 31 r=179 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 32 r=181 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 33 r=184 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 34 r=186 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 35 r=188 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 36 r=190 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 37 r=193 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 38 r=195 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 39 r=197 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 40 r=200 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 41 r=202 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 42 r=204 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 43 r=207 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 44 r=209 len=7 g=528400 nrep=4 anchor=1 frag=1 sjA=-1
+DBG WIN 1 chr=0 str=1 bins=0-3 nWA=50 WALrec=217
+DBG   WA 0 r=2 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 1 r=5 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 2 r=7 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 3 r=9 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 4 r=12 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 5 r=14 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 6 r=16 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 7 r=19 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 8 r=21 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 9 r=23 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 10 r=25 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 11 r=28 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 12 r=30 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 13 r=32 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 14 r=35 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 15 r=37 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 16 r=39 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 17 r=42 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 18 r=44 len=7 g=3191 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 19 r=52 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 20 r=52 len=6 g=3192 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 21 r=52 len=6 g=3346 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 22 r=52 len=6 g=7931 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 23 r=52 len=6 g=8807 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 24 r=55 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 25 r=58 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 26 r=59 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 27 r=62 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 28 r=65 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 29 r=66 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 30 r=69 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 31 r=72 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 32 r=73 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 33 r=76 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 34 r=79 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 35 r=80 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 36 r=83 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 37 r=86 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 38 r=87 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 39 r=90 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 40 r=93 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 41 r=94 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 42 r=97 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 43 r=100 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 44 r=101 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 45 r=104 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 46 r=200 len=7 g=9963 nrep=2 anchor=1 frag=0 sjA=-1
+DBG   WA 47 r=200 len=7 g=4112 nrep=2 anchor=1 frag=0 sjA=-1
+DBG   WA 48 r=201 len=6 g=4956 nrep=1 anchor=1 frag=0 sjA=6
+DBG   WA 49 r=207 len=1 g=5495 nrep=1 anchor=1 frag=0 sjA=6
+DBG WIN 2 chr=0 str=0 bins=0-3 nWA=10 WALrec=0
+DBG   WA 0 r=15 len=10 g=8727 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=25 len=13 g=9842 nrep=1 anchor=1 frag=0 sjA=17
+DBG   WA 2 r=25 len=11 g=9842 nrep=2 anchor=1 frag=0 sjA=-1
+DBG   WA 3 r=36 len=64 g=10543 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   WA 4 r=38 len=49 g=10545 nrep=1 anchor=1 frag=0 sjA=17
+DBG   WA 5 r=100 len=2 g=7047 nrep=1 anchor=1 frag=0 sjA=11
+DBG   WA 6 r=102 len=7 g=7281 nrep=1 anchor=1 frag=0 sjA=11
+DBG   WA 7 r=158 len=6 g=9251 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 8 r=158 len=6 g=579 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 9 r=158 len=6 g=5967 nrep=18 anchor=1 frag=0 sjA=-1
+DBG WIN 3 chr=1 str=0 bins=4-7 nWA=3 WALrec=0
+DBG   WA 0 r=100 len=8 g=269358 nrep=3 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=158 len=6 g=263707 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 2 r=158 len=6 g=268064 nrep=18 anchor=1 frag=0 sjA=-1
+DBG WIN 4 chr=1 str=1 bins=4-7 nWA=44 WALrec=0
+DBG   WA 0 r=0 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 1 r=2 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 2 r=5 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 3 r=7 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 4 r=9 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 5 r=12 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 6 r=14 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 7 r=16 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 8 r=19 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 9 r=21 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 10 r=23 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 11 r=25 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 12 r=28 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 13 r=30 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 14 r=32 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 15 r=35 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 16 r=37 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 17 r=39 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 18 r=42 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 19 r=44 len=7 g=267675 nrep=4 anchor=1 frag=1 sjA=-1
+DBG   WA 20 r=52 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 21 r=52 len=6 g=267676 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 22 r=55 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 23 r=58 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 24 r=59 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 25 r=62 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 26 r=65 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 27 r=66 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 28 r=69 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 29 r=72 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 30 r=73 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 31 r=76 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 32 r=79 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 33 r=80 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 34 r=83 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 35 r=86 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 36 r=87 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 37 r=90 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 38 r=93 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 39 r=94 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 40 r=97 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 41 r=100 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 42 r=101 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 43 r=104 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG WIN 5 chr=2 str=1 bins=8-11 nWA=1 WALrec=0
+DBG   WA 0 r=52 len=6 g=524605 nrep=18 anchor=1 frag=0 sjA=-1
+DBG READ @r0 Lread=164 nP=40 nW=6 nWall=6 mapMarker=0
+DBG PC 0 r=0 len=9 dir=0 nrep=1 frag=0 sa=42044
+DBG PC 1 r=0 len=8 dir=1 nrep=1 frag=0 sa=51982
+DBG PC 2 r=8 len=7 dir=1 nrep=1 frag=0 sa=6388
+DBG PC 3 r=9 len=7 dir=0 nrep=2 frag=0 sa=41171
+DBG PC 4 r=15 len=10 dir=1 nrep=1 frag=0 sa=6909
+DBG PC 5 r=16 len=10 dir=0 nrep=1 frag=0 sa=20886
+DBG PC 6 r=25 len=57 dir=1 nrep=1 frag=0 sa=578
+DBG PC 7 r=25 len=16 dir=1 nrep=1 frag=0 sa=3087
+DBG PC 8 r=25 len=11 dir=1 nrep=2 frag=0 sa=12580
+DBG PC 9 r=26 len=61 dir=0 nrep=1 frag=0 sa=32966
+DBG PC 10 r=36 len=64 dir=1 nrep=1 frag=0 sa=26946
+DBG PC 11 r=41 len=64 dir=0 nrep=1 frag=0 sa=24378
+DBG PC 12 r=82 len=23 dir=0 nrep=1 frag=0 sa=30357
+DBG PC 13 r=87 len=18 dir=0 nrep=1 frag=0 sa=50021
+DBG PC 14 r=100 len=9 dir=1 nrep=1 frag=0 sa=56776
+DBG PC 15 r=100 len=8 dir=1 nrep=3 frag=0 sa=56187
+DBG PC 16 r=105 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 17 r=108 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 18 r=109 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 19 r=112 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 20 r=115 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 21 r=116 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 22 r=119 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 23 r=122 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 24 r=123 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 25 r=126 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 26 r=129 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 27 r=130 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 28 r=133 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 29 r=136 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 30 r=137 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 31 r=140 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 32 r=143 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 33 r=144 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 34 r=147 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 35 r=150 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 36 r=151 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 37 r=154 len=7 dir=0 nrep=4 frag=0 sa=0
+DBG PC 38 r=157 len=7 dir=1 nrep=4 frag=0 sa=57011
+DBG PC 39 r=158 len=6 dir=0 nrep=18 frag=0 sa=0
+DBG WIN 0 chr=2 str=0 bins=8-11 nWA=25 WALrec=0
+DBG   WA 0 r=0 len=9 g=526455 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=105 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 2 r=108 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 3 r=109 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 4 r=112 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 5 r=115 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 6 r=116 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 7 r=119 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 8 r=122 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 9 r=123 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 10 r=126 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 11 r=129 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 12 r=130 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 13 r=133 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 14 r=136 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 15 r=137 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 16 r=140 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 17 r=143 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 18 r=144 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 19 r=147 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 20 r=150 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 21 r=151 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 22 r=154 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 23 r=157 len=7 g=528400 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 24 r=158 len=6 g=528400 nrep=18 anchor=1 frag=0 sjA=-1
+DBG WIN 1 chr=0 str=1 bins=0-3 nWA=31 WALrec=0
+DBG   WA 0 r=0 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=0 len=6 g=3192 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 2 r=0 len=6 g=3346 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 3 r=0 len=6 g=7931 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 4 r=0 len=6 g=8807 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 5 r=3 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 6 r=6 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 7 r=7 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 8 r=10 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 9 r=13 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 10 r=14 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 11 r=17 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 12 r=20 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 13 r=21 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 14 r=24 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 15 r=27 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 16 r=28 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 17 r=31 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 18 r=34 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 19 r=35 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 20 r=38 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 21 r=41 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 22 r=42 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 23 r=45 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 24 r=48 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 25 r=49 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 26 r=52 len=7 g=3191 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 27 r=148 len=7 g=9963 nrep=2 anchor=1 frag=0 sjA=-1
+DBG   WA 28 r=148 len=7 g=4112 nrep=2 anchor=1 frag=0 sjA=-1
+DBG   WA 29 r=149 len=6 g=4956 nrep=1 anchor=1 frag=0 sjA=6
+DBG   WA 30 r=155 len=1 g=5495 nrep=1 anchor=1 frag=0 sjA=6
+DBG WIN 2 chr=0 str=0 bins=0-3 nWA=10 WALrec=0
+DBG   WA 0 r=15 len=10 g=8727 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=25 len=13 g=9842 nrep=1 anchor=1 frag=0 sjA=17
+DBG   WA 2 r=25 len=11 g=9842 nrep=2 anchor=1 frag=0 sjA=-1
+DBG   WA 3 r=36 len=64 g=10543 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   WA 4 r=38 len=49 g=10545 nrep=1 anchor=1 frag=0 sjA=17
+DBG   WA 5 r=100 len=2 g=7047 nrep=1 anchor=1 frag=0 sjA=11
+DBG   WA 6 r=102 len=7 g=7281 nrep=1 anchor=1 frag=0 sjA=11
+DBG   WA 7 r=158 len=6 g=9251 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 8 r=158 len=6 g=579 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 9 r=158 len=6 g=5967 nrep=18 anchor=1 frag=0 sjA=-1
+DBG WIN 3 chr=1 str=0 bins=4-7 nWA=3 WALrec=0
+DBG   WA 0 r=100 len=8 g=269358 nrep=3 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=158 len=6 g=263707 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 2 r=158 len=6 g=268064 nrep=18 anchor=1 frag=0 sjA=-1
+DBG WIN 4 chr=1 str=1 bins=4-7 nWA=24 WALrec=0
+DBG   WA 0 r=0 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=0 len=6 g=267676 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   WA 2 r=3 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 3 r=6 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 4 r=7 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 5 r=10 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 6 r=13 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 7 r=14 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 8 r=17 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 9 r=20 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 10 r=21 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 11 r=24 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 12 r=27 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 13 r=28 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 14 r=31 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 15 r=34 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 16 r=35 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 17 r=38 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 18 r=41 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 19 r=42 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 20 r=45 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 21 r=48 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 22 r=49 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG   WA 23 r=52 len=7 g=267675 nrep=4 anchor=1 frag=0 sjA=-1
+DBG WIN 5 chr=2 str=1 bins=8-11 nWA=1 WALrec=0
+DBG   WA 0 r=0 len=6 g=524605 nrep=18 anchor=1 frag=0 sjA=-1
+DBG   FIN score=8 gLen=9 nMM=0 win0=0 ex=[0,526455,9]0 
+DBG     REC at=0 n=0
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[105,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[108,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[109,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[112,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[115,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[116,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[119,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[122,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[123,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[126,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[129,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[130,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[133,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[136,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[137,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[140,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[143,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[144,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[147,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[150,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[151,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[154,528400,7]0 
+DBG   FIN score=6 gLen=7 nMM=0 win0=8 ex=[157,528400,7]0 
+DBG   FIN score=5 gLen=6 nMM=0 win0=8 ex=[158,528400,6]0 
+DBG WINDONE 0 nWinTr=1
+DBG   FIN score=6 gLen=7 nMM=0 win0=0 ex=[0,3191,7]0 
+DBG     REC at=0 n=0
+DBG   FIN score=5 gLen=6 nMM=0 win0=6 ex=[0,3192,6]0 
+DBG     REC at=1 n=1
+DBG   FIN score=5 gLen=6 nMM=0 win0=6 ex=[0,3346,6]0 
+DBG     REC at=2 n=2
+DBG   FIN score=5 gLen=6 nMM=0 win0=6 ex=[0,7931,6]0 
+DBG     REC at=3 n=3
+DBG   FIN score=5 gLen=6 nMM=0 win0=6 ex=[0,8807,6]0 
+DBG     REC at=4 n=4
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[3,3191,7]0 
+DBG     REC at=1 n=5
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[6,3191,7]0 
+DBG     REC at=2 n=6
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[7,3191,7]0 
+DBG     REC at=3 n=7
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[10,3191,7]0 
+DBG     REC at=4 n=8
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[13,3191,7]0 
+DBG     REC at=5 n=9
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[14,3191,7]0 
+DBG     REC at=6 n=10
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[17,3191,7]0 
+DBG     REC at=7 n=11
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[20,3191,7]0 
+DBG     REC at=8 n=12
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[21,3191,7]0 
+DBG     REC at=9 n=13
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[24,3191,7]0 
+DBG     REC at=10 n=14
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[27,3191,7]0 
+DBG     REC at=11 n=15
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[28,3191,7]0 
+DBG     REC at=12 n=16
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[31,3191,7]0 
+DBG     REC at=13 n=17
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[34,3191,7]0 
+DBG     REC at=14 n=18
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[35,3191,7]0 
+DBG     REC at=15 n=19
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[38,3191,7]0 
+DBG     REC at=16 n=20
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[41,3191,7]0 
+DBG     REC at=17 n=21
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[42,3191,7]0 
+DBG     REC at=18 n=22
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[45,3191,7]0 
+DBG     REC at=19 n=23
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[48,3191,7]0 
+DBG     REC at=20 n=24
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[49,3191,7]0 
+DBG     REC at=21 n=25
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[52,3191,7]0 
+DBG     REC at=22 n=26
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[148,9963,7]0 
+DBG     REC at=23 n=27
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[148,4112,7]0 
+DBG     REC at=24 n=28
+DBG   FIN score=5 gLen=6 nMM=0 win0=6 ex=[149,4956,6]0 
+DBG     REC at=29 n=29
+DBG   FIN score=1 gLen=1 nMM=0 win0=6 ex=[155,5495,1]0 
+DBG WINDONE 1 nWinTr=30
+DBG   FIN score=10 gLen=11 nMM=0 win0=0 ex=[15,8727,11]0 
+DBG     REC at=0 n=0
+DBG   FIN score=13 gLen=16 nMM=1 win0=10 ex=[25,9842,16]0 
+DBG     REC at=0 n=1
+DBG   FIN score=13 gLen=16 nMM=1 win0=13 ex=[25,9842,16]0 
+DBG     REMOVE_OLD 0
+DBG     REC at=0 n=1
+DBG   FIN score=67 gLen=69 nMM=0 win0=13 ex=[36,10543,69]0 
+DBG     REC at=0 n=2
+DBG   FIN score=67 gLen=69 nMM=0 win0=67 ex=[36,10543,69]0 
+DBG     REMOVE_OLD 0
+DBG     REC at=0 n=2
+DBG   FIN score=2 gLen=2 nMM=0 win0=67 ex=[100,7047,2]0 
+DBG   FIN score=7 gLen=8 nMM=0 win0=67 ex=[101,7280,8]0 
+DBG   FIN score=5 gLen=6 nMM=0 win0=67 ex=[158,9251,6]0 
+DBG   FIN score=5 gLen=6 nMM=0 win0=67 ex=[158,579,6]0 
+DBG   FIN score=6 gLen=9 nMM=1 win0=67 ex=[155,5964,9]0 
+DBG WINDONE 2 nWinTr=3
+DBG   FIN score=7 gLen=8 nMM=0 win0=0 ex=[100,269358,8]0 
+DBG     REC at=0 n=0
+DBG   FIN score=5 gLen=6 nMM=0 win0=7 ex=[158,263707,6]0 
+DBG   FIN score=5 gLen=6 nMM=0 win0=7 ex=[158,268064,6]0 
+DBG WINDONE 3 nWinTr=1
+DBG   FIN score=6 gLen=7 nMM=0 win0=0 ex=[0,267675,7]0 
+DBG     REC at=0 n=0
+DBG   FIN score=5 gLen=6 nMM=0 win0=6 ex=[0,267676,6]0 
+DBG     REC at=1 n=1
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[3,267675,7]0 
+DBG     REC at=1 n=2
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[6,267675,7]0 
+DBG     REC at=2 n=3
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[7,267675,7]0 
+DBG     REC at=3 n=4
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[10,267675,7]0 
+DBG     REC at=4 n=5
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[13,267675,7]0 
+DBG     REC at=5 n=6
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[14,267675,7]0 
+DBG     REC at=6 n=7
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[17,267675,7]0 
+DBG     REC at=7 n=8
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[20,267675,7]0 
+DBG     REC at=8 n=9
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[21,267675,7]0 
+DBG     REC at=9 n=10
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[24,267675,7]0 
+DBG     REC at=10 n=11
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[27,267675,7]0 
+DBG     REC at=11 n=12
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[28,267675,7]0 
+DBG     REC at=12 n=13
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[31,267675,7]0 
+DBG     REC at=13 n=14
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[34,267675,7]0 
+DBG     REC at=14 n=15
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[35,267675,7]0 
+DBG     REC at=15 n=16
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[38,267675,7]0 
+DBG     REC at=16 n=17
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[41,267675,7]0 
+DBG     REC at=17 n=18
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[42,267675,7]0 
+DBG     REC at=18 n=19
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[45,267675,7]0 
+DBG     REC at=19 n=20
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[48,267675,7]0 
+DBG     REC at=20 n=21
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[49,267675,7]0 
+DBG     REC at=21 n=22
+DBG   FIN score=6 gLen=7 nMM=0 win0=6 ex=[52,267675,7]0 
+DBG     REC at=22 n=23
+DBG WINDONE 4 nWinTr=24
+DBG   FIN score=5 gLen=6 nMM=0 win0=0 ex=[0,524605,6]0 
+DBG     REC at=0 n=0
+DBG WINDONE 5 nWinTr=1
+DBG MULT 0 chr=0 str=0 g=10543 score=67 gLen=69 nEx=1 primary=1 isBest=1
+DBG FILTER unmapType=1 nW=6 nTr=1 best score=67 nMatch=69 nMM=0 rLength=69 Lread=216 mapMarker=999903
+DBG READ @r1 Lread=201 nP=11 nW=1 nWall=1 mapMarker=0
+DBG PC 0 r=0 len=46 dir=0 nrep=1 frag=0 sa=32049
+DBG PC 1 r=0 len=34 dir=1 nrep=1 frag=0 sa=20216
+DBG PC 2 r=33 len=13 dir=0 nrep=1 frag=0 sa=32782
+DBG PC 3 r=46 len=54 dir=0 nrep=1 frag=0 sa=3051
+DBG PC 4 r=46 len=21 dir=1 nrep=1 frag=0 sa=21979
+DBG PC 5 r=66 len=34 dir=0 nrep=1 frag=0 sa=42580
+DBG PC 6 r=101 len=100 dir=0 nrep=1 frag=1 sa=2438
+DBG PC 7 r=101 len=67 dir=1 nrep=1 frag=1 sa=47764
+DBG PC 8 r=101 len=34 dir=1 nrep=1 frag=1 sa=42168
+DBG PC 9 r=134 len=67 dir=0 nrep=1 frag=1 sa=18545
+DBG PC 10 r=167 len=34 dir=0 nrep=1 frag=1 sa=13576
+DBG WIN 0 chr=0 str=0 bins=0-3 nWA=3 WALrec=0
+DBG   WA 0 r=0 len=46 g=2040 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=46 len=54 g=2089 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   WA 2 r=101 len=100 g=2138 nrep=1 anchor=1 frag=1 sjA=-1
+DBG   FIN score=190 gLen=198 nMM=0 win0=0 ex=[0,2040,46]-1 [46,2089,54]-3 [101,2138,100]0 
+DBG     REC at=0 n=0
+DBG   FIN score=90 gLen=103 nMM=0 win0=190 ex=[0,2040,46]-1 [46,2089,54]0 
+DBG     SUBSET_OF 0
+DBG   FIN score=144 gLen=198 nMM=0 win0=190 ex=[0,2040,46]-3 [101,2138,100]0 
+DBG   FIN score=45 gLen=46 nMM=0 win0=190 ex=[0,2040,46]0 
+DBG   FIN score=152 gLen=149 nMM=0 win0=190 ex=[46,2089,54]-3 [101,2138,100]0 
+DBG   FIN score=53 gLen=54 nMM=0 win0=190 ex=[46,2089,54]0 
+DBG   FIN score=98 gLen=100 nMM=0 win0=190 ex=[101,2138,100]0 
+DBG     SUBSET_OF 0
+DBG WINDONE 0 nWinTr=1
+DBG READ @r1 Lread=195 nP=9 nW=2 nWall=2 mapMarker=0
+DBG PC 0 r=0 len=46 dir=0 nrep=1 frag=0 sa=32049
+DBG PC 1 r=0 len=44 dir=1 nrep=1 frag=0 sa=32138
+DBG PC 2 r=44 len=7 dir=1 nrep=1 frag=0 sa=22100
+DBG PC 3 r=46 len=149 dir=0 nrep=1 frag=0 sa=3051
+DBG PC 4 r=46 len=101 dir=1 nrep=1 frag=0 sa=10939
+DBG PC 5 r=46 len=53 dir=1 nrep=1 frag=0 sa=21134
+DBG PC 6 r=48 len=147 dir=0 nrep=1 frag=0 sa=48683
+DBG PC 7 r=96 len=99 dir=0 nrep=1 frag=0 sa=9817
+DBG PC 8 r=144 len=51 dir=0 nrep=1 frag=0 sa=45854
+DBG WIN 0 chr=0 str=0 bins=0-3 nWA=2 WALrec=0
+DBG   WA 0 r=0 len=46 g=2040 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   WA 1 r=46 len=149 g=2089 nrep=1 anchor=1 frag=0 sjA=-1
+DBG WIN 1 chr=1 str=0 bins=4-7 nWA=1 WALrec=0
+DBG   WA 0 r=44 len=7 g=267460 nrep=1 anchor=1 frag=0 sjA=-1
+DBG   FIN score=185 gLen=198 nMM=0 win0=0 ex=[0,2040,46]-1 [46,2089,149]0 
+DBG     REC at=0 n=0
+DBG   FIN score=45 gLen=46 nMM=0 win0=185 ex=[0,2040,46]0 
+DBG   FIN score=147 gLen=149 nMM=0 win0=185 ex=[46,2089,149]0 
+DBG WINDONE 0 nWinTr=1
+DBG   FIN score=9 gLen=24 nMM=7 win0=0 ex=[35,267451,24]0 
+DBG     REC at=0 n=0
+DBG WINDONE 1 nWinTr=1
+DBG MULT 0 chr=0 str=0 g=2040 score=190 gLen=198 nEx=3 primary=1 isBest=1
+DBG FILTER unmapType=-1 nW=2 nTr=1 best score=190 nMatch=200 nMM=0 rLength=200 Lread=201 mapMarker=0
+=== rustar trace
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=0 advance=9 seed(len=9 sa=42044-42045)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=9 advance=7 seed(len=7 sa=41171-41173)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=16 advance=10 seed(len=10 sa=20886-20887)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=26 advance=61 seed(len=61 sa=32966-32967)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=87 advance=18 seed(len=18 sa=50021-50022)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=105 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=112 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=119 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=126 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=133 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=140 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=147 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=154 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=41 advance=64 seed(len=64 sa=24378-24379)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=105 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=112 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=119 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=126 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=133 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=140 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=147 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=154 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=82 advance=23 seed(len=23 sa=30357-30358)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=105 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=112 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=119 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=126 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=133 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=140 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=147 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=154 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=123 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=130 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=137 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=144 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=151 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=158 advance=6 seed(len=6 sa=0-18)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=0 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=7 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=14 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=21 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=28 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=35 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=42 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=49 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=56 advance=8 seed(len=8 sa=56187-56190)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=64 advance=64 seed(len=64 sa=26946-26947)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=128 advance=11 seed(len=11 sa=12580-12582)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=139 advance=10 seed(len=10 sa=6909-6910)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=149 advance=7 seed(len=7 sa=6388-6389)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=156 advance=8 seed(len=8 sa=51982-51983)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=41 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=48 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=55 advance=9 seed(len=9 sa=56776-56777)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=64 advance=64 seed(len=64 sa=26946-26947)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=128 advance=11 seed(len=11 sa=12580-12582)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=139 advance=10 seed(len=10 sa=6909-6910)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=149 advance=7 seed(len=7 sa=6388-6389)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=156 advance=8 seed(len=8 sa=51982-51983)
+[DEBUG-SEED r0] RC piece=0+164 istart=2 pos=82 advance=57 seed(len=57 sa=578-579)
+[DEBUG-SEED r0] RC piece=0+164 istart=2 pos=139 advance=10 seed(len=10 sa=6909-6910)
+[DEBUG-SEED r0] RC piece=0+164 istart=2 pos=149 advance=7 seed(len=7 sa=6388-6389)
+[DEBUG-SEED r0] RC piece=0+164 istart=2 pos=156 advance=8 seed(len=8 sa=51982-51983)
+[DEBUG-SEED r0] RC piece=0+164 istart=3 pos=123 advance=16 seed(len=16 sa=3087-3088)
+[DEBUG-SEED r0] RC piece=0+164 istart=3 pos=139 advance=10 seed(len=10 sa=6909-6910)
+[DEBUG-SEED r0] RC piece=0+164 istart=3 pos=149 advance=7 seed(len=7 sa=6388-6389)
+[DEBUG-SEED r0] RC piece=0+164 istart=3 pos=156 advance=8 seed(len=8 sa=51982-51983)
+[DEBUG-SEED r0] FWD piece=0+51 istart=0 pos=0 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+51 istart=0 pos=7 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+51 istart=0 pos=14 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+51 istart=0 pos=21 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+51 istart=0 pos=28 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+51 istart=0 pos=35 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+51 istart=0 pos=42 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+51 istart=1 pos=25 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+51 istart=1 pos=32 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+51 istart=1 pos=39 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] RC piece=0+51 istart=0 pos=0 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+51 istart=0 pos=7 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+51 istart=0 pos=14 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+51 istart=0 pos=21 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+51 istart=0 pos=28 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+51 istart=0 pos=35 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+51 istart=0 pos=42 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+51 istart=1 pos=25 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+51 istart=1 pos=32 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+51 istart=1 pos=39 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=0 advance=9 seed(len=9 sa=42044-42045)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=9 advance=7 seed(len=7 sa=41171-41173)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=16 advance=10 seed(len=10 sa=20886-20887)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=26 advance=61 seed(len=61 sa=32966-32967)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=87 advance=18 seed(len=18 sa=50021-50022)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=105 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=112 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=119 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=126 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=133 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=140 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=147 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=0 pos=154 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=41 advance=64 seed(len=64 sa=24378-24379)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=105 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=112 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=119 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=126 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=133 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=140 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=147 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=1 pos=154 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=82 advance=23 seed(len=23 sa=30357-30358)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=105 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=112 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=119 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=126 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=133 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=140 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=147 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=2 pos=154 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=123 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=130 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=137 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=144 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=151 advance=7 seed(len=7 sa=0-4)
+[DEBUG-SEED r0] FWD piece=0+164 istart=3 pos=158 advance=6 seed(len=6 sa=0-18)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=0 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=7 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=14 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=21 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=28 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=35 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=42 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=49 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=56 advance=8 seed(len=8 sa=56187-56190)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=64 advance=64 seed(len=64 sa=26946-26947)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=128 advance=11 seed(len=11 sa=12580-12582)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=139 advance=10 seed(len=10 sa=6909-6910)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=149 advance=7 seed(len=7 sa=6388-6389)
+[DEBUG-SEED r0] RC piece=0+164 istart=0 pos=156 advance=8 seed(len=8 sa=51982-51983)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=41 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=48 advance=7 seed(len=7 sa=57011-57015)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=55 advance=9 seed(len=9 sa=56776-56777)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=64 advance=64 seed(len=64 sa=26946-26947)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=128 advance=11 seed(len=11 sa=12580-12582)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=139 advance=10 seed(len=10 sa=6909-6910)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=149 advance=7 seed(len=7 sa=6388-6389)
+[DEBUG-SEED r0] RC piece=0+164 istart=1 pos=156 advance=8 seed(len=8 sa=51982-51983)
+[DEBUG-SEED r0] RC piece=0+164 istart=2 pos=82 advance=57 seed(len=57 sa=578-579)
+[DEBUG-SEED r0] RC piece=0+164 istart=2 pos=139 advance=10 seed(len=10 sa=6909-6910)
+[DEBUG-SEED r0] RC piece=0+164 istart=2 pos=149 advance=7 seed(len=7 sa=6388-6389)
+[DEBUG-SEED r0] RC piece=0+164 istart=2 pos=156 advance=8 seed(len=8 sa=51982-51983)
+[DEBUG-SEED r0] RC piece=0+164 istart=3 pos=123 advance=16 seed(len=16 sa=3087-3088)
+[DEBUG-SEED r0] RC piece=0+164 istart=3 pos=139 advance=10 seed(len=10 sa=6909-6910)
+[DEBUG-SEED r0] RC piece=0+164 istart=3 pos=149 advance=7 seed(len=7 sa=6388-6389)
+[DEBUG-SEED r0] RC piece=0+164 istart=3 pos=156 advance=8 seed(len=8 sa=51982-51983)
+[DEBUG r0] Seeds: 40 seeds, 130 total SA positions, read_len=164
+  40 seeds total: 21 L→R (sparse), 19 R→L (sparse)
+  seed[0]: read_pos=0, len=9, n_loci=1, search_rc=false, sa=[42044,42045)
+  seed[1]: read_pos=0, len=8, n_loci=1, search_rc=true, sa=[51982,51983)
+  seed[2]: read_pos=8, len=7, n_loci=1, search_rc=true, sa=[6388,6389)
+  seed[3]: read_pos=9, len=7, n_loci=2, search_rc=false, sa=[41171,41173)
+  seed[4]: read_pos=15, len=10, n_loci=1, search_rc=true, sa=[6909,6910)
+  seed[5]: read_pos=16, len=10, n_loci=1, search_rc=false, sa=[20886,20887)
+  seed[6]: read_pos=25, len=57, n_loci=1, search_rc=true, sa=[578,579)
+  seed[7]: read_pos=25, len=16, n_loci=1, search_rc=true, sa=[3087,3088)
+  seed[8]: read_pos=25, len=11, n_loci=2, search_rc=true, sa=[12580,12582)
+  seed[9]: read_pos=26, len=61, n_loci=1, search_rc=false, sa=[32966,32967)
+  seed[10]: read_pos=36, len=64, n_loci=1, search_rc=true, sa=[26946,26947)
+  seed[11]: read_pos=41, len=64, n_loci=1, search_rc=false, sa=[24378,24379)
+  seed[12]: read_pos=82, len=23, n_loci=1, search_rc=false, sa=[30357,30358)
+  seed[13]: read_pos=87, len=18, n_loci=1, search_rc=false, sa=[50021,50022)
+  seed[14]: read_pos=100, len=9, n_loci=1, search_rc=true, sa=[56776,56777)
+  seed[15]: read_pos=100, len=8, n_loci=3, search_rc=true, sa=[56187,56190)
+  seed[16]: read_pos=105, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[17]: read_pos=108, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[18]: read_pos=109, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[19]: read_pos=112, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[20]: read_pos=115, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[21]: read_pos=116, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[22]: read_pos=119, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[23]: read_pos=122, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[24]: read_pos=123, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[25]: read_pos=126, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[26]: read_pos=129, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[27]: read_pos=130, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[28]: read_pos=133, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[29]: read_pos=136, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[30]: read_pos=137, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[31]: read_pos=140, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[32]: read_pos=143, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[33]: read_pos=144, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[34]: read_pos=147, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[35]: read_pos=150, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[36]: read_pos=151, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[37]: read_pos=154, len=7, n_loci=4, search_rc=false, sa=[0,4)
+  seed[38]: read_pos=157, len=7, n_loci=4, search_rc=true, sa=[57011,57015)
+  seed[39]: read_pos=158, len=6, n_loci=18, search_rc=false, sa=[0,18)
+[DEBUG r0] Clusters: 6 clusters
+  cluster[0]: chr=chrM, is_reverse=false, seeds=25, anchor_bin=8
+    wa[0]: read_pos=0, len=9, genome_pos=526455 (chrM:2168), n_rep=1, is_anchor=true
+    wa[1]: read_pos=105, len=7, genome_pos=528400 (chrM:4113), n_rep=4, is_anchor=true
+    wa[2]: read_pos=108, len=7, genome_pos=528400 (chrM:4113), n_rep=4, is_anchor=true
+    wa[3]: read_pos=109, len=7, genome_pos=528400 (chrM:4113), n_rep=4, is_anchor=true
+    wa[4]: read_pos=112, len=7, genome_pos=528400 (chrM:4113), n_rep=4, is_anchor=true
+    wa[5]: read_pos=115, len=7, genome_pos=528400 (chrM:4113), n_rep=4, is_anchor=true
+    ... (19 more WA entries)
+  cluster[1]: chr=chr1, is_reverse=true, seeds=31, anchor_bin=0
+    wa[0]: read_pos=157, len=7, genome_pos=3191 (chr1:3192), n_rep=4, is_anchor=true
+    wa[1]: read_pos=158, len=6, genome_pos=3192 (chr1:3193), n_rep=18, is_anchor=true
+    wa[2]: read_pos=158, len=6, genome_pos=3346 (chr1:3347), n_rep=18, is_anchor=true
+    wa[3]: read_pos=158, len=6, genome_pos=7931 (chr1:7932), n_rep=18, is_anchor=true
+    wa[4]: read_pos=158, len=6, genome_pos=8807 (chr1:8808), n_rep=18, is_anchor=true
+    wa[5]: read_pos=154, len=7, genome_pos=3191 (chr1:3192), n_rep=4, is_anchor=true
+    ... (25 more WA entries)
+  cluster[2]: chr=chr1, is_reverse=false, seeds=10, anchor_bin=0
+    wa[0]: read_pos=15, len=10, genome_pos=8727 (chr1:8728), n_rep=1, is_anchor=true
+    wa[1]: read_pos=25, len=13, genome_pos=9842 (chr1:9843), n_rep=1, is_anchor=true
+    wa[2]: read_pos=25, len=11, genome_pos=9842 (chr1:9843), n_rep=2, is_anchor=true
+    wa[3]: read_pos=36, len=64, genome_pos=10543 (chr1:10544), n_rep=1, is_anchor=true
+    wa[4]: read_pos=38, len=49, genome_pos=10545 (chr1:10546), n_rep=1, is_anchor=true
+    wa[5]: read_pos=100, len=2, genome_pos=7047 (chr1:7048), n_rep=1, is_anchor=true
+    ... (4 more WA entries)
+  cluster[3]: chr=chr2, is_reverse=false, seeds=3, anchor_bin=4
+    wa[0]: read_pos=100, len=8, genome_pos=269358 (chr2:7215), n_rep=3, is_anchor=true
+    wa[1]: read_pos=158, len=6, genome_pos=263707 (chr2:1564), n_rep=18, is_anchor=true
+    wa[2]: read_pos=158, len=6, genome_pos=268064 (chr2:5921), n_rep=18, is_anchor=true
+  cluster[4]: chr=chr2, is_reverse=true, seeds=24, anchor_bin=4
+    wa[0]: read_pos=157, len=7, genome_pos=267675 (chr2:5532), n_rep=4, is_anchor=true
+    wa[1]: read_pos=158, len=6, genome_pos=267676 (chr2:5533), n_rep=18, is_anchor=true
+    wa[2]: read_pos=154, len=7, genome_pos=267675 (chr2:5532), n_rep=4, is_anchor=true
+    wa[3]: read_pos=151, len=7, genome_pos=267675 (chr2:5532), n_rep=4, is_anchor=true
+    wa[4]: read_pos=150, len=7, genome_pos=267675 (chr2:5532), n_rep=4, is_anchor=true
+    wa[5]: read_pos=147, len=7, genome_pos=267675 (chr2:5532), n_rep=4, is_anchor=true
+    ... (18 more WA entries)
+  cluster[5]: chr=chrM, is_reverse=true, seeds=1, anchor_bin=8
+    wa[0]: read_pos=158, len=6, genome_pos=524605 (chrM:318), n_rep=18, is_anchor=true
+[DEBUG-STITCH r0] 25 WA entries (is_reverse=false, stitch_as_fwd=false)
+  wa[0]: read_pos=0, sa_pos=526455, genome_pos=526455, length=9, anchor=true, mate=2
+  wa[1]: read_pos=105, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[2]: read_pos=108, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[3]: read_pos=109, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[4]: read_pos=112, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[5]: read_pos=115, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[6]: read_pos=116, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[7]: read_pos=119, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[8]: read_pos=122, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[9]: read_pos=123, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[10]: read_pos=126, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[11]: read_pos=129, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[12]: read_pos=130, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[13]: read_pos=133, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[14]: read_pos=136, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[15]: read_pos=137, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[16]: read_pos=140, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[17]: read_pos=143, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[18]: read_pos=144, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[19]: read_pos=147, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[20]: read_pos=150, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[21]: read_pos=151, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[22]: read_pos=154, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[23]: read_pos=157, sa_pos=528400, genome_pos=528400, length=7, anchor=true, mate=2
+  wa[24]: read_pos=158, sa_pos=528400, genome_pos=528400, length=6, anchor=true, mate=2
+[DEBUG-STITCH r0] Recursion done: 1 working transcripts, 351 recursions
+[DEBUG r0] Cluster[0]: 1 transcripts from DP
+  transcript[0]: chr=chrM:526455-526464 (+) score=8 mm=0 junctions=0 cigar=9M155S
+[DEBUG-STITCH r0] 31 WA entries (is_reverse=true, stitch_as_fwd=true)
+  wa[0]: read_pos=0, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[1]: read_pos=0, sa_pos=3192, genome_pos=3192, length=6, anchor=true, mate=2
+  wa[2]: read_pos=0, sa_pos=3346, genome_pos=3346, length=6, anchor=true, mate=2
+  wa[3]: read_pos=0, sa_pos=7931, genome_pos=7931, length=6, anchor=true, mate=2
+  wa[4]: read_pos=0, sa_pos=8807, genome_pos=8807, length=6, anchor=true, mate=2
+  wa[5]: read_pos=3, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[6]: read_pos=6, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[7]: read_pos=7, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[8]: read_pos=10, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[9]: read_pos=13, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[10]: read_pos=14, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[11]: read_pos=17, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[12]: read_pos=20, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[13]: read_pos=21, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[14]: read_pos=24, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[15]: read_pos=27, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[16]: read_pos=28, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[17]: read_pos=31, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[18]: read_pos=34, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[19]: read_pos=35, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[20]: read_pos=38, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[21]: read_pos=41, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[22]: read_pos=42, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[23]: read_pos=45, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[24]: read_pos=48, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[25]: read_pos=49, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[26]: read_pos=52, sa_pos=3191, genome_pos=3191, length=7, anchor=true, mate=2
+  wa[27]: read_pos=148, sa_pos=9963, genome_pos=9963, length=7, anchor=true, mate=2
+  wa[28]: read_pos=148, sa_pos=4112, genome_pos=4112, length=7, anchor=true, mate=2
+  wa[29]: read_pos=149, sa_pos=4956, genome_pos=4956, length=6, anchor=true, mate=2
+  ... (1 more)
+[DEBUG-STITCH r0] Recursion done: 30 working transcripts, 530 recursions
+[DEBUG r0] Cluster[1]: 30 transcripts from DP
+  transcript[0]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=7M157S
+  transcript[1]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=3S7M154S
+  transcript[2]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=6S7M151S
+  transcript[3]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=7S7M150S
+  transcript[4]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=10S7M147S
+[DEBUG-STITCH r0] 10 WA entries (is_reverse=false, stitch_as_fwd=false)
+  wa[0]: read_pos=15, sa_pos=8727, genome_pos=8727, length=10, anchor=true, mate=2
+  wa[1]: read_pos=25, sa_pos=9842, genome_pos=9842, length=13, anchor=true, mate=2
+  wa[2]: read_pos=25, sa_pos=9842, genome_pos=9842, length=11, anchor=true, mate=2
+  wa[3]: read_pos=36, sa_pos=10543, genome_pos=10543, length=64, anchor=true, mate=2
+  wa[4]: read_pos=38, sa_pos=10545, genome_pos=10545, length=49, anchor=true, mate=2
+  wa[5]: read_pos=100, sa_pos=7047, genome_pos=7047, length=2, anchor=true, mate=2
+  wa[6]: read_pos=102, sa_pos=7281, genome_pos=7281, length=7, anchor=true, mate=2
+  wa[7]: read_pos=158, sa_pos=9251, genome_pos=9251, length=6, anchor=true, mate=2
+  wa[8]: read_pos=158, sa_pos=579, genome_pos=579, length=6, anchor=true, mate=2
+  wa[9]: read_pos=158, sa_pos=5967, genome_pos=5967, length=6, anchor=true, mate=2
+[DEBUG-STITCH r0] Recursion done: 3 working transcripts, 139 recursions
+[DEBUG r0] Cluster[2]: 3 transcripts from DP
+  transcript[0]: chr=chr1:10543-10612 (+) score=67 mm=0 junctions=0 cigar=36S69M59S
+  transcript[1]: chr=chr1:9842-9858 (+) score=13 mm=1 junctions=0 cigar=25S16M123S
+  transcript[2]: chr=chr1:8727-8738 (+) score=10 mm=0 junctions=0 cigar=15S11M138S
+[DEBUG-STITCH r0] 3 WA entries (is_reverse=false, stitch_as_fwd=false)
+  wa[0]: read_pos=100, sa_pos=269358, genome_pos=269358, length=8, anchor=true, mate=2
+  wa[1]: read_pos=158, sa_pos=263707, genome_pos=263707, length=6, anchor=true, mate=2
+  wa[2]: read_pos=158, sa_pos=268064, genome_pos=268064, length=6, anchor=true, mate=2
+[DEBUG-STITCH r0] Recursion done: 1 working transcripts, 10 recursions
+[DEBUG r0] Cluster[3]: 1 transcripts from DP
+  transcript[0]: chr=chr2:269358-269366 (+) score=7 mm=0 junctions=0 cigar=100S8M56S
+[DEBUG-STITCH r0] 24 WA entries (is_reverse=true, stitch_as_fwd=true)
+  wa[0]: read_pos=0, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[1]: read_pos=0, sa_pos=267676, genome_pos=267676, length=6, anchor=true, mate=2
+  wa[2]: read_pos=3, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[3]: read_pos=6, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[4]: read_pos=7, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[5]: read_pos=10, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[6]: read_pos=13, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[7]: read_pos=14, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[8]: read_pos=17, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[9]: read_pos=20, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[10]: read_pos=21, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[11]: read_pos=24, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[12]: read_pos=27, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[13]: read_pos=28, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[14]: read_pos=31, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[15]: read_pos=34, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[16]: read_pos=35, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[17]: read_pos=38, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[18]: read_pos=41, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[19]: read_pos=42, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[20]: read_pos=45, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[21]: read_pos=48, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[22]: read_pos=49, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+  wa[23]: read_pos=52, sa_pos=267675, genome_pos=267675, length=7, anchor=true, mate=2
+[DEBUG-STITCH r0] Recursion done: 24 working transcripts, 325 recursions
+[DEBUG r0] Cluster[4]: 24 transcripts from DP
+  transcript[0]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=7M157S
+  transcript[1]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=3S7M154S
+  transcript[2]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=6S7M151S
+  transcript[3]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=7S7M150S
+  transcript[4]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=10S7M147S
+[DEBUG-STITCH r0] 1 WA entries (is_reverse=true, stitch_as_fwd=true)
+  wa[0]: read_pos=0, sa_pos=524605, genome_pos=524605, length=6, anchor=true, mate=2
+[DEBUG-STITCH r0] Recursion done: 1 working transcripts, 3 recursions
+[DEBUG r0] Cluster[5]: 1 transcripts from DP
+  transcript[0]: chr=chrM:524605-524611 (-) score=5 mm=0 junctions=0 cigar=6M158S
+[DEBUG r0] mappedFilter on trBest: None
+[DEBUG r0] Final: 60 transcripts, n_for_mapq=60
+  FINAL[0]: chr=chrM:526455-526464 (+) score=8 mm=0 junctions=0 cigar=9M155S
+  FINAL[1]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=7M157S
+  FINAL[2]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=3S7M154S
+  FINAL[3]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=6S7M151S
+  FINAL[4]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=7S7M150S
+  FINAL[5]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=10S7M147S
+  FINAL[6]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=13S7M144S
+  FINAL[7]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=14S7M143S
+  FINAL[8]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=17S7M140S
+  FINAL[9]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=20S7M137S
+  FINAL[10]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=21S7M136S
+  FINAL[11]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=24S7M133S
+  FINAL[12]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=27S7M130S
+  FINAL[13]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=28S7M129S
+  FINAL[14]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=31S7M126S
+  FINAL[15]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=34S7M123S
+  FINAL[16]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=35S7M122S
+  FINAL[17]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=38S7M119S
+  FINAL[18]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=41S7M116S
+  FINAL[19]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=42S7M115S
+  FINAL[20]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=45S7M112S
+  FINAL[21]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=48S7M109S
+  FINAL[22]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=49S7M108S
+  FINAL[23]: chr=chr1:3191-3198 (-) score=6 mm=0 junctions=0 cigar=52S7M105S
+  FINAL[24]: chr=chr1:9963-9970 (-) score=6 mm=0 junctions=0 cigar=148S7M9S
+  FINAL[25]: chr=chr1:4112-4119 (-) score=6 mm=0 junctions=0 cigar=148S7M9S
+  FINAL[26]: chr=chr1:3192-3198 (-) score=5 mm=0 junctions=0 cigar=6M158S
+  FINAL[27]: chr=chr1:3346-3352 (-) score=5 mm=0 junctions=0 cigar=6M158S
+  FINAL[28]: chr=chr1:7931-7937 (-) score=5 mm=0 junctions=0 cigar=6M158S
+  FINAL[29]: chr=chr1:8807-8813 (-) score=5 mm=0 junctions=0 cigar=6M158S
+  FINAL[30]: chr=chr1:4956-4962 (-) score=5 mm=0 junctions=0 cigar=149S6M9S
+  FINAL[31]: chr=chr1:10543-10612 (+) score=67 mm=0 junctions=0 cigar=36S69M59S
+  FINAL[32]: chr=chr1:9842-9858 (+) score=13 mm=1 junctions=0 cigar=25S16M123S
+  FINAL[33]: chr=chr1:8727-8738 (+) score=10 mm=0 junctions=0 cigar=15S11M138S
+  FINAL[34]: chr=chr2:269358-269366 (+) score=7 mm=0 junctions=0 cigar=100S8M56S
+  FINAL[35]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=7M157S
+  FINAL[36]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=3S7M154S
+  FINAL[37]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=6S7M151S
+  FINAL[38]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=7S7M150S
+  FINAL[39]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=10S7M147S
+  FINAL[40]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=13S7M144S
+  FINAL[41]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=14S7M143S
+  FINAL[42]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=17S7M140S
+  FINAL[43]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=20S7M137S
+  FINAL[44]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=21S7M136S
+  FINAL[45]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=24S7M133S
+  FINAL[46]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=27S7M130S
+  FINAL[47]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=28S7M129S
+  FINAL[48]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=31S7M126S
+  FINAL[49]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=34S7M123S
+  FINAL[50]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=35S7M122S
+  FINAL[51]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=38S7M119S
+  FINAL[52]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=41S7M116S
+  FINAL[53]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=42S7M115S
+  FINAL[54]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=45S7M112S
+  FINAL[55]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=48S7M109S
+  FINAL[56]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=49S7M108S
+  FINAL[57]: chr=chr2:267675-267682 (-) score=6 mm=0 junctions=0 cigar=52S7M105S
+  FINAL[58]: chr=chr2:267676-267682 (-) score=5 mm=0 junctions=0 cigar=6M158S
+  FINAL[59]: chr=chrM:524605-524611 (-) score=5 mm=0 junctions=0 cigar=6M158S
+=== SAM STAR
+r1	99	chr1	2041	255	46M3D54M	=	2139	198	GATTTAAGGC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:190	nM:i:0
+r1	147	chr1	2139	255	100M	=	2041	-198	AAGGTGCAAG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:190	nM:i:0
+=== SAM rustar
+r1	99	chr1	2041	255	46M3D54M	=	2139	198	GATTTAAGGC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:190	nM:i:0
+r1	147	chr1	2139	255	100M	=	2041	-198	AAGGTGCAAG..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:190	nM:i:0

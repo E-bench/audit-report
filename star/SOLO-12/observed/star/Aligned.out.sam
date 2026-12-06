@@ -1,0 +1,14 @@
+@HD	VN:1.4
+@SQ	SN:chr1	LN:14000
+@SQ	SN:KI270728.1	LN:6000
+@SQ	SN:chrUn_gl000220	LN:3000
+@PG	ID:STAR	PN:STAR	VN:2.7.11b	CL:/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode alignReads      --runThreadN 1   --genomeDir out/star/idx   --readFilesIn cdna.fq   barcode.fq      --outFileNamePrefix out/star/   --outSAMtype SAM      --soloType CB_UMI_Simple   --soloCBwhitelist whitelist.txt      --soloFeatures Gene   GeneFull      --soloMultiMappers PropUnique   
+@CO	user command line: /users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn cdna.fq barcode.fq --soloType CB_UMI_Simple --soloCBwhitelist whitelist.txt --soloFeatures Gene GeneFull --soloMultiMappers PropUnique --genomeDir out/star/idx --outFileNamePrefix out/star/
+r0	272	KI270728.1	1162	0	5S7M	*	0	0	TGAGTTCTCTTC	IIIIIIIIIIII	NH:i:7	HI:i:1	AS:i:6	nM:i:0
+r0	272	KI270728.1	3829	0	1S11M	*	0	0	TGAGTTCTCTTC	IIIIIIIIIIII	NH:i:7	HI:i:2	AS:i:6	nM:i:2
+r0	256	chr1	8766	0	7M5S	*	0	0	GAAGAGAACTCA	IIIIIIIIIIII	NH:i:7	HI:i:3	AS:i:6	nM:i:0
+r0	256	KI270728.1	1130	0	2S10M	*	0	0	GAAGAGAACTCA	IIIIIIIIIIII	NH:i:7	HI:i:4	AS:i:7	nM:i:1
+r0	16	chr1	2488	0	8M4S	*	0	0	TGAGTTCTCTTC	IIIIIIIIIIII	NH:i:7	HI:i:5	AS:i:7	nM:i:0
+r0	272	chr1	3940	0	7M5S	*	0	0	TGAGTTCTCTTC	IIIIIIIIIIII	NH:i:7	HI:i:6	AS:i:6	nM:i:0
+r0	272	chr1	9939	0	7M5S	*	0	0	TGAGTTCTCTTC	IIIIIIIIIIII	NH:i:7	HI:i:7	AS:i:6	nM:i:0
+r1	0	chr1	1	255	100M	*	0	0	ACCTGACACACAAGGACGTGCGTATTCGCAAAACGTGAGCAATTCCCCCATACTCCTAACAACCAATTTCTGAATAAGACTTAACCAGACAATCCTGCCA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:98	nM:i:0

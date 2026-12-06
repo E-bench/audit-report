@@ -1,0 +1,17 @@
+--- a/source/SoloFeature_cellFiltering.cpp	2026-11-14 22:42:27
++++ b/source/SoloFeature_cellFiltering.cpp	2026-11-14 22:42:27
+@@ -5,9 +5,13 @@
+ void SoloFeature::cellFiltering()
+ {    
+ 
+-    if (pSolo.cellFilter.type[0]=="None" ||  nCB<1) {//no filtering, or no cells to filter
++    if (pSolo.cellFilter.type[0]=="None") {//no filtering
+         return;
+     };
++    if (nCB<1) {//no cells to filter: Summary.csv still prints filteredCells, set it to 0
++        filteredCells.reset(0);
++        return;
++    };
+     
+     switch(featureType) {
+         default:

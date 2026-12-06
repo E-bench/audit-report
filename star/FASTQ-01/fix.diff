@@ -1,0 +1,38 @@
+diff -ruN a/src/io/fastq.rs b/src/io/fastq.rs
+--- a/src/io/fastq.rs	2026-11-14 22:24:03
++++ b/src/io/fastq.rs	2026-11-14 22:24:03
+@@ -208,8 +208,20 @@
+                     })?
+                     .to_string();
+ 
+-                let sequence = record.sequence().iter().map(|&b| encode_base(b)).collect();
++                // STAR `fastqReadOneLine` (ReadAlignChunk_processChunks.cpp:284-296) drops
++                // one trailing byte of the sequence and of the quality line when
++                // `int(char) < 33` (signed char: control bytes, space and bytes >= 0x80).
++                let strip_star = |line: &[u8]| -> usize {
++                    match line.last() {
++                        Some(&b) if (b as i8) < 33 => line.len() - 1,
++                        _ => line.len(),
++                    }
++                };
++                let seq_raw = &record.sequence()[..strip_star(record.sequence())];
++                let qual_raw = &record.quality_scores()[..strip_star(record.quality_scores())];
+ 
++                let sequence = seq_raw.iter().map(|&b| encode_base(b)).collect();
++
+                 let name = match self
+                     .name_separators
+                     .iter()
+@@ -221,10 +233,9 @@
+                 };
+ 
+                 let quality = if self.qual_shift == 0 {
+-                    record.quality_scores().to_vec()
++                    qual_raw.to_vec()
+                 } else {
+-                    record
+-                        .quality_scores()
++                    qual_raw
+                         .iter()
+                         .map(|&b| (b as i32 + self.qual_shift).clamp(33, 126) as u8)
+                         .collect()

@@ -1,0 +1,11 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+3d2
+< r0	161	chrM	951	3	1M4S	=	942	1	AGTCG	IIIII	NH:i:2	HI:i:2	AS:i:11	nM:i:0
+4a4
+> r0	161	chrM	951	3	1M4S	=	942	1	AGTCG	IIIII	NH:i:2	HI:i:2	AS:i:11	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory

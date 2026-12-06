@@ -1,0 +1,25 @@
+diff -ru a/src/io/sam.rs b/src/io/sam.rs
+--- a/src/io/sam.rs	2026-11-14 20:05:42
++++ b/src/io/sam.rs	2026-11-14 20:14:13
+@@ -754,12 +754,19 @@
+             },
+         );
+ 
++        // STAR writes the unmapped mate of a one-mate alignment only with
++        // `--outSAMunmapped Within` (ReadAlign_outputAlignments.cpp:216).
++        let write_unmapped = params.out_sam_unmapped != crate::params::OutSamUnmapped::None;
+         // Order: mate1 first, mate2 second
+         if mate1_is_mapped {
+             records.push(mapped_rec);
+-            records.push(unmapped_rec);
++            if write_unmapped {
++                records.push(unmapped_rec);
++            }
+         } else {
+-            records.push(unmapped_rec);
++            if write_unmapped {
++                records.push(unmapped_rec);
++            }
+             records.push(mapped_rec);
+         }
+ 

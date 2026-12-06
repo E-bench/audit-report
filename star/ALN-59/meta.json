@@ -1,0 +1,54 @@
+{
+ "id": "ALN-59",
+ "title": "Identical alignments found in several windows are removed by a read-level dedup; STAR keeps one per window (NH, MAPQ, multimapper status)",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar differs (STAR output is redundant but well defined)",
+ "parameters": "winBinNbits, alignMatesGapMax (through the window bin size)",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c002747",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Log.final.out`: % of reads mapped to multiple loci: 100.00% (STAR) vs 0.00% (rustar); ...",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-59",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Log.final.out`: % of reads mapped to multiple loci: 100.00% (STAR) vs 0.00% (rustar); ...",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Log.final.out`: % of reads mapped to multiple loci: 100.00% (STAR) vs 0.00% (rustar); ...",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

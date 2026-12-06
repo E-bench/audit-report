@@ -1,0 +1,11 @@
+--- a/source/ReadAlign_mapOneRead.cpp
++++ b/source/ReadAlign_mapOneRead.cpp
+@@ -44,7 +44,7 @@
+ 
+ 
+         // if the good piece is long, then try multiple times to map it
+-        uint Nstart = P.seedSearchStartLmax>0 && seedSearchStartLmax<splitR[1][ip] ? splitR[1][ip]/seedSearchStartLmax+1 : 1;
++        uint Nstart = seedSearchStartLmax>0 && seedSearchStartLmax<splitR[1][ip] ? splitR[1][ip]/seedSearchStartLmax+1 : 1;
+         uint Lstart = splitR[1][ip]/Nstart;  // length of segment to map.
+         bool flagDirMap=true;
+ 

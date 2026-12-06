@@ -1,0 +1,47 @@
+{
+ "id": "ALN-43",
+ "title": "peOverlap: a merged-read alignment inside one mate only is a single-mate alignment in STAR; rustar cannot convert it",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar (missing case)",
+ "parameters": "peOverlapNbasesMin",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c008092",
+ "other_bugs_in_input": [
+  "ALN-38",
+  "ALN-41"
+ ],
+ "difference": "differs: `Log.final.out`: % of reads unmapped: other: 0.00% (STAR) vs 50.00% (rustar); ...",
+ "fix": [],
+ "fix_check": null,
+ "distinct_bug": "ALN-43",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Log.final.out`: % of reads unmapped: other: 0.00% (STAR) vs 50.00% (rustar); ...",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Log.final.out`: Deletion average length: 1.00 (STAR) vs 3.00 (rustar); ...",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Log.final.out`: Deletion average length: 1.00 (STAR) vs 3.00 (rustar); ...",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Log.final.out`: Deletion average length: 1.00 (STAR) vs 3.00 (rustar); ...",
+   "differs": true
+  }
+ },
+ "run": "./run.sh"
+}

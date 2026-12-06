@@ -1,0 +1,56 @@
+{
+ "id": "ALN-44",
+ "title": "peOverlap: after a merge trBest is the best converted transcript also at an equal score; rustar keeps the pair-pass trBest (nM of the unmapped records). Same code as ALN-38 / ALN-39, whose patch compares with >",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar bug",
+ "parameters": "peOverlapNbasesMin (+ clip3pNbases)",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c153921",
+ "other_bugs_in_input": [
+  "ALN-33"
+ ],
+ "difference": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-44",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Aligned.out.sam`: only STAR 2, only rustar 2",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

@@ -1,0 +1,14 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+--- Aligned.out.sam (STAR < > rustar)
+1d0
+< r0	73	ctg19	36	255	65M120N35M	*	0	0	GTATATTGGGAAAGTTTGATTCCCCTGCCGTATAGTGTTCATCGGCTCCGGAGCTTCAGCAGACTCGAAATTGGTATGCCGTTATCGCCTAGCACCCCAG	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:100	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+1d0
+< ctg19	101	220	2	2	1	1	0	35
+--- Chimeric.out.junction (STAR < > rustar)
+0a1
+> ctg19	101	+	ctg19	220	+	2	0	1	r0	36	65M35S	221	65S35M

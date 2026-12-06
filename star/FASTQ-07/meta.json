@@ -1,0 +1,44 @@
+{
+ "id": "FASTQ-07",
+ "title": "Third line of a FASTQ record that does not start with '+': STAR ignores the line, rustar exits",
+ "area": "input file: fastq",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar stricter than STAR (defensible)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387681",
+ "other_bugs_in_input": [],
+ "difference": "differs: exit: STAR ok, ok, rustar ok, error exit",
+ "fix": [],
+ "fix_check": null,
+ "distinct_bug": "FASTQ-07",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  }
+ },
+ "run": "./run.sh"
+}

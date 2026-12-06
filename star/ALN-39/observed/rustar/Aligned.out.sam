@@ -1,0 +1,8 @@
+@HD	VN:1.4
+@SQ	SN:chr1	LN:20000
+@PG	ID:rustar-aligner	PN:rustar-aligner	VN:0.2.0	CL:/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --peOverlapNbasesMin 1 --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+@CO	user command line: /users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --peOverlapNbasesMin 1 --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+r0	99	chr1	7047	3	6S69M	=	7114	69	TTGCGGATGAGAGAACATAAAAACCTTGTGTTACATCTGAGCGTATAACCACCTTATGTGCACCCCCGAGACGCA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:2	HI:i:1	AS:i:69	nM:i:0
+r0	147	chr1	7114	3	2M8S	=	7047	-69	CATCATCCCA	IIIIIIIIII	NH:i:2	HI:i:1	AS:i:69	nM:i:0
+r0	355	chr1	7047	3	6S69M	=	7114	6387	TTGCGGATGAGAGAACATAAAAACCTTGTGTTACATCTGAGCGTATAACCACCTTATGTGCACCCCCGAGACGCA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:2	HI:i:2	AS:i:69	nM:i:0
+r0	403	chr1	7114	3	2M6310N8M	=	7047	-6387	CATCATCCCA	IIIIIIIIII	NH:i:2	HI:i:2	AS:i:69	nM:i:0

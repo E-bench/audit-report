@@ -1,0 +1,360 @@
+diff -ru a/src/align/read_align.rs b/src/align/read_align.rs
+--- a/src/align/read_align.rs	2026-11-14 20:05:42
++++ b/src/align/read_align.rs	2026-11-14 20:17:21
+@@ -773,8 +773,9 @@
+         (params.out_filter_score_min_over_lread * (len1 + len2) as f64) as i32;
+ 
+     let mut joint_pairs: Vec<PairedAlignment> = Vec::new();
+-    let mut single_mate1_transcripts: Vec<Transcript> = Vec::new();
+-    let mut single_mate2_transcripts: Vec<Transcript> = Vec::new();
++    // Single-mate transcripts of both mates in window (discovery) order, with
++    // `true` for mate 1. STAR keeps them in the same `trAll` pool as the pairs.
++    let mut single_mates: Vec<(Transcript, bool)> = Vec::new();
+     // STAR's `trAll` for chimeric detection: per window, the combined-read
+     // transcripts — whole pairs and single mates alike.
+     let mut chim_windows: Vec<Vec<crate::chimeric::WinTr>> = Vec::new();
+@@ -986,7 +987,7 @@
+                                 combined_len,
+                             ));
+                         }
+-                        single_mate1_transcripts.push(t);
++                        single_mates.push((t, true));
+                     }
+                 } else if all_m2 {
+                     let (read_slice, orig_rev) = if stitch_is_reverse {
+@@ -1026,7 +1027,7 @@
+                                 combined_len,
+                             ));
+                         }
+-                        single_mate2_transcripts.push(t);
++                        single_mates.push((t, false));
+                     }
+                 }
+             }
+@@ -1224,6 +1225,18 @@
+         joint_pairs.retain(|pa| pa.combined_wt_score >= score_threshold);
+     }
+ 
++    // STAR's multMapSelect (ReadAlign_multMapSelect.cpp:15-44) takes the score
++    // range over ALL window transcripts, paired and single-mate alike: a
++    // single-mate transcript that beats every pair by more than the range
++    // removes the pairs, and several single-mate transcripts in range are all kept.
++    if let Some(best_single) = single_mates.iter().map(|(t, _)| t.score).max() {
++        let best_pair = joint_pairs.iter().map(|pa| pa.combined_wt_score).max();
++        let pool_best = best_pair.map_or(best_single, |bp| bp.max(best_single));
++        let pool_threshold = pool_best - params.out_filter_multimap_score_range;
++        joint_pairs.retain(|pa| pa.combined_wt_score >= pool_threshold);
++        single_mates.retain(|(t, _)| t.score >= pool_threshold);
++    }
++
+     if params.out_multimapper_order == MultimapperOrder::Random {
+         // Under Random, the tied top-score prefix is shuffled with a per-read seed
+         // (deterministic per read, so thread-count invariant).
+@@ -1275,6 +1288,73 @@
+     }
+     let best_tr = best_tr.map_or_else(BestTr::default, |(b, _)| b);
+ 
++    // No pair in the score range, but single-mate transcripts are: STAR's
++    // multMapSelect + mappedFilter over the single-mate transcripts. (A pool that
++    // holds both pairs and single-mate transcripts in range is still reported as
++    // pairs only.)
++    if joint_pairs.is_empty() && !single_mates.is_empty() {
++        let mut seen = std::collections::HashSet::new();
++        single_mates.retain(|(t, m1)| {
++            seen.insert((
++                *m1,
++                t.chr_idx,
++                t.genome_start,
++                t.genome_end,
++                t.is_reverse,
++                t.cigar_string(),
++            ))
++        });
++        // Output order = window order; primary = trBest (first in the vector).
++        mult_map_order(
++            &mut single_mates,
++            |(t, _)| t.score,
++            |(t, _)| t.genome_end - t.genome_start,
++            |(t, _)| &mut t.output_rank,
++            params.out_sam_mult_nmax >= 0,
++        );
++        // mappedFilter on trBest, with Lread-1 = len1+len2 (ReadAlign_mappedFilter.cpp:8-17).
++        let lread_m1 = (len1 + len2) as f64;
++        let (best, best_is_m1) = (&single_mates[0].0, single_mates[0].1);
++        let best_seq = if best_is_m1 { mate1_seq } else { mate2_seq };
++        let n_match = star_n_match(best, best_seq, &index.genome);
++        let r_length = star_r_length(best);
++        let reason = if best.score < params.out_filter_score_min
++            || best.score < (params.out_filter_score_min_over_lread * lread_m1) as i32
++            || n_match < params.out_filter_match_nmin
++            || n_match < (params.out_filter_match_nmin_over_lread * lread_m1) as u32
++        {
++            Some(UnmappedReason::TooShort)
++        } else if best.n_mismatch > params.out_filter_mismatch_nmax
++            || f64::from(best.n_mismatch) / f64::from(r_length.max(1))
++                > params.out_filter_mismatch_nover_lmax
++        {
++            Some(UnmappedReason::TooManyMismatches)
++        } else {
++            None
++        };
++        if let Some(reason) = reason {
++            return Ok((Vec::new(), pe_chimeric, 0, Some(reason), best_tr));
++        }
++        let n_loci = single_mates.len();
++        if n_loci > params.out_filter_multimap_nmax as usize {
++            return Ok((
++                Vec::new(),
++                pe_chimeric,
++                n_loci,
++                Some(UnmappedReason::TooManyLoci),
++                best_tr,
++            ));
++        }
++        let results = single_mates
++            .into_iter()
++            .map(|(t, m1)| PairedAlignmentResult::HalfMapped {
++                mapped_transcript: t,
++                mate1_is_mapped: m1,
++            })
++            .collect();
++        return Ok((results, pe_chimeric, n_loci, None, best_tr));
++    }
++
+     // Step 4: quality filter (mappedFilter). The best pair is STAR's `trBest`
+     // whenever a pair exists (a single mate cannot clear the combined-length
+     // gates), so a failure here unmaps the read with that reason rather than
+@@ -1313,83 +1393,17 @@
+         return Ok((results, pe_chimeric, pe_mapq_n, None, best_tr));
+     }
+ 
+-    // Half-mapped fallback: report the best-scoring single-mate transcript.
+-    // STAR applies the quality filter to the COMBINED read (Lread-1 = len1+len2), so we
+-    // use the same threshold for each mate here.
+-    let single_mate_threshold = combined_score_threshold.max(params.out_filter_score_min);
+-
+-    let best_m1 = single_mate1_transcripts
+-        .into_iter()
+-        .filter(|t| t.score >= single_mate_threshold)
+-        .max_by_key(|t| t.score);
+-    let best_m2 = single_mate2_transcripts
+-        .into_iter()
+-        .filter(|t| t.score >= single_mate_threshold)
+-        .max_by_key(|t| t.score);
+-
+-    match (best_m1, best_m2) {
+-        (Some(t1), None) => Ok((
+-            vec![PairedAlignmentResult::HalfMapped {
+-                mapped_transcript: t1,
+-                mate1_is_mapped: true,
+-            }],
+-            pe_chimeric,
+-            1,
+-            None,
+-            best_tr,
+-        )),
+-        (None, Some(t2)) => Ok((
+-            vec![PairedAlignmentResult::HalfMapped {
+-                mapped_transcript: t2,
+-                mate1_is_mapped: false,
+-            }],
+-            pe_chimeric,
+-            1,
+-            None,
+-            best_tr,
+-        )),
+-        (Some(t1), Some(t2)) => {
+-            // Both have single-mate alignments but couldn't form a valid pair.
+-            // Report the higher-scoring mate as half-mapped.
+-            if t1.score >= t2.score {
+-                Ok((
+-                    vec![PairedAlignmentResult::HalfMapped {
+-                        mapped_transcript: t1,
+-                        mate1_is_mapped: true,
+-                    }],
+-                    pe_chimeric,
+-                    1,
+-                    None,
+-                    best_tr,
+-                ))
+-            } else {
+-                Ok((
+-                    vec![PairedAlignmentResult::HalfMapped {
+-                        mapped_transcript: t2,
+-                        mate1_is_mapped: false,
+-                    }],
+-                    pe_chimeric,
+-                    1,
+-                    None,
+-                    best_tr,
+-                ))
+-            }
+-        }
+-        // STAR splits this case in two (`ReadAlign_mappedFilter.cpp`): a read
+-        // with no good window at all is `unmappedOther` ("other"), and only a
+-        // read that *had* a window whose best transcript failed the score or
+-        // length thresholds is `unmappedShort` ("too short"). Reporting every
+-        // unmapped pair as too short empties the "other" bucket, which is what
+-        // #48 measured on paired-end data.
+-        (None, None) => {
+-            let reason = if clusters.is_empty() || !any_transcript {
+-                UnmappedReason::Other
+-            } else {
+-                UnmappedReason::TooShort
+-            };
+-            Ok((Vec::new(), pe_chimeric, 0, Some(reason), best_tr))
+-        }
+-    }
++    // No pair and no single-mate transcript in range: the pair is unmapped.
++    // STAR splits this case in two (`ReadAlign_mappedFilter.cpp`): a read
++    // with no good window at all is `unmappedOther` ("other"), and only a
++    // read that *had* a window whose best transcript failed the score or
++    // length thresholds is `unmappedShort` ("too short").
++    let reason = if clusters.is_empty() || !any_transcript {
++        UnmappedReason::Other
++    } else {
++        UnmappedReason::TooShort
++    };
++    Ok((Vec::new(), pe_chimeric, 0, Some(reason), best_tr))
+ }
+ 
+ /// Attempt to pair two per-mate transcripts into a PairedAlignment.
+diff -ru a/src/io/sam.rs b/src/io/sam.rs
+--- a/src/io/sam.rs	2026-11-14 20:05:42
++++ b/src/io/sam.rs	2026-11-14 20:17:21
+@@ -533,6 +533,63 @@
+         Ok(records)
+     }
+ 
++    /// One of several single-mate alignments of a pair (STAR `trMult` of
++    /// single-mate transcripts): `hit_index` is its rank in output order (HI),
++    /// `is_primary` clears/sets the secondary flag. The unmapped mate's record is
++    /// kept for the first alignment only.
++    #[allow(clippy::too_many_arguments)]
++    pub fn build_half_mapped_records_multi(
++        read_name: &str,
++        mate1_seq: &[u8],
++        mate1_qual: &[u8],
++        mate2_seq: &[u8],
++        mate2_qual: &[u8],
++        m1_clip5p: usize,
++        m1_clip3p: usize,
++        m2_clip5p: usize,
++        m2_clip3p: usize,
++        mapped_transcript: &Transcript,
++        mate1_is_mapped: bool,
++        genome: &Genome,
++        params: &Parameters,
++        n_for_mapq: usize,
++        hit_index: usize,
++        is_primary: bool,
++    ) -> Result<Vec<RecordBuf>, Error> {
++        let mut records = Self::build_half_mapped_records(
++            read_name,
++            mate1_seq,
++            mate1_qual,
++            mate2_seq,
++            mate2_qual,
++            m1_clip5p,
++            m1_clip3p,
++            m2_clip5p,
++            m2_clip3p,
++            mapped_transcript,
++            mate1_is_mapped,
++            genome,
++            params,
++            n_for_mapq,
++        )?;
++        if hit_index > 0 {
++            records.retain(|r| !r.flags().is_unmapped());
++        }
++        for rec in &mut records {
++            if rec.flags().is_unmapped() {
++                continue;
++            }
++            if params.out_sam_attributes.contains(SamAttributes::HI) {
++                rec.data_mut().insert(
++                    Tag::HIT_INDEX,
++                    Value::from(params.out_sam_attr_ih_start as i32 + hit_index as i32),
++                );
++            }
++            set_secondary(rec, !is_primary);
++        }
++        Ok(records)
++    }
++
+     /// Build SAM records for a half-mapped pair (one mate mapped, one unmapped).
+     ///
+     /// Returns 2 records: mate1 first, mate2 second (regardless of which is mapped).
+@@ -562,7 +619,8 @@
+     ) -> Result<Vec<RecordBuf>, Error> {
+         let mut records = Vec::with_capacity(2);
+ 
+-        let n_alignments = 1usize;
++        // NH = number of single-mate alignments kept for this pair (STAR nTr).
++        let n_alignments = n_for_mapq.max(1);
+         let effective_n = n_alignments.max(n_for_mapq);
+         let mapq = calculate_mapq(effective_n, params.out_sam_mapq_unique);
+         let attrs = params.out_sam_attributes;
+diff -ru a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs	2026-11-14 20:05:42
++++ b/src/lib.rs	2026-11-14 20:17:21
+@@ -3786,13 +3786,14 @@
+                             unmapped_reason.unwrap_or(crate::stats::UnmappedReason::Other),
+                         );
+                     } else if has_half_mapped {
+-                        // Half-mapped: count as mapped for the mapped mate
+-                        stats.record_alignment(1, max_multimaps);
++                        // Half-mapped: unique or multi-mapped by the number of
++                        // single-mate alignments kept (STAR nTr).
++                        stats.record_alignment(results.len(), max_multimaps);
+                         stats.record_half_mapped();
+                         // Record transcript stats from the mapped mate only
+                         if let Some(PairedAlignmentResult::HalfMapped {
+                             mapped_transcript, ..
+-                        }) = results.first()
++                        }) = results.first().filter(|_| results.len() == 1)
+                         {
+                             stats.record_transcript_stats(mapped_transcript);
+                         }
+@@ -3872,13 +3873,24 @@
+                             }
+                         }
+                     } else if has_half_mapped {
+-                        // Half-mapped pair
+-                        if let Some(PairedAlignmentResult::HalfMapped {
+-                            mapped_transcript,
+-                            mate1_is_mapped,
+-                        }) = results.first()
+-                        {
+-                            let records = SamWriter::build_half_mapped_records(
++                        // Half-mapped pair: every single-mate alignment kept, in
++                        // STAR's output order; `results[0]` is the primary.
++                        let mut order: Vec<usize> = (0..results.len()).collect();
++                        order.sort_by_key(|&i| match &results[i] {
++                            PairedAlignmentResult::HalfMapped {
++                                mapped_transcript, ..
++                            } => mapped_transcript.output_rank,
++                            PairedAlignmentResult::BothMapped(_) => u32::MAX,
++                        });
++                        for (hit_index, &i) in order.iter().enumerate() {
++                            let PairedAlignmentResult::HalfMapped {
++                                mapped_transcript,
++                                mate1_is_mapped,
++                            } = &results[i]
++                            else {
++                                continue;
++                            };
++                            let records = SamWriter::build_half_mapped_records_multi(
+                                 &out_read_name,
+                                 &paired_read.mate1.sequence,
+                                 &paired_read.mate1.quality,
+@@ -3893,6 +3905,8 @@
+                                 &index.genome,
+                                 params,
+                                 n_for_mapq,
++                                hit_index,
++                                i == 0,
+                             )?;
+                             for record in records {
+                                 buffer.push(record);

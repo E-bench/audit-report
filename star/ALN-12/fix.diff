@@ -1,0 +1,26 @@
+diff -ruN a/src/align/stitch.rs b/src/align/stitch.rs
+--- a/src/align/stitch.rs
++++ b/src/align/stitch.rs
+@@ -263,10 +263,6 @@
+                 break;
+             }
+             let read_base = read_seq[read_pos];
+-            // No extension through the inter-mate spacer.
+-            if read_base == PE_SPACER_BASE {
+-                break;
+-            }
+             let genome_pos = if direction > 0 {
+                 genome_start + i as u64
+             } else {
+@@ -295,6 +291,11 @@
+                     max_score: EXTEND_TO_END_KILL,
+                     n_mismatch: n_mm_max + 1,
+                 };
++            }
++            // No extension through the inter-mate spacer. STAR tests the genome
++            // (chromosome end) first and the spacer second (extendAlign.cpp:25-33).
++            if read_base == PE_SPACER_BASE {
++                break;
+             }
+             ext_len = i + 1;
+             // Ns (read or genome) carry no score.

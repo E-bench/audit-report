@@ -1,0 +1,608 @@
+surface	category	class_key	example_cell	left_with_all_patches
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w0 src=genome len=mid inner=overlap ops=-	c008132	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w0 src=genome len=mid ops=TRUNC	c008110	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w0 src=genome len=short ops=-	c008109	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w0 src=genome len=short ops=JUMP,SUB	c008121	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w1 src=genome len=mid inner=overlap ops=-	c008153	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w1 src=genome len=mid ops=JUMP	c008151	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w1 src=genome len=mid ops=TRUNC	c008152	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w1 src=genome len=short inner=overlap ops=-	c008164	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w1 src=genome len=short ops=-	c008139	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w1 src=genome len=short ops=POLYA	c008162	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w3 src=genome len=short ops=-	c008165	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w4 src=genome len=mid inner=overlap ops=-	c008170	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate | w4 src=genome len=short ops=-	c008169	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate,unmapped categories | w2 src=genome len=long inner=overlap ops=DEL,HEADJUNK,JUMP,POLYA	c048344	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | LOG: mismatch rate,unmapped categories | w2 src=tr len=short inner=far ops=POLYA	c048345	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=long inner=near ops=DEL	c053153	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=mid inner=far ops=HEADJUNK,JUMP	c053136	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=mid inner=near ops=HEADJUNK	c053152	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=mid inner=near ops=HEADJUNK,JUMP	c053155	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=mid inner=near ops=HEADJUNK,POLYA	c053135	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=mid inner=near ops=INS,JUMP,TAILJUNK	c053154	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=mid inner=near ops=JUMP,SPLICE	c053137	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=mid inner=near ops=SPLICE	c053157	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=mid inner=overlap ops=DEL	c053158	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=mid inner=overlap ops=INS,JUMP	c053159	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=far ops=HEADJUNK	c053138	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=DEL,HEADJUNK,JUMP,TAILJUNK	c053140	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=DEL,INS,JUMP	c053139	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=DEL,INS,SUB	c053144	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=DEL,INS,TAILJUNK	c053141	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=DEL,POLYA	c053143	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=HEADJUNK	c053160	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=HEADJUNK,JUMP	c053146	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=INS	c053148	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=JUMP	c053145	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=JUMP,POLYA,SPLICE,TAILJUNK	c053166	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=near ops=JUMP,SUB	c053142	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=overlap ops=HEADJUNK	c053167	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=overlap ops=JUMP	c053168	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w0 src=genome len=short inner=overlap ops=JUMP,SPLICE	c053151	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=mid inner=near ops=DEL,JUMP	c053169	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=mid inner=near ops=DEL,SUB	c053170	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=short inner=near ops=DEL,POLYA	c053172	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=short inner=near ops=JUMP	c053171	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=short inner=near ops=JUMP,TAILJUNK	c053182	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=short inner=near ops=POLYA	c053174	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=short inner=near ops=SPLICE_MOTIF	c053173	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=short inner=overlap ops=DEL,N	c053177	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=short inner=overlap ops=HEADJUNK,JUMP	c053176	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=genome len=short inner=overlap ops=POLYA	c053178	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=tr len=short inner=far ops=TAILJUNK	c053181	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w1 src=tr len=short inner=overlap ops=HEADJUNK	c053183	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=long inner=near ops=INS,N	c053184	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=mid inner=near ops=-	c053189	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=mid inner=near ops=DEL	c053185	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=mid inner=near ops=HEADJUNK	c053186	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=mid inner=near ops=HEADJUNK,INS	c053187	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=mid inner=overlap ops=-	c053190	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=mid inner=overlap ops=HEADJUNK,INS	c053191	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=mid inner=overlap ops=HEADJUNK,SPLICE_MOTIF	c053192	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=mid inner=overlap ops=JUMP,SUB	c053193	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=far ops=TAILJUNK	c053194	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=near ops=-	c053197	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=near ops=DEL	c053195	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=near ops=HEADJUNK,TAILJUNK	c053198	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=near ops=JUMP,SUB	c053200	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=near ops=JUMP,TAILJUNK	c053196	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=near ops=JUMP,TRUNC	c053199	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=overlap ops=DEL,N	c053206	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=overlap ops=HEADJUNK	c053203	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=overlap ops=HEADJUNK,JUMP	c053207	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=overlap ops=JUMP	c053208	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=genome len=short inner=overlap ops=JUMP,SUB	c053209	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=tr len=long inner=near ops=DEL	c053215	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=tr len=long inner=overlap ops=DEL,SPLICE	c053216	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=tr len=long inner=overlap ops=JUMP	c053217	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=tr len=mid inner=far ops=TAILJUNK	c053221	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=tr len=mid inner=near ops=DEL,HEADJUNK,SUB,TRUNC	c053222	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=tr len=mid inner=near ops=JUMP	c053223	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=tr len=short inner=far ops=HEADJUNK,SPLICE	c053225	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=tr len=short inner=near ops=HEADJUNK	c053226	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w2 src=tr len=short inner=overlap ops=SPLICE,TRUNC	c053227	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w3 src=genome len=mid inner=near ops=DEL	c053228	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w3 src=genome len=mid inner=near ops=JUMP	c053229	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w3 src=genome len=short inner=near ops=POLYA	c053231	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w3 src=genome len=short inner=near ops=POLYA,TRUNC	c053230	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w3 src=genome len=short inner=near ops=SPLICE	c053232	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w4 src=genome len=mid inner=near ops=DEL,JUMP	c053233	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w4 src=genome len=mid inner=near ops=HEADJUNK	c053235	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w4 src=genome len=short inner=near ops=HEADJUNK	c053240	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w4 src=genome len=short inner=near ops=POLYA	c053236	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w4 src=tr len=mid inner=overlap ops=HEADJUNK	c053238	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): different alignment | w4 src=tr len=short inner=far ops=HEADJUNK	c053239	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by STAR | w3 src=genome len=short inner=near ops=DEL,INS	c059701	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by STAR | w3 src=genome len=short inner=near ops=HEADJUNK	c059733	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=long inner=near ops=POLYA	c076703	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=long inner=overlap ops=POLYA	c076704	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=mid inner=near ops=POLYA	c076708	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=mid inner=near ops=POLYA,SPLICE	c076741	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=mid inner=near ops=TRUNC	c076709	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=mid inner=overlap ops=JUMP,POLYA	c076710	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=mid inner=overlap ops=POLYA	c076711	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=short inner=far ops=JUMP	c076713	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=short inner=near ops=JUMP	c076720	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=short inner=near ops=JUMP,POLYA	c076722	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=short inner=near ops=JUMP,SPLICE	c076714	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=short inner=near ops=POLYA	c076702	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=short inner=near ops=POLYA,SPLICE	c076715	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=short inner=overlap ops=-	c076736	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=genome len=short inner=overlap ops=POLYA	c076734	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=tr len=mid inner=near ops=-	c076739	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=tr len=mid inner=near ops=POLYA	c076738	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=tr len=mid inner=overlap ops=JUMP,POLYA,SPLICE_MOTIF	c076743	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=tr len=short inner=near ops=JUMP,POLYA	c076759	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM (one mate unmapped): mapped only by rustar | w2 src=tr len=short inner=overlap ops=POLYA	c076757	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: mapped only by STAR | w3 src=genome len=mid inner=near ops=HEADJUNK	c059707	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: mapped only by STAR | w3 src=genome len=mid inner=near ops=SUB	c059712	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: mapped only by STAR | w3 src=genome len=mid ops=POLYA,SPLICE	c059693	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: mapped only by STAR | w3 src=tr len=mid inner=near ops=JUMP	c059690	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: mapped only by STAR | w3 src=tr len=mid inner=near ops=SUB	c059731	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: mapped only by rustar | w2 src=genome len=mid inner=near ops=DEL,POLYA,SUB	c076707	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: record order | w0 src=genome len=mid inner=near ops=-	c111554	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: record order | w1 src=genome len=mid inner=near ops=-	c111572	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: record order | w2 src=genome len=mid inner=near ops=-	c111585	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: record order | w3 src=genome len=mid inner=near ops=-	c111553	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: record order | w4 src=genome len=mid inner=near ops=-	c111608	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: same loci, different primary or order | w1 src=tr len=mid inner=near ops=JUMP,TRUNC	c053179	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: same loci, different primary or order | w2 src=tr len=mid inner=near ops=-	c053214	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SAM: same loci, different primary or order | w2 src=tr len=mid ops=-	c053134	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w0 src=genome len=mid inner=far ops=HEADJUNK,JUMP	c158531	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w0 src=genome len=mid inner=near ops=HEADJUNK,JUMP	c158536	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w0 src=genome len=short inner=near ops=DEL,INS,TAILJUNK	c158529	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w0 src=genome len=short inner=near ops=DEL,TAILJUNK	c158528	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w0 src=genome len=short inner=near ops=HEADJUNK,INS,JUMP	c158537	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w1 src=tr len=short inner=far ops=TAILJUNK	c158551	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w1 src=tr len=short inner=overlap ops=HEADJUNK	c158550	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w2 src=genome len=mid inner=overlap ops=HEADJUNK,INS	c158555	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w2 src=genome len=mid inner=overlap ops=HEADJUNK,SPLICE_MOTIF	c158556	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w2 src=genome len=short inner=near ops=HEADJUNK,JUMP,TAILJUNK	c158557	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w2 src=tr len=long inner=overlap ops=DEL,SPLICE	c158552	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w2 src=tr len=long inner=overlap ops=JUMP	c158558	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w2 src=tr len=mid inner=near ops=DEL,JUMP	c158553	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w2 src=tr len=short inner=far ops=HEADJUNK,SPLICE	c158566	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w2 src=tr len=short inner=near ops=SPLICE_MOTIF	c158560	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w2 src=tr len=short inner=overlap ops=HEADJUNK	c158554	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w3 src=tr len=mid inner=near ops=HEADJUNK	c158571	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w3 src=tr len=mid inner=near ops=INS	c158573	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w3 src=tr len=mid inner=near ops=JUMP	c158596	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w4 src=tr len=short inner=far ops=HEADJUNK	c158623	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang | w4 src=tr len=short inner=near ops=HEADJUNK	c158625	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang,only_star | w2 src=genome len=long inner=near ops=SPLICE_MOTIF	c161268	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang,only_star | w2 src=tr len=long inner=near ops=DEL	c161269	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang,only_star | w2 src=tr len=long inner=overlap ops=HEADJUNK,INS,JUMP	c161274	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang,only_star | w3 src=genome,tr len=mid inner=near ops=DEL,HEADJUNK	c161278	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: counts/overhang,only_star | w3 src=tr len=mid inner=near ops=HEADJUNK,POLYA	c161277	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: only_star | w0 src=genome len=mid inner=near ops=HEADJUNK	c163103	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: only_star | w3 src=genome len=mid inner=near ops=HEADJUNK	c163143	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: only_star | w3 src=tr len=long inner=near ops=HEADJUNK	c163128	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: only_star | w3 src=tr len=mid inner=far ops=HEADJUNK	c163140	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: only_star | w3 src=tr len=mid inner=near ops=HEADJUNK	c163109	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: only_star | w3 src=tr len=mid inner=near ops=JUMP,TRUNC	c163132	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [] | SJ: only_star | w3 src=tr len=mid inner=near ops=SUB	c163118	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType chimSegmentMin outSAMmultNmax] | LOG: chimeric counts,lengths and rates,mismatch rate,unique/multi counts | w1 src=genome len=mid inner=near ops=JUMP,POLYA,SPLICE	c000030	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType chimSegmentMin outSAMmultNmax] | LOG: chimeric counts,lengths and rates,mismatch rate,unique/multi counts,unmapped categories | w1 src=genome,tr len=long,mid inner=overlap ops=JUMP,SUB	c000031	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outFilterMultimapScoreRange] | SAM: same loci, different primary or order | w4 src=tr len=mid inner=near ops=-	c142613	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outReadsUnmapped] | unmapped1:only_star | w2 src=tr len=short inner=far ops=HEADJUNK,INS	c217288	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outReadsUnmapped] | unmapped2:only_star | w2 src=tr len=short inner=far ops=HEADJUNK,INS	c225277	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMflagOR] | SAM (one mate unmapped): same alignment, tagAS,tagHI | w4 src=tr len=mid inner=overlap ops=JUMP	c156470	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmode outSAMunmapped winBinNbits] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM | w3 src=tr len=mid inner=far ops=DEL,JUMP,TRUNC	c153308	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmode outSAMunmapped winBinNbits] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w3 src=tr len=mid inner=near ops=INS	c153396	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmode outSAMunmapped winBinNbits] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w3 src=tr len=long inner=overlap ops=-	c153431	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmode outSAMunmapped winBinNbits] | SAM (one mate unmapped): same alignment, QUAL,tagnM | w3 src=genome len=short inner=overlap ops=POLYA	c153918	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS | w3 src=genome len=long inner=near ops=HEADJUNK	c153051	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w3 src=genome len=long inner=near ops=INS,POLYA	c153395	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w1 src=genome len=mid inner=near ops=JUMP	c153430	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmultNmax readQualityScoreBase seedSplitMin] | SAM: same alignment, QUAL,tagAS,tagNH | w2 src=tr len=mid inner=far ops=HEADJUNK	c153270	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmultNmax readQualityScoreBase] | SAM: same alignment, MAPQ,QUAL,tagAS,tagNH | w1 src=genome len=mid inner=near ops=POLYA,SPLICE	c142553	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmultNmax] | LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts | w1 src=tr len=mid inner=near ops=POLYA	c000838	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmultNmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w1 src=genome len=mid inner=near ops=POLYA	c002696	LOG: mismatch rate
+align	align: other output difference	align/PE [alignEndsType outSAMmultNmax] | LOG: mismatch rate,splice counts,unique/multi counts,unmapped categories | w1 src=genome len=mid inner=near,overlap ops=DEL,JUMP,POLYA,SPLICE	c047860	LOG: unique/multi counts,unmapped categories
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmultNmax] | SAM: same alignment, MAPQ,tagAS,tagNH | w1 src=genome len=mid inner=overlap ops=HEADJUNK	c142571	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMmultNmax] | SAM: same alignment, tagAS,tagNH | w2 src=genome len=short inner=far ops=HEADJUNK	c156503	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMprimaryFlag] | SAM: same loci, different primary or order | w1 src=genome len=mid inner=near ops=INS,POLYA,SPLICE_MOTIF	c142169	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMtlen] | SAM: same alignment, TLEN,tagAS | w1 src=tr len=mid inner=near ops=POLYA	c154384	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMunmapped readQualityScoreBase scoreGenomicLengthLog2scale] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w3 src=genome len=mid inner=near ops=TAILJUNK	c153398	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w3 src=tr len=mid inner=near ops=DEL	c153391	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w1 src=genome len=long inner=near ops=INS,JUMP,TRUNC	c153432	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagnM | w3 src=genome len=short inner=overlap ops=INS,SUB	c153919	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagnM,taguT | w3 src=genome len=mid inner=near ops=INS,POLYA	c153933	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagnM,taguT | w3 src=tr len=mid inner=near ops=DEL,INS,JUMP	c153936	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM,taguT | w1 src=genome len=mid inner=near ops=INS,TRUNC	c156844	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,taguT | w1 src=genome len=mid inner=near ops=DEL,SUB,TAILJUNK	c157001	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType outSAMunmapped] | SAM (one mate unmapped): same alignment, tagnM,taguT | w3 src=genome len=short inner=near ops=POLYA	c158527	LOG: mismatch rate
+align	align: other output difference	align/PE [alignEndsType peOverlapNbasesMin scoreGenomicLengthLog2scale] | LOG: lengths and rates,unmapped categories | w3 src=genome,tr len=mid,short inner=near,overlap ops=INS	c008070	LOG: lengths and rates ; SAM: record order
+align	align: other output difference	align/PE [alignEndsType peOverlapNbasesMin] | LOG: lengths and rates,unmapped categories | w3 src=genome len=mid inner=near,overlap ops=DEL,JUMP	c008073	LOG: lengths and rates
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType quantMode] | genecounts:col4 | w4 src=tr len=mid inner=overlap ops=DEL	c209329	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType] | SAM: same alignment, tagAS | w2 src=genome len=long inner=overlap ops=POLYA	c154618	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType] | SAM: same alignment, tagAS | w2 src=tr len=mid inner=near ops=HEADJUNK	c154625	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType] | SAM: same loci, different primary or order | w3 src=genome len=mid inner=near ops=INS	c156471	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType] | SJ: counts/overhang,only_rustar | w2 src=genome,tr len=long,mid inner=near,overlap ops=HEADJUNK	c160989	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType] | SJ: counts/overhang,only_rustar | w2 src=tr len=long,mid inner=near,overlap ops=HEADJUNK,SPLICE	c160997	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType] | SJ: counts/overhang,only_rustar | w2 src=tr len=mid,short inner=near ops=HEADJUNK,POLYA	c160980	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType] | SJ: counts/overhang,only_rustar,only_star | w2 src=tr len=mid,short inner=far,overlap ops=HEADJUNK	c161220	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignEndsType] | SJ: counts/overhang,only_rustar,only_star | w2 src=tr len=mid,short inner=overlap ops=HEADJUNK	c161221	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignIntronMin outSAMmultNmax scoreDelBase seedSearchLmax seedSearchStartLmaxOverLread] | SAM: same alignment, MAPQ,tagNH | w2 src=tr len=mid inner=near ops=DEL,HEADJUNK,SPLICE	c142591	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignMatesGapMax outSAMmultNmax peOverlapNbasesMin] | SAM: same alignment, FLAG,MAPQ,tagNH | w2 src=genome len=mid inner=overlap ops=-	c141876	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignMatesGapMax outSAMmultNmax peOverlapNbasesMin] | SAM: same alignment, FLAG,tagNH | w2 src=tr len=mid inner=near ops=-	c142541	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignMatesGapMax outSAMmultNmax peOverlapNbasesMin] | SAM: same alignment, MAPQ,tagAS,tagNH | w2 src=genome len=mid inner=near ops=-	c142572	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignMatesGapMax outSAMtlen] | SAM: same alignment, FLAG,TLEN | w1 src=genome len=long inner=overlap ops=-	c142103	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignMatesGapMax readQualityScoreBase] | SAM: same alignment, FLAG,QUAL | w4 src=genome len=mid inner=overlap ops=-	c141949	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignMatesGapMax] | SAM: same alignment, FLAG | w4 src=genome len=mid inner=near ops=JUMP	c141499	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignWindowsPerReadNmax clip3pAdapterMMp] | exit:star=sig11,rustar=err,rmsg:error: unexpected argument * found | w0 src=genome len=mid inner=near ops=-	c188005	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignWindowsPerReadNmax clip3pAfterAdapterNbases] | exit:star=sig11,rustar=err,rmsg:error: unexpected argument * found | w1 src=genome len=mid inner=near ops=-	c188064	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignWindowsPerReadNmax clip5pAfterAdapterNbases] | exit:star=sig11,rustar=err,rmsg:error: unexpected argument * found | w0 src=genome len=mid inner=near ops=-	c187950	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignWindowsPerReadNmax clip5pAfterAdapterNbases] | exit:star=sig11,rustar=err,rmsg:error: unexpected argument * found | w1 src=genome len=mid inner=near ops=-	c188095	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignWindowsPerReadNmax clip5pAfterAdapterNbases] | exit:star=sig11,rustar=err,rmsg:error: unexpected argument * found | w3 src=genome len=mid inner=near ops=-	c188102	LOG: mismatch rate
+align	not shown by reference	align/PE [alignWindowsPerReadNmax seedPerReadNmax] | exit:star=sig11,rustar=err,rmsg:Error: alignment error: EXITING because of FATAL error: too many pieces pere rea | w4 src=genome,tr len=long,mid ops=JUMP	c187899	
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignWindowsPerReadNmax] | exit:star=sig11,rustar=ok | w0 src=genome len=mid inner=near ops=-	c188700	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignWindowsPerReadNmax] | exit:star=sig11,rustar=ok | w2 src=genome len=mid ops=-	c188701	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [alignWindowsPerReadNmax] | exit:star=sig11,rustar=ok | w4 src=genome len=mid ops=-	c188705	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin clip3pNbases] | LOG: chimeric counts,mismatch rate,unmapped categories | w2 src=genome len=long inner=near ops=JUMP	c000091	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin clip3pNbases] | LOG: chimeric counts,mismatch rate,unmapped categories | w2 src=genome len=mid inner=near ops=JUMP,POLYA	c000083	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin clip3pNbases] | chimjunc:only_rustar,chimjunc:only_star | w0 src=genome len=mid inner=overlap ops=POLYA	c171345	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin clip5pNbases] | LOG: chimeric counts,mismatch rate,unmapped categories | w2 src=tr len=long inner=near ops=JUMP	c000093	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin clip5pNbases] | chimjunc:only_rustar,chimjunc:only_star | w3 src=tr len=mid inner=near ops=-	c171382	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin outSAMreadID] | chimjunc:only_rustar,chimjunc:only_star | w0 src=genome len=mid ops=JUMP	c171384	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin scoreGap] | chimjunc:only_rustar | w2 src=genome len=mid inner=near ops=JUMP,SPLICE	c171320	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin seedSearchLmax winBinNbits] | LOG: chimeric counts,mismatch rate,unmapped categories | w0 src=genome len=mid inner=near ops=-	c000112	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin seedSearchLmax] | LOG: chimeric counts,mismatch rate,unmapped categories | w2 src=genome len=mid inner=near ops=INS,JUMP	c000111	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin seedSearchLmax] | LOG: chimeric counts,mismatch rate,unmapped categories | w3 src=genome len=mid ops=JUMP	c000085	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin seedSearchLmax] | chimjunc:only_rustar | w0 src=genome len=mid ops=JUMP	c171321	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin] | LOG: chimeric counts,mismatch rate | w3 src=genome len=mid ops=JUMP	c000059	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [chimSegmentMin] | chimjunc:only_star | w3 src=genome len=mid ops=JUMP	c171460	LOG: mismatch rate
+align	STAR crash or timeout	align/PE [clip3pAdapterMMp seedPerWindowNmax seedSearchLmax seedSearchStartLmax] | exit:star=timeout,rustar=err,rmsg:error: unexpected argument * found | w3 src=genome len=mid inner=near ops=-	c192166	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/PE [clip3pAfterAdapterNbases seedPerWindowNmax seedSearchLmax] | exit:star=timeout,rustar=err,rmsg:error: unexpected argument * found | w3 src=genome len=mid inner=near ops=INS	c192167	exit:star=timeout,rustar=ok
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMmode outSAMunmapped peOverlapNbasesMin] | SAM (one mate unmapped): same alignment, QUAL,tagnM | w1 src=genome len=mid inner=overlap ops=POLYA	c153921	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w1 src=genome len=mid inner=near ops=HEADJUNK,SPLICE,SPLICE_MOTIF,SUB	c153405	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w1 src=genome len=mid inner=near ops=HEADJUNK,SUB,TRUNC	c153403	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w1 src=genome len=mid inner=near ops=INS,JUMP	c153406	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w1 src=genome len=short inner=near ops=DEL,HEADJUNK	c153407	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w1 src=genome len=short inner=near ops=DEL,HEADJUNK,SPLICE_MOTIF	c153454	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w1 src=genome len=short inner=near ops=SPLICE	c153456	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMmultNmax peOverlapNbasesMin] | SAM: same loci, different primary or order | w2 src=genome len=mid inner=near ops=-	c141946	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMmultNmax] | LOG: mismatch rate,unique/multi counts,unmapped categories | w2 src=genome len=mid inner=near ops=-	c048148	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w0 src=genome len=mid inner=near ops=TAILJUNK	c153400	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w4 src=genome len=short inner=near ops=TAILJUNK	c153459	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM,taguT | w0 src=genome len=mid inner=near ops=HEADJUNK	c156919	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip3pNbases outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,taguT | w2 src=genome len=short inner=near ops=-	c157233	LOG: mismatch rate
+align	align: other output difference	align/PE [clip3pNbases peOverlapNbasesMin] | LOG: lengths and rates,unmapped categories | w3 src=genome len=mid,short inner=near ops=DEL,INS,POLYA	c008104	LOG: lengths and rates
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip5pNbases outSAMmultNmax] | LOG: mismatch rate,unique/multi counts,unmapped categories | w4 src=tr len=long inner=overlap ops=DEL,SPLICE	c048165	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip5pNbases outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w3 src=genome len=short inner=near ops=POLYA	c153460	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip5pNbases outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM,taguT | w3 src=genome len=short inner=overlap ops=DEL,JUMP	c156924	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [clip5pNbases outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,taguT | w0 src=genome len=short inner=near ops=JUMP	c157088	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMatchNmin outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w0 src=genome len=mid inner=near ops=HEADJUNK	c153409	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMatchNmin outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w0 src=genome len=mid inner=near ops=-	c153465	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMatchNmin outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,taguT | w1 src=genome len=mid inner=near ops=TRUNC	c157253	LOG: mismatch rate
+align	align: other output difference	align/PE [outFilterMatchNmin peOverlapNbasesMin] | LOG: lengths and rates,unmapped categories | w2 src=genome len=long,mid inner=near,overlap ops=INS	c008107	LOG: lengths and rates
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMismatchNoverLmax outSAMmultNmax seedSearchLmax] | SAM: same alignment, MAPQ,tagNH | w2 src=genome len=mid inner=near ops=JUMP,SUB	c142590	LOG: mismatch rate
+align	align: other output difference	align/PE [outFilterMultimapNmax outFilterMultimapScoreRange outSAMmultNmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w1 src=genome len=mid inner=near ops=HEADJUNK,JUMP	c002751	LOG: lengths and rates,mismatch rate,unique/multi counts
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMultimapNmax outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM,taguT | w3 src=tr len=mid inner=near ops=HEADJUNK,SUB	c156875	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMultimapNmax outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,taguT | w3 src=genome len=mid inner=near ops=TAILJUNK	c157090	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMultimapNmax] | LOG: mismatch rate,unique/multi counts,unmapped categories | w0 src=genome len=mid ops=-	c048209	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMultimapScoreRange outSAMmultNmax readQualityScoreBase] | SAM: same alignment, MAPQ,QUAL,tagNH | w1 src=tr len=long inner=overlap ops=DEL,INS,JUMP	c142555	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMultimapScoreRange outSAMmultNmax readQualityScoreBase] | SAM: same alignment, MAPQ,QUAL,tagNH | w4 src=tr len=long inner=overlap ops=INS,JUMP	c142556	LOG: mismatch rate ; SAM: record order
+align	align: other output difference	align/PE [outFilterMultimapScoreRange outSAMmultNmax] | LOG: mismatch rate,unique/multi counts,unmapped categories | w4 src=genome len=short inner=overlap ops=INS,SPLICE,SUB	c048315	LOG: mismatch rate,unique/multi counts,unmapped categories
+align	align: other output difference	align/PE [outFilterMultimapScoreRange outSAMmultNmax] | SAM: same alignment, MAPQ,tagNH | w1 src=genome len=mid inner=overlap ops=TAILJUNK	c142601	SAM: same alignment, MAPQ,tagNH
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMultimapScoreRange scoreGap] | SAM: same loci, different primary or order | w2 src=genome len=mid inner=near ops=DEL,POLYA,SPLICE,SUB	c156472	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outFilterMultimapScoreRange] | SAM: same alignment, tagAS | w3 src=tr len=mid inner=overlap ops=JUMP	c156125	LOG: mismatch rate
+align	align: other output difference	align/PE [outFilterMultimapScoreRange] | SJ: counts/overhang,only_rustar | w4 src=genome,tr len=mid inner=near ops=POLYA	c161100	SAM (one mate unmapped): number of records ; SAM: mapped only by rustar ; SJ: counts/overhang,only_rustar
+align	align: other output difference	align/PE [outFilterMultimapScoreRange] | SJ: counts/overhang,only_rustar | w4 src=genome,tr len=mid inner=near ops=POLYA,SPLICE,TRUNC	c161098	SAM (one mate unmapped): number of records ; SAM: mapped only by rustar ; SJ: counts/overhang,only_rustar
+align	align: other output difference	align/PE [outFilterMultimapScoreRange] | SJ: counts/overhang,only_rustar | w4 src=tr len=long inner=near,overlap ops=POLYA	c161106	SAM: mapped only by rustar ; SJ: counts/overhang,only_rustar
+align	align: other output difference	align/PE [outFilterMultimapScoreRange] | SJ: counts/overhang,only_rustar | w4 src=tr len=mid inner=near ops=POLYA,SUB	c161105	SAM: mapped only by rustar ; SJ: counts/overhang,only_rustar
+align	align: other output difference	align/PE [outFilterMultimapScoreRange] | SJ: counts/overhang,only_rustar | w4 src=tr len=mid inner=near,overlap ops=INS,POLYA,SUB	c161104	SAM (one mate unmapped): number of records ; SAM: mapped only by rustar ; SJ: counts/overhang,only_rustar
+align	align: other output difference	align/PE [outFilterMultimapScoreRange] | SJ: counts/overhang,only_rustar,only_star | w1 src=tr len=long,mid inner=far,near ops=INS,JUMP,SPLICE	c161248	SAM (one mate unmapped): number of records ; SAM: mapped only by rustar ; SJ: only_rustar,only_star
+align	align: other output difference	align/PE [outFilterMultimapScoreRange] | SJ: only_rustar,only_star | w1 src=tr len=long,mid inner=near ops=JUMP,POLYA	c163067	SAM (one mate unmapped): mapped only by STAR ; SAM: mapped only by rustar ; SJ: only_rustar,only_star
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped scoreGap] | unmapped1:only_star | w2 src=tr len=short inner=near ops=HEADJUNK,INS	c217314	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped scoreGap] | unmapped2:only_star | w2 src=tr len=short inner=near ops=HEADJUNK,INS	c225303	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped scoreGenomicLengthLog2scale] | unmapped1:only_star | w2 src=genome len=mid inner=near ops=INS,SUB	c217313	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped scoreGenomicLengthLog2scale] | unmapped2:only_star | w2 src=genome len=mid inner=near ops=INS,SUB	c225302	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped seedMultimapNmax seedSearchLmax] | unmapped1:only_star | w0 src=genome len=mid ops=-	c217318	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped seedMultimapNmax seedSearchLmax] | unmapped2:only_star | w0 src=genome len=mid inner=near ops=-	c225307	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w0 src=genome len=short ops=-	c215508	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w1 src=genome len=short ops=-	c215511	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w2 src=genome len=short ops=-	c215516	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w2 src=genome len=short ops=N	c215518	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w2 src=genome len=short ops=N,SUB	c215517	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w4 src=genome len=short ops=-	c215520	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped2:only_rustar | w3 src=tr len=mid inner=near ops=HEADJUNK	c217472	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped2:only_rustar,unmapped2:only_star | w0 src=genome len=mid inner=overlap ops=-	c223497	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped2:only_rustar,unmapped2:only_star | w1 src=genome len=mid inner=overlap ops=-	c223501	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped2:only_rustar,unmapped2:only_star | w2 src=genome len=mid inner=overlap ops=-	c223505	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped2:only_rustar,unmapped2:only_star | w2 src=genome len=short inner=overlap ops=-	c223506	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outReadsUnmapped] | unmapped2:only_rustar,unmapped2:only_star | w4 src=genome len=mid inner=overlap ops=-	c223509	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMattrIHstart] | SAM: same loci, different primary or order | w2 src=tr len=mid inner=overlap ops=-	c153610	LOG: mismatch rate
+align	align: other output difference	align/PE [outSAMattributes outSAMflagAND readQualityScoreBase] | SAM: same alignment, FLAG,QUAL,TLEN,tagNH | w2 src=tr len=mid inner=near ops=-	c142046	SAM: same alignment, FLAG,TLEN,tagNH
+align	align: other output difference	align/PE [outSAMattributes outSAMflagAND] | SAM: same alignment, QUAL,TLEN,tagNH | w2 src=tr len=long inner=near ops=-	c152800	SAM: same alignment, QUAL,TLEN,tagNH
+align	align: other output difference	align/PE [outSAMattributes outSAMflagOR readQualityScoreBase] | SAM (one mate unmapped): same alignment, FLAG,QUAL,TLEN,tagNH | w2 src=tr len=long inner=near ops=-	c142047	SAM (one mate unmapped): same alignment, FLAG,TLEN,tagNH
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMattributes outSAMmultNmax scoreGap] | SAM: same alignment, MAPQ | w0 src=genome len=mid inner=near ops=DEL,INS	c142552	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMattributes outSAMmultNmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w0 src=genome len=mid inner=near ops=HEADJUNK,TAILJUNK	c002728	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMattributes outSAMmultNmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w4 src=genome len=short inner=overlap ops=JUMP	c002726	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMattributes peOverlapNbasesMin] | SAM: same alignment, FLAG,tag-XS_star,tagAS | w4 src=genome len=long inner=near ops=JUMP,SPLICE	c142156	SAM: record order
+align	align: other output difference	align/PE [outSAMattributes peOverlapNbasesMin] | SAM: same alignment, FLAG,tagNH | w2 src=genome len=mid inner=near ops=-	c142548	SAM: same alignment, tagNH
+align	align: other output difference	align/PE [outSAMattributes peOverlapNbasesMin] | SAM: same alignment, FLAG,tagNH | w2 src=genome len=short inner=far ops=SUB	c142547	SAM: same alignment, tagNH
+align	align: other output difference	align/PE [outSAMattributes peOverlapNbasesMin] | SAM: same alignment, FLAG,tagNH | w2 src=genome len=short inner=near ops=-	c142546	SAM: same alignment, tagNH
+align	align: other output difference	align/PE [outSAMattributes readQualityScoreBase] | SAM: same alignment, QUAL,tagNH | w2 src=genome len=mid ops=-	c153881	SAM: same alignment, tagNH
+align	align: other output difference	align/PE [outSAMattributes readQualityScoreBase] | SAM: same alignment, QUAL,tagNH | w4 src=genome len=mid ops=-	c153880	SAM: same alignment, tagNH
+align	align: other output difference	align/PE [outSAMattributes] | SAM: same alignment, tagNH | w2 src=genome len=mid inner=near ops=-	c158305	SAM: same alignment, tagNH
+align	align: other output difference	align/PE [outSAMattributes] | SAM: same alignment, tagNH | w2 src=genome len=mid ops=-	c158299	SAM: same alignment, tagNH
+align	align: other output difference	align/PE [outSAMattributes] | SAM: same alignment, tagNH | w4 src=genome len=mid ops=-	c158298	SAM: same alignment, tagNH
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMflagAND readQualityScoreBase] | SAM: same alignment, FLAG,QUAL,TLEN | w2 src=tr len=long inner=near ops=-	c142039	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMflagAND readQualityScoreBase] | SAM: same alignment, QUAL,TLEN | w0 src=genome len=mid inner=overlap ops=-	c152750	SAM: record order
+align	align: other output difference	align/PE [outSAMflagOR outSAMmultNmax] | SAM (one mate unmapped): same alignment, FLAG,TLEN,tagNH | w2 src=tr len=long inner=far ops=TAILJUNK	c142155	SAM (one mate unmapped): record order
+align	align: other output difference	align/PE [outSAMflagOR outSAMtlen] | SAM (one mate unmapped): same alignment, FLAG,QUAL | w2 src=tr len=mid inner=near ops=-	c141974	SAM (one mate unmapped): record order
+align	align: other output difference	align/PE [outSAMflagOR readQualityScoreBase] | SAM (one mate unmapped): same alignment, FLAG,QUAL,TLEN | w2 src=genome len=mid inner=overlap ops=-	c142041	SAM (one mate unmapped): record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMflagOR] | SAM (one mate unmapped): same loci, different primary or order | w2 src=tr len=mid inner=near ops=-	c141885	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmode outSAMunmapped seedSearchLmax] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w1 src=genome len=short inner=overlap ops=SUB,TAILJUNK	c153413	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmode outSAMunmapped seedSearchLmax] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w1 src=genome len=mid inner=near ops=HEADJUNK,JUMP	c153471	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL | w0 src=genome len=mid inner=overlap ops=-	c151008	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL | w1 src=genome len=mid inner=overlap ops=-	c151009	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL | w3 src=genome len=mid inner=overlap ops=-	c151007	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS | w3 src=genome len=mid inner=overlap ops=DEL,TAILJUNK	c153214	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmode outSAMunmapped] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM | w3 src=genome len=mid inner=near ops=INS,TAILJUNK	c153324	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax outSAMtlen] | SAM: same alignment, TLEN,tagNH | w2 src=tr len=mid inner=near ops=JUMP,TRUNC	c154391	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax peOverlapNbasesMin readQualityScoreBase] | SAM: same alignment, MAPQ,QUAL,tagNH | w2 src=genome len=short inner=near ops=HEADJUNK,JUMP,TAILJUNK	c142554	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax peOverlapNbasesMin winBinNbits] | SAM: same alignment, FLAG,MAPQ,tagAS,tagNH | w2 src=genome len=short inner=near ops=SPLICE,TAILJUNK	c141870	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax peOverlapNbasesMin] | SAM: same alignment, FLAG,tagAS,tagNH | w2 src=genome len=short inner=near ops=DEL	c142531	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax peOverlapNbasesMin] | SAM: same alignment, FLAG,tagNH | w2 src=genome len=short inner=near ops=POLYA	c142540	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax readQualityScoreBase] | SAM: same alignment, QUAL,tagNH | w2 src=tr len=mid inner=overlap ops=-	c153914	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax scoreGap seedSearchStartLmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w2 src=genome len=mid inner=near ops=DEL,INS	c002768	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax scoreGap] | SAM: same alignment, MAPQ,tagNH | w4 src=genome len=mid inner=near ops=INS	c142600	LOG: mismatch rate
+align	align: other output difference	align/PE [outSAMmultNmax seedSearchLmax seedSearchStartLmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w4 src=genome len=mid inner=near ops=INS,SPLICE_MOTIF	c002769	LOG: lengths and rates,mismatch rate,unique/multi counts
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax winBinNbits] | LOG: lengths and rates,mismatch rate,unique/multi counts | w0 src=genome len=mid ops=-	c002747	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax winBinNbits] | LOG: lengths and rates,mismatch rate,unique/multi counts | w1 src=genome len=mid ops=-	c002755	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax winBinNbits] | SAM: same alignment, MAPQ,tagNH | w3 src=genome len=long ops=-	c142599	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax] | LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts | w4 src=tr len=mid inner=far ops=POLYA	c000874	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w3 src=tr len=mid inner=near ops=DEL	c002729	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax] | LOG: mismatch rate,unique/multi counts,unmapped categories | w3 src=tr len=mid inner=overlap ops=JUMP,TAILJUNK	c048330	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMmultNmax] | SAM: same alignment, tagNH | w4 src=genome len=mid inner=near ops=DEL,TRUNC	c158472	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMtlen peOverlapNbasesMin readQualityScoreBase] | SAM: same alignment, FLAG,QUAL,TLEN | w1 src=genome len=short inner=near ops=POLYA	c142020	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMtlen peOverlapNbasesMin readQualityScoreBase] | SAM: same alignment, FLAG,QUAL,TLEN,tagAS | w1 src=genome len=short inner=near ops=POLYA	c142045	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMtlen peOverlapNbasesMin] | SAM: same alignment, FLAG,TLEN | w2 src=genome len=short inner=near ops=-	c142129	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMtlen readQualityScoreBase] | SAM: same alignment, QUAL,TLEN | w2 src=tr len=long inner=near ops=-	c152792	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMtlen readQualityScoreBase] | SAM: same alignment, QUAL,TLEN | w3 src=genome len=mid inner=near ops=-	c152793	SAM: record order
+align	align: other output difference	align/PE [outSAMtlen seedSearchLmax] | SAM: same alignment, TLEN,tagAS | w4 src=tr len=mid inner=near ops=-	c154387	SAM: same alignment, tagAS
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMtlen] | SAM: same alignment, TLEN | w2 src=tr len=long inner=near ops=-	c154313	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMtlen] | SAM: same alignment, TLEN | w3 src=genome len=long inner=near ops=-	c154316	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMtlen] | SAM: same alignment, TLEN | w3 src=genome len=mid inner=near ops=-	c154314	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMtlen] | SAM: same alignment, TLEN | w3 src=tr len=mid inner=near ops=-	c154322	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped readQualityScoreBase seedMapMin] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w3 src=tr len=short inner=overlap ops=DEL,JUMP	c153417	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped readQualityScoreBase seedPerWindowNmax seedSearchStartLmax] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w3 src=genome len=mid inner=near ops=JUMP,POLYA,SPLICE	c153462	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped readQualityScoreBase seedSearchLmax] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM,taguT | w3 src=genome len=mid inner=near ops=JUMP,SUB	c153418	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped readQualityScoreBase seedSearchLmax] | SAM (one mate unmapped): same alignment, QUAL,tagAS,taguT | w3 src=genome len=mid inner=near ops=POLYA	c153483	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagAS | w3 src=tr len=mid inner=overlap ops=DEL	c153241	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagAS,tagnM | w3 src=genome len=mid inner=near ops=POLYA	c153368	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped readQualityScoreBase] | SAM (one mate unmapped): same alignment, QUAL,tagnM | w3 src=genome len=mid inner=near ops=INS	c153920	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped scoreDelBase seedSearchLmax] | SAM (one mate unmapped): same alignment, tagAS,tagnM,taguT | w3 src=tr len=short inner=overlap ops=INS,JUMP,TRUNC	c156958	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped seedMapMin] | SAM (one mate unmapped): same alignment, tagAS,taguT | w2 src=genome len=mid inner=near ops=HEADJUNK,JUMP	c157063	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped seedMapMin] | SAM (one mate unmapped): same alignment, tagAS,taguT | w3 src=genome len=mid inner=near ops=JUMP,POLYA	c157301	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped seedMapMin] | SAM (one mate unmapped): same alignment, tagAS,taguT | w3 src=tr len=mid inner=near ops=POLYA	c157264	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped seedPerWindowNmax] | SAM (one mate unmapped): same alignment, tagAS,taguT | w3 src=tr len=mid inner=near ops=JUMP,POLYA	c157283	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped seedSearchLmax] | SAM (one mate unmapped): same alignment, tagAS,tagnM,taguT | w1 src=genome len=short inner=overlap ops=SUB,TAILJUNK	c156962	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped seedSearchLmax] | SAM (one mate unmapped): same alignment, tagAS,tagnM,taguT | w1 src=tr len=mid inner=overlap ops=JUMP,SUB	c156956	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped seedSearchLmax] | SAM (one mate unmapped): same alignment, tagAS,taguT | w0 src=genome len=short inner=near ops=HEADJUNK,SPLICE,TRUNC	c157311	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped seedSearchStartLmax] | SAM (one mate unmapped): same alignment, tagAS,tagnM,taguT | w3 src=tr len=mid inner=near ops=POLYA	c156876	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped seedSearchStartLmax] | SAM (one mate unmapped): same alignment, tagAS,taguT | w3 src=tr len=mid inner=near ops=POLYA	c157052	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS | w3 src=genome len=mid inner=near ops=HEADJUNK,INS,SUB	c156291	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS | w3 src=genome len=mid inner=near ops=INS,JUMP,TRUNC	c156290	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS | w3 src=genome len=mid inner=near ops=JUMP,TAILJUNK	c156289	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS | w3 src=genome len=mid inner=near ops=TAILJUNK	c156292	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS | w3 src=genome len=short inner=overlap ops=POLYA	c156294	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS | w3 src=tr len=mid inner=near ops=HEADJUNK	c156295	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS | w3 src=tr len=mid inner=near ops=HEADJUNK,POLYA	c156298	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM | w3 src=genome len=mid inner=near ops=HEADJUNK,TAILJUNK	c156749	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM | w3 src=genome len=mid inner=near ops=JUMP,N	c156748	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM | w3 src=genome len=mid inner=near ops=TAILJUNK,TRUNC	c156750	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM | w3 src=genome len=short inner=overlap ops=HEADJUNK	c156751	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM | w3 src=tr len=mid inner=near ops=HEADJUNK,INS,N	c156753	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagAS,tagnM | w3 src=tr len=mid inner=near ops=HEADJUNK,JUMP	c156752	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [outSAMunmapped] | SAM (one mate unmapped): same alignment, tagnM | w3 src=genome len=mid inner=near ops=DEL,POLYA	c158512	LOG: mismatch rate
+align	align: other output difference	align/PE [outSJtype twopassMode] | exit:star=sig11,rustar=err,rmsg:Error: genome index error: sjdb flanking window (# bp overhang) donor underflows | w1 src=genome len=mid ops=SPLICE_MOTIF	c187909	SAM: number of records
+align	only Y10-2 / Y10-5 (no patch)	align/PE [peOverlapNbasesMin readQualityScoreBase] | SAM: same alignment, FLAG,QUAL | w1 src=genome len=mid inner=far ops=-	c141987	SAM: record order
+align	align: other output difference	align/PE [peOverlapNbasesMin seedMapMin] | LOG: lengths and rates,unmapped categories | w3 src=genome,tr len=mid inner=near ops=DEL,POLYA,SPLICE_MOTIF	c008108	LOG: lengths and rates
+align	only Y10-2 / Y10-5 (no patch)	align/PE [peOverlapNbasesMin seedSplitMin] | exit:star=sig8,rustar=ok | w1 src=genome len=short inner=overlap ops=-	c191922	LOG: mismatch rate
+align	align: other output difference	align/PE [peOverlapNbasesMin] | LOG: lengths and rates | w0 src=genome len=mid inner=near ops=DEL	c000572	LOG: lengths and rates
+align	align: other output difference	align/PE [peOverlapNbasesMin] | LOG: lengths and rates | w0 src=genome len=mid inner=overlap ops=DEL	c000571	LOG: lengths and rates ; SAM: record order
+align	align: other output difference	align/PE [peOverlapNbasesMin] | LOG: lengths and rates | w2 src=tr len=long inner=near ops=INS,JUMP	c000573	LOG: lengths and rates
+align	align: other output difference	align/PE [peOverlapNbasesMin] | LOG: lengths and rates | w2 src=tr len=mid inner=near ops=DEL	c000574	LOG: lengths and rates
+align	align: other output difference	align/PE [peOverlapNbasesMin] | LOG: lengths and rates | w3 src=genome len=long inner=near ops=DEL	c000575	LOG: lengths and rates ; SAM: record order
+align	align: other output difference	align/PE [peOverlapNbasesMin] | LOG: lengths and rates,unmapped categories | w1 src=genome,tr len=long,mid inner=near,overlap ops=DEL,HEADJUNK,JUMP,POLYA,SPLICE	c008092	LOG: lengths and rates
+align	align: other output difference	align/PE [peOverlapNbasesMin] | SAM: same alignment, FLAG,TLEN,tagAS | w0 src=genome len=long inner=far ops=JUMP,TAILJUNK	c142150	SAM: same alignment, TLEN
+align	only Y10-2 / Y10-5 (no patch)	align/PE [peOverlapNbasesMin] | SAM: same alignment, tagAS | w0 src=genome len=mid inner=near ops=JUMP	c156393	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [peOverlapNbasesMin] | SAM: same loci, different primary or order | w0 src=genome len=short inner=near ops=INS,JUMP,SUB,TRUNC	c142518	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [peOverlapNbasesMin] | SAM: same loci, different primary or order | w1 src=genome len=short inner=near ops=HEADJUNK,INS,TRUNC	c154390	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [peOverlapNbasesMin] | SAM: same loci, different primary or order | w1 src=genome len=short inner=near ops=INS,SUB	c142100	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [peOverlapNbasesMin] | SAM: same loci, different primary or order | w1 src=tr len=short inner=near ops=SUB	c142098	LOG: mismatch rate ; SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [quantMode] | genecounts:col3 | w4 src=tr len=mid inner=near ops=TAILJUNK	c209312	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [readQualityScoreBase scoreGap] | SAM: same alignment, QUAL,tagAS | w0 src=genome len=mid ops=TAILJUNK	c153261	LOG: mismatch rate
+align	align: other output difference	align/PE [readQualityScoreBase seedSearchLmax] | SAM: same alignment, QUAL,tagAS | w4 src=tr len=long inner=far ops=-	c153129	SAM: same alignment, tagAS
+align	align: other output difference	align/PE [readQualityScoreBase seedSearchLmax] | SAM: same alignment, QUAL,tagAS | w4 src=tr len=long inner=near ops=-	c153167	SAM: same alignment, tagAS
+align	only Y10-2 / Y10-5 (no patch)	align/PE [scoreGap seedSearchLmax] | SAM: same loci, different primary or order | w2 src=genome len=mid inner=overlap ops=JUMP	c156473	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [scoreGapNoncan] | SJ: counts/overhang,only_rustar,only_star | w2 src=tr len=long,short inner=near ops=-	c161267	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [scoreGapNoncan] | SJ: only_rustar,only_star | w2 src=tr len=long,mid inner=near ops=-	c163099	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [scoreGap] | SAM: same alignment, tagAS | w0 src=genome len=mid inner=near ops=DEL,INS,JUMP,SUB	c156426	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [scoreGap] | SAM: same alignment, tagAS | w0 src=genome len=mid inner=near ops=INS,JUMP	c156425	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [scoreGap] | SJ: counts/overhang,only_rustar | w2 src=tr len=long ops=-	c161200	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [scoreGap] | SJ: counts/overhang,only_rustar,only_star | w2 src=tr len=mid,short inner=far,overlap ops=DEL,HEADJUNK	c161263	SAM: record order
+align	only Y10-2 / Y10-5 (no patch)	align/PE [scoreGap] | SJ: only_rustar,only_star | w2 src=tr len=mid inner=far,overlap ops=HEADJUNK	c163094	SAM: record order
+align	STAR crash or timeout	align/PE [seedPerReadNmax seedPerWindowNmax seedSearchLmax seedSearchStartLmax] | exit:star=timeout,rustar=err,rmsg:Error: alignment error: EXITING because of FATAL error: too many pieces pere rea | w3 src=genome,tr len=long,mid inner=near ops=POLYA	c192163	exit:star=timeout,rustar=err,rmsg:Error: alignment error: EXITING because of FATAL error: too many pieces pere rea
+align	STAR crash or timeout	align/PE [seedPerWindowNmax seedSearchLmax] | exit:star=timeout,rustar=ok | w3 src=genome len=mid inner=near ops=-	c192240	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/PE [seedPerWindowNmax seedSearchLmax] | exit:star=timeout,rustar=ok | w3 src=genome len=mid inner=near ops=JUMP	c192215	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/PE [seedPerWindowNmax seedSearchLmax] | exit:star=timeout,rustar=ok | w3 src=genome len=mid inner=near ops=N	c192256	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/PE [seedPerWindowNmax seedSearchLmax] | exit:star=timeout,rustar=ok | w3 src=genome len=mid inner=near ops=TAILJUNK	c192251	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/PE [seedPerWindowNmax seedSearchStartLmax] | exit:star=timeout,rustar=ok | w2 src=tr len=long inner=far ops=HEADJUNK,POLYA	c192211	exit:star=timeout,rustar=ok
+align	only Y10-2 / Y10-5 (no patch)	align/PE [seedSearchLmax seedSplitMin] | exit:star=sig11,rustar=ok | w1 src=genome len=mid inner=overlap ops=SUB	c190289	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [seedSearchLmax seedSplitMin] | exit:star=sig11,rustar=ok | w2 src=genome len=mid inner=overlap ops=-	c190313	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [seedSearchLmax seedSplitMin] | exit:star=sig11,rustar=ok | w2 src=genome len=mid inner=overlap ops=SPLICE	c190302	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [seedSearchLmax seedSplitMin] | exit:star=sig11,rustar=ok | w2 src=tr len=mid inner=overlap ops=SPLICE	c190308	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/PE [seedSearchLmax seedSplitMin] | exit:star=sig11,rustar=ok | w3 src=genome len=mid inner=overlap ops=-	c190311	LOG: mismatch rate
+align	align: other output difference	align/PE [seedSearchLmax] | SAM: same alignment, tagAS | w4 src=tr len=long inner=near ops=-	c156455	SAM: same alignment, tagAS
+align	only Y10-2 / Y10-5 (no patch)	align/PE [seedSearchStartLmaxOverLread] | exit:star=sig8,rustar=ok | w0 src=genome len=short inner=near ops=-	c192119	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w0 src=genome len=mid ops=DEL	c247556	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w0 src=genome len=mid ops=HEADJUNK	c247570	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w0 src=genome len=mid ops=HEADJUNK,INS	c247554	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w0 src=genome len=mid ops=POLYA	c247578	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w0 src=genome len=mid ops=TRUNC	c247553	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w0 src=genome len=short ops=-	c247552	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w1 src=genome len=short ops=-	c247580	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w1 src=genome len=short ops=TRUNC	c247579	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w1 src=tr len=mid ops=SPLICE_MOTIF	c247586	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w2 src=genome len=short ops=-	c247588	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w4 src=genome len=mid ops=HEADJUNK	c247594	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w4 src=genome len=mid ops=JUMP	c247597	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w4 src=genome len=mid ops=POLYA	c247599	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w4 src=genome len=mid ops=TAILJUNK	c247593	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate | w4 src=genome len=short ops=-	c247595	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | LOG: mismatch rate,unmapped categories | w2 src=tr len=mid ops=POLYA	c290118	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: mapped only by STAR | w3 src=genome len=short ops=DEL,SPLICE	c298828	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: mapped only by STAR | w3 src=genome len=short ops=SPLICE_MOTIF	c298796	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: mapped only by rustar | w2 src=tr len=mid ops=INS,POLYA,TRUNC	c319528	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: mapped only by rustar | w2 src=tr len=mid ops=JUMP,POLYA,TAILJUNK	c319527	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: number of records | w3 src=genome len=short ops=DEL,SPLICE	c320741	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: number of records | w3 src=genome len=short ops=DEL,SUB	c320740	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: number of records | w3 src=genome len=short ops=POLYA	c320739	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: number of records | w3 src=tr len=short ops=DEL,JUMP	c320742	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: number of records | w3 src=tr len=short ops=SPLICE	c320743	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: same loci, different primary or order | w1 src=tr len=mid ops=INS	c295433	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: same loci, different primary or order | w2 src=tr len=mid ops=-	c295432	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: same loci, different primary or order | w2 src=tr len=mid ops=INS	c295437	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: same loci, different primary or order | w3 src=genome len=short ops=DEL	c338125	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SAM: same loci, different primary or order | w3 src=tr len=short ops=DEL,POLYA,SPLICE,SUB	c295445	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [] | SJ: only_rustar | w2 src=tr len=mid ops=INS,POLYA,TRUNC	c343869	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMmultNmax readQualityScoreBase] | SAM: same alignment, MAPQ,QUAL,tagNH | w4 src=genome len=short ops=N,SPLICE,SUB	c324743	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped readQualityScoreBase scoreGenomicLengthLog2scale] | SAM: same alignment, QUAL,tagAS,tagnM,taguT | w1 src=tr len=mid ops=JUMP	c337844	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped readQualityScoreBase] | SAM: same alignment, QUAL,tagAS,tagnM,taguT | w3 src=genome len=mid ops=POLYA	c337845	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped readQualityScoreBase] | SAM: same alignment, QUAL,tagnM,taguT | w1 src=genome len=mid ops=POLYA	c338450	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped readQualityScoreBase] | SAM: same alignment, QUAL,taguT | w3 src=genome len=long ops=INS,JUMP	c338452	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped scoreGap] | SAM: same alignment, tagAS,tagnM,taguT | w2 src=tr len=mid ops=DEL,HEADJUNK,INS,JUMP	c339586	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped scoreGap] | SAM: same alignment, tagAS,taguT | w2 src=tr len=mid ops=DEL,HEADJUNK,INS	c339822	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped scoreGenomicLengthLog2scale] | SAM: same alignment, tagAS,tagnM,taguT | w3 src=genome len=mid ops=INS,SPLICE,SUB	c339589	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped] | SAM: same alignment, tagAS,tagnM,taguT | w3 src=genome len=mid ops=HEADJUNK,TAILJUNK	c339585	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped] | SAM: same alignment, tagAS,tagnM,taguT | w3 src=tr len=mid ops=JUMP,POLYA	c339591	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped] | SAM: same alignment, tagnM,taguT | w0 src=genome len=mid ops=POLYA,TRUNC	c341556	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignEndsType outSAMunmapped] | SAM: same alignment, tagnM,taguT | w1 src=genome len=mid ops=POLYA	c341558	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignIntronMin outSAMmultNmax readQualityScoreBase scoreGap] | SAM: same alignment, MAPQ,QUAL,tagAS,tagNH | w4 src=genome len=long ops=DEL,INS,TAILJUNK	c324742	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignMatesGapMax outSAMmultNmax readQualityScoreBase] | SAM: same alignment, MAPQ,QUAL,tagNH | w0 src=genome len=mid ops=-	c324750	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignMatesGapMax outSAMmultNmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w0 src=genome len=mid ops=-	c234265	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignMatesGapMax outSAMmultNmax] | SAM: same alignment, MAPQ,tagNH | w0 src=genome len=mid ops=-	c324785	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignWindowsPerReadNmax] | exit:star=sig11,rustar=ok | w0 src=genome len=mid ops=-	c361087	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [alignWindowsPerReadNmax] | exit:star=sig11,rustar=ok | w2 src=genome len=mid ops=SUB	c361086	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin clip3pAdapterSeq] | chimjunc:only_rustar,chimjunc:only_star | w0 src=genome len=mid ops=INS,JUMP	c355942	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin clip3pAdapterSeq] | chimjunc:only_rustar,chimjunc:only_star | w2 src=genome len=long ops=SPLICE	c355939	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin clip3pNbases] | chimjunc:only_rustar,chimjunc:only_star | w0 src=genome len=mid ops=INS,JUMP,SUB	c355945	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin clip3pNbases] | chimjunc:only_rustar,chimjunc:only_star | w2 src=genome len=mid ops=JUMP	c355944	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin clip5pNbases] | chimjunc:only_rustar,chimjunc:only_star | w0 src=genome len=mid ops=JUMP	c355965	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin outFilterMatchNmin] | LOG: chimeric counts,mismatch rate,unmapped categories | w3 src=genome len=mid ops=JUMP	c225372	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin outFilterMismatchNoverLmax] | LOG: chimeric counts,mismatch rate,unmapped categories | w3 src=genome len=long,mid ops=DEL,JUMP,SUB	c225371	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin outSAMreadID] | chimjunc:only_rustar,chimjunc:only_star | w0 src=genome len=mid ops=JUMP	c355966	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin seedSearchLmax] | LOG: chimeric counts,mismatch rate,unmapped categories | w0 src=genome len=mid ops=JUMP	c225377	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin seedSearchLmax] | chimjunc:only_rustar | w0 src=genome len=mid ops=JUMP	c355928	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin] | LOG: chimeric counts,mismatch rate | w3 src=genome len=mid ops=JUMP	c225365	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [chimSegmentMin] | chimjunc:only_star | w3 src=genome len=mid ops=JUMP	c355995	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outFilterMultimapNmax] | LOG: input length,mismatch rate,unique/multi counts,unmapped categories | w0 src=genome len=mid ops=POLYA	c228505	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outFilterScoreMinOverLread outSAMmultNmax] | LOG: input length,mismatch rate,unique/multi counts,unmapped categories | w0 src=genome len=short ops=POLYA	c228508	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outReadsUnmapped] | unmapped1:only_star | w0 src=genome len=mid ops=POLYA,TRUNC	c387638	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMmultNmax scoreGenomicLengthLog2scale] | LOG: input length,mismatch rate,unique/multi counts,unmapped categories | w0 src=genome len=short ops=POLYA	c228517	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMmultNmax] | LOG: input length,lengths and rates,mismatch rate,splice counts,unique/multi counts | w1 src=tr len=mid ops=DEL	c226386	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMmultNmax] | LOG: input length,lengths and rates,mismatch rate,unique/multi counts,unmapped categories | w0 src=genome len=short ops=-	c226888	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMmultNmax] | LOG: input length,lengths and rates,mismatch rate,unique/multi counts,unmapped categories | w3 src=genome len=short ops=-	c226937	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMmultNmax] | LOG: input length,mismatch rate,unique/multi counts,unmapped categories | w2 src=genome len=mid ops=INS,POLYA,SPLICE	c228503	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMmultNmax] | LOG: input length,mismatch rate,unique/multi counts,unmapped categories | w2 src=genome len=mid ops=POLYA	c228516	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMunmapped readQualityScoreBase seedSearchStartLmax] | SAM: same alignment, QUAL,tagAS,taguT | w0 src=genome len=mid ops=HEADJUNK,INS,JUMP,POLYA	c337903	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMunmapped readQualityScoreBase] | SAM: same alignment, QUAL,tagAS,taguT | w1 src=genome len=mid ops=POLYA	c337902	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMunmapped] | SAM: same alignment, tagAS,tagnM,taguT | w1 src=genome len=mid ops=JUMP,POLYA,SPLICE	c339662	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMunmapped] | SAM: same alignment, tagAS,taguT | w0 src=genome len=mid ops=POLYA	c339917	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq outSAMunmapped] | SAM: same alignment, tagAS,taguT | w1 src=genome len=mid ops=POLYA	c339918	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq seedPerReadNmax] | exit:star=ok,rustar=err,rmsg:Error: alignment error: EXITING because of FATAL error: too many pieces pere rea | w3 src=genome len=short ops=-	c360574	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq] | LOG: input length,mismatch rate | w0 src=genome len=mid ops=DEL,TRUNC	c227840	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq] | LOG: input length,mismatch rate | w0 src=genome len=mid ops=POLYA,TRUNC	c227841	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq] | LOG: input length,mismatch rate | w0 src=genome len=short ops=INS	c227842	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq] | LOG: input length,mismatch rate | w0 src=genome len=short ops=POLYA	c227839	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq] | LOG: input length,mismatch rate | w0 src=genome len=short ops=SUB	c227845	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq] | LOG: input length,mismatch rate,unmapped categories | w0 src=genome len=mid ops=POLYA	c228597	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq] | LOG: input length,mismatch rate,unmapped categories | w0 src=genome len=mid ops=POLYA,TRUNC	c228599	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pAdapterSeq] | LOG: input length,mismatch rate,unmapped categories | w2 src=genome len=short ops=POLYA	c228596	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [clip3pNbases outSAMmode outSAMunmapped] | SAM: same alignment, QUAL,tagAS | w3 src=genome len=mid ops=HEADJUNK,INS	c337624	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outFilterMatchNmin outSAMunmapped readQualityScoreBase] | SAM: same alignment, QUAL,tagAS,tagnM,taguT | w0 src=genome len=mid ops=SUB,TRUNC	c337861	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outFilterMatchNmin outSAMunmapped readQualityScoreBase] | SAM: same alignment, QUAL,tagAS,taguT | w0 src=genome len=mid ops=TRUNC	c337911	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outFilterMatchNmin outSAMunmapped] | SAM: same alignment, tagAS,tagnM,taguT | w3 src=genome len=mid ops=INS,TRUNC	c339683	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outFilterMatchNmin outSAMunmapped] | SAM: same alignment, tagAS,taguT | w0 src=genome len=mid ops=-	c339951	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outFilterMultimapNmax outSAMunmapped] | SAM: same alignment, tagAS,taguT | w2 src=tr len=mid ops=POLYA,SPLICE_MOTIF	c339966	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outFilterMultimapNmax] | LOG: mismatch rate,unique/multi counts,unmapped categories | w0 src=genome len=mid ops=-	c289675	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outFilterMultimapScoreRange outSAMunmapped] | SAM: same alignment, tagAS,tagnM,taguT | w3 src=genome len=mid ops=DEL,SUB,TRUNC	c339668	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outFilterMultimapScoreRange scoreGap] | SAM: same loci, different primary or order | w2 src=genome len=short ops=INS	c339327	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outReadsUnmapped scoreGap] | unmapped1:only_star | w2 src=tr len=short ops=-	c387639	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outReadsUnmapped seedMultimapNmax seedSearchLmax] | unmapped1:only_star | w0 src=genome len=mid ops=-	c387641	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w1 src=genome len=mid ops=HEADJUNK	c386520	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w1 src=genome len=mid ops=TRUNC	c386513	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w1 src=genome len=short ops=-	c386512	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outReadsUnmapped] | unmapped1:only_rustar,unmapped1:only_star | w3 src=genome len=short ops=-	c386511	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMattrIHstart] | SAM: same loci, different primary or order | w2 src=tr len=short ops=-	c338129	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMattributes outSAMmultNmax] | LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts | w4 src=genome len=long ops=DEL,HEADJUNK	c229793	LOG: mismatch rate
+align	align: other output difference	align/SE [outSAMattributes readQualityScoreBase] | SAM: same alignment, QUAL,tagNH | w0 src=genome len=mid ops=-	c338357	SAM: same alignment, tagNH
+align	align: other output difference	align/SE [outSAMattributes readQualityScoreBase] | SAM: same alignment, QUAL,tagNH | w2 src=genome len=mid ops=-	c338358	SAM: same alignment, tagNH
+align	align: other output difference	align/SE [outSAMattributes] | SAM: same alignment, tagNH | w0 src=genome len=mid ops=-	c341339	SAM: same alignment, tagNH
+align	align: other output difference	align/SE [outSAMattributes] | SAM: same alignment, tagNH | w2 src=genome len=mid ops=-	c341341	SAM: same alignment, tagNH
+align	align: other output difference	align/SE [outSAMattributes] | SAM: same alignment, tagNH | w2 src=genome len=mid ops=DEL	c341351	SAM: same alignment, tagNH
+align	align: other output difference	align/SE [outSAMattributes] | SAM: same alignment, tagNH | w2 src=genome len=mid ops=JUMP	c341347	SAM: same alignment, tagNH
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmode outSAMunmapped seedSearchLmax] | SAM: same alignment, QUAL,tagAS,tagnM,taguT | w0 src=genome len=long ops=INS,SPLICE_MOTIF	c337867	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmode outSAMunmapped seedSearchLmax] | SAM: same alignment, QUAL,tagAS,tagnM,taguT | w0 src=genome len=mid ops=HEADJUNK,JUMP	c337853	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmode outSAMunmapped seedSearchLmax] | SAM: same alignment, QUAL,tagAS,taguT | w3 src=genome len=mid ops=POLYA	c337928	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmode outSAMunmapped] | SAM: same alignment, QUAL | w2 src=genome len=short ops=-	c335624	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmode outSAMunmapped] | SAM: same alignment, QUAL | w4 src=genome len=short ops=-	c335625	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmode outSAMunmapped] | SAM: same alignment, QUAL,tagAS | w3 src=genome len=mid ops=INS	c337678	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmode outSAMunmapped] | SAM: same alignment, QUAL,tagAS,tagnM | w3 src=genome len=mid ops=INS,JUMP,TAILJUNK	c337775	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmode outSAMunmapped] | SAM: same alignment, QUAL,tagAS,tagnM | w3 src=genome len=mid ops=INS,POLYA	c337800	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmode outSAMunmapped] | SAM: same alignment, QUAL,tagnM | w3 src=genome len=mid ops=DEL,INS,SUB,TAILJUNK	c338429	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax readQualityScoreBase winBinNbits] | SAM: same alignment, MAPQ,QUAL,tagNH | w0 src=genome len=mid ops=-	c324756	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax readQualityScoreBase winBinNbits] | SAM: same alignment, MAPQ,QUAL,tagNH | w1 src=genome len=mid ops=-	c324757	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax readQualityScoreBase winBinNbits] | SAM: same alignment, MAPQ,QUAL,tagNH | w2 src=genome len=mid ops=-	c324752	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax readQualityScoreBase] | SAM: same alignment, MAPQ,QUAL,tagNH | w3 src=genome len=short ops=HEADJUNK,INS,JUMP	c324758	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax readQualityScoreBase] | SAM: same alignment, QUAL,tagNH | w1 src=genome len=mid ops=HEADJUNK,TRUNC	c338406	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax scoreGap] | LOG: lengths and rates,mismatch rate,unique/multi counts | w2 src=genome len=mid ops=SUB,TRUNC	c234590	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax seedMapMin] | LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts | w4 src=tr len=long ops=INS	c229824	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax seedMapMin] | SAM: same alignment, MAPQ,tagNH | w0 src=genome len=long ops=DEL,INS,TAILJUNK	c324810	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax seedSearchLmax] | LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts | w3 src=tr len=long ops=INS,N	c229736	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax winBinNbits] | LOG: lengths and rates,mismatch rate,unique/multi counts | w4 src=genome len=mid ops=-	c234597	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax winBinNbits] | SAM: same alignment, MAPQ,tagNH | w2 src=genome len=mid ops=-	c324821	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax] | LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts | w3 src=genome len=mid ops=JUMP,SUB	c229796	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w3 src=genome len=mid ops=DEL,INS,JUMP,SUB,TRUNC	c234526	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax] | LOG: lengths and rates,mismatch rate,unique/multi counts | w3 src=genome len=short ops=INS,SUB	c234483	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax] | LOG: mismatch rate,unique/multi counts,unmapped categories | w3 src=tr len=mid ops=SPLICE,TAILJUNK	c289914	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax] | SAM: same alignment, MAPQ,tagNH | w3 src=genome len=long ops=HEADJUNK,JUMP,TRUNC	c324811	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax] | SAM: same alignment, MAPQ,tagNH | w3 src=genome len=short ops=HEADJUNK	c324818	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax] | SAM: same alignment, MAPQ,tagNH | w3 src=tr len=short ops=JUMP,TAILJUNK	c324802	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax] | SAM: same alignment, tagNH | w0 src=genome len=short ops=DEL	c341451	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMmultNmax] | SAM: same alignment, tagNH | w2 src=genome len=mid ops=HEADJUNK,JUMP	c341450	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped readQualityScoreBase seedMapMin] | SAM: same alignment, QUAL,tagAS,tagnM,taguT | w4 src=genome len=mid ops=POLYA	c337884	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped readQualityScoreBase seedMapMin] | SAM: same alignment, QUAL,tagAS,taguT | w4 src=genome len=mid ops=POLYA	c337955	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped readQualityScoreBase seedPerWindowNmax seedSearchStartLmax] | SAM: same alignment, QUAL,tagAS,taguT | w3 src=genome len=mid ops=JUMP,N,POLYA,SPLICE	c337930	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped readQualityScoreBase seedPerWindowNmax] | SAM: same alignment, QUAL,tagAS,tagnM,taguT | w3 src=genome len=mid ops=POLYA,SUB	c337882	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped readQualityScoreBase seedSearchLmax] | SAM: same alignment, QUAL,tagAS,tagnM,taguT | w0 src=genome len=mid ops=HEADJUNK,SUB	c337885	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped readQualityScoreBase seedSearchLmax] | SAM: same alignment, QUAL,tagAS,taguT | w0 src=genome len=mid ops=JUMP,SUB	c337956	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped readQualityScoreBase] | SAM: same alignment, QUAL,tagAS | w3 src=tr len=mid ops=DEL,POLYA	c337717	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped readQualityScoreBase] | SAM: same alignment, QUAL,tagAS,tagnM | w3 src=genome len=mid ops=INS	c337833	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped readQualityScoreBase] | SAM: same alignment, QUAL,tagnM | w3 src=tr len=short ops=JUMP,TAILJUNK	c338445	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped seedMapMin] | SAM: same alignment, tagAS,tagnM,taguT | w1 src=tr len=mid ops=JUMP,SPLICE_MOTIF,TAILJUNK	c339785	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped seedMapMin] | SAM: same alignment, tagAS,taguT | w4 src=genome len=mid ops=DEL,TRUNC	c340147	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped seedPerWindowNmax] | SAM: same alignment, tagAS,tagnM,taguT | w3 src=genome len=long ops=HEADJUNK,POLYA,SPLICE	c339764	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped seedSearchLmax] | SAM: same alignment, tagAS,tagnM,taguT | w1 src=genome len=mid ops=INS	c339819	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped seedSearchLmax] | SAM: same alignment, tagAS,taguT | w1 src=genome len=mid ops=TAILJUNK	c340150	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped winAnchorDistNbins winBinNbits] | SAM: same alignment, tagAS,taguT | w2 src=genome len=short ops=POLYA,TAILJUNK	c339869	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped] | SAM: same alignment, tagAS | w3 src=genome len=mid ops=INS	c339116	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped] | SAM: same alignment, tagAS,tagnM | w3 src=genome len=mid ops=DEL,JUMP,SPLICE,SPLICE_MOTIF	c339505	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped] | SAM: same alignment, tagAS,taguT | w2 src=genome len=mid ops=JUMP,POLYA	c339845	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [outSAMunmapped] | SAM: same alignment, tagAS,taguT | w2 src=tr len=mid ops=JUMP,POLYA	c340071	LOG: mismatch rate
+align	align: other output difference	align/SE [readQualityScoreBase seedSearchLmax] | SAM: same alignment, QUAL,tagAS | w4 src=genome len=long ops=-	c337583	SAM: same alignment, tagAS
+align	only Y10-2 / Y10-5 (no patch)	align/SE [scoreGap] | SAM: same alignment, tagAS | w0 src=genome len=mid ops=HEADJUNK	c339283	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [seedPerReadNmax seedSearchLmax] | exit:star=ok,rustar=err,rmsg:Error: alignment error: EXITING because of FATAL error: too many pieces pere rea | w4 src=genome len=mid ops=INS,POLYA	c360577	LOG: mismatch rate
+align	STAR crash or timeout	align/SE [seedPerWindowNmax seedSearchLmax seedSearchStartLmax] | exit:star=timeout,rustar=ok | w0 src=genome len=mid ops=-	c365596	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/SE [seedPerWindowNmax seedSearchLmax seedSearchStartLmax] | exit:star=timeout,rustar=ok | w3 src=tr len=mid ops=-	c365618	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/SE [seedPerWindowNmax seedSearchLmax] | exit:star=timeout,rustar=ok | w3 src=genome len=long ops=-	c365589	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/SE [seedPerWindowNmax seedSearchLmax] | exit:star=timeout,rustar=ok | w4 src=genome len=long,mid ops=SPLICE_MOTIF,SUB	c365595	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/SE [seedPerWindowNmax seedSearchLmax] | exit:star=timeout,rustar=ok | w4 src=genome len=mid ops=DEL,HEADJUNK,JUMP	c365613	exit:star=timeout,rustar=ok
+align	STAR crash or timeout	align/SE [seedPerWindowNmax seedSearchLmax] | exit:star=timeout,rustar=ok | w4 src=genome len=mid ops=HEADJUNK,JUMP	c365616	exit:star=timeout,rustar=ok
+align	align: other output difference	align/SE [seedSearchLmax] | SAM: same alignment, tagAS | w4 src=tr len=mid ops=-	c339325	SAM: same alignment, tagAS
+align	only Y10-2 / Y10-5 (no patch)	align/SE [seedSearchLmax] | SJ: counts/overhang,only_rustar,only_star | w4 src=genome,tr len=long,mid ops=INS,N,POLYA,SPLICE_MOTIF,SUB	c343423	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [seedSplitMin] | exit:star=sig8,rustar=ok | w1 src=genome len=short ops=-	c365561	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [seedSplitMin] | exit:star=sig8,rustar=ok | w1 src=genome len=short ops=SUB	c365562	LOG: mismatch rate
+align	only Y10-2 / Y10-5 (no patch)	align/SE [seedSplitMin] | exit:star=sig8,rustar=ok | w2 src=genome len=short ops=-	c365560	LOG: mismatch rate
+fasta	exit status differs	fasta/SE [] | exit:star=sig6,rustar=ok	c387650	exit:star=err,rustar=ok,smsg:EXITING because of INPUT ERROR: the genome sequences contain no A,C,G,T bases, t
+fastq	only Y10-2 / Y10-5 (no patch)	fastq/SE [] | LOG: mismatch rate	c387665	LOG: mismatch rate
+fastq	fastq: other output difference	fastq/SE [] | SAM: same alignment, QUAL	c387668	SAM: same alignment, QUAL
+fastq	fastq: other output difference	fastq/SE [] | SAM: same alignment, QUAL,SEQ	c387669	SAM: same alignment, QUAL,SEQ
+fastq	fastq: other output difference	fastq/SE [] | SAM: same alignment, QUAL,SEQ,tag-??_rustar	c387670	SAM: same alignment, QUAL,SEQ,tag-??_rustar
+fastq	fastq: other output difference	fastq/SE [] | SAM: same alignment, QUAL,tag-??_rustar	c387671	SAM: same alignment, QUAL,tag-??_rustar
+fastq	fastq: other output difference	fastq/SE [] | SAM: same alignment, SEQ	c387672	SAM: same alignment, SEQ
+fastq	exit status differs	fastq/SE [] | exit:star=ok,rustar=err,rmsg:Error: I* error: invalid UTF-# in read name: incomplete utf-# byte sequence from	c387679	exit:star=ok,rustar=err,rmsg:Error: I* error: invalid UTF-# in read name: incomplete utf-# byte sequence from
+fastq	exit status differs	fastq/SE [] | exit:star=ok,rustar=err,rmsg:Error: I* error: invalid UTF-# in read name: invalid utf-# sequence of # bytes f	c387680	exit:star=ok,rustar=err,rmsg:Error: I* error: invalid UTF-# in read name: invalid utf-# sequence of # bytes f
+fastq	exit status differs	fastq/SE [] | exit:star=ok,rustar=err,rmsg:Error: I* error: invalid description prefix (<unknown>)	c387681	exit:star=ok,rustar=err,rmsg:Error: I* error: invalid description prefix (<unknown>)
+fastq	exit status differs	fastq/SE [] | exit:star=ok,rustar=err,rmsg:Error: I* error: invalid input parameter (<unknown>)	c387682	exit:star=ok,rustar=err,rmsg:Error: I* error: invalid input parameter (<unknown>)
+fastq	exit status differs	fastq/SE [] | exit:star=ok,rustar=err,rmsg:Error: I* error: invalid name prefix (<unknown>)	c387683	exit:star=ok,rustar=err,rmsg:Error: I* error: invalid name prefix (<unknown>)
+fastq	exit status differs	fastq/SE [] | exit:star=ok,rustar=err,rmsg:panic@src/io/fastq.rs:472	c387685	exit:star=ok,rustar=err,rmsg:Error: I* error: invalid input parameter (<unknown>)
+gtf	STAR crash or timeout	gtf/SE [] | exit:star=sig11,rustar=err,rmsg:Error: GTF parsing error: Exon missing transcript_id attribute	c387698	exit:star=sig11,rustar=err,rmsg:Error: GTF parsing error: annotated junction #..# (#-based genome coordinates) l
+gtf	STAR crash or timeout	gtf/SE [] | exit:star=sig11,rustar=err,rmsg:Error: GTF parsing error: Failed to read line #: stream did not contain valid UT	c387699	exit:star=sig11,rustar=err,rmsg:Error: GTF parsing error: annotated junction #..# (#-based genome coordinates) l
+gtf	STAR crash or timeout	gtf/SE [] | exit:star=sig11,rustar=err,rmsg:panic@src/junction/sjdb_insert.rs:234	c387700	exit:star=sig11,rustar=err,rmsg:Error: GTF parsing error: annotated junction #..# (#-based genome coordinates) l
+gtf	STAR crash or timeout	gtf/SE [] | exit:star=sig11,rustar=ok	c387701	exit:star=sig11,rustar=err,rmsg:Error: GTF parsing error: annotated junction #..# (#-based genome coordinates) l
+solo	exit status differs	solo/SE [soloFeatures] | exit:star=ok,rustar=err,rmsg:error: unsupported --soloFeatures *; supported: Gene, GeneFull, SJ, Velocyto, Tr | w2 src=genome len=mid ops=-	c388668	exit:star=ok,rustar=err,rmsg:error: unsupported --soloFeatures *; supported: Gene, GeneFull, SJ, Velocyto, Tr

@@ -1,0 +1,14 @@
+diff -ruN a/source/ReadAlign_mapOneRead.cpp b/source/ReadAlign_mapOneRead.cpp
+--- a/source/ReadAlign_mapOneRead.cpp
++++ b/source/ReadAlign_mapOneRead.cpp
+@@ -82,7 +82,9 @@
+                     // off by default.
+                     uint Shift = iDir==0 ? ( splitR[0][ip] + istart*Lstart ) : \
+                                    ( splitR[0][ip] + splitR[1][ip] - istart*Lstart-1); //choose Shift for forward or reverse
+-                    uint seedLength = min(P.seedSearchLmax, iDir==0 ? (splitR[0][ip] + splitR[1][ip]-Shift):(Shift+1) );
++                    //the backward search is bounded by the start of the good piece, not of the read:
++                    //bases before the piece are N or the mate spacer, which the SAindex prefix cannot encode
++                    uint seedLength = min(P.seedSearchLmax, iDir==0 ? (splitR[0][ip] + splitR[1][ip]-Shift):(Shift+1-splitR[0][ip]) );
+                     maxMappableLength2strands(Shift, seedLength, iDir, 0, mapGen.nSA-1, L, splitR[2][ip]);//L=max mappable length, unique or multiple
+                 };
+ 

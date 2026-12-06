@@ -1,0 +1,9 @@
+star exit=0
+rustar exit=0
+differs: exonGeTrInfo.tab
+differs: exonInfo.tab
+differs: geneInfo.tab
+differs: genomeParameters.txt
+differs: Log.out
+differs: sjdbList.fromGTF.out.tab
+differs: transcriptInfo.tab

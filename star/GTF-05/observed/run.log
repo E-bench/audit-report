@@ -1,0 +1,7 @@
+star exit=0
+rustar exit=0
+differs: geneInfo.tab
+differs: genomeParameters.txt
+differs: Log.out
+differs: sjdbInfo.txt
+differs: sjdbList.out.tab

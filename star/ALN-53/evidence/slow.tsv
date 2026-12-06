@@ -1,0 +1,6 @@
+c192211	not run with STAR_ref (rustar_ALLRS vs STAR_ref, 40-min limit: SAM SJ LOG; STAR 36 s)	SAM SJ LOG	RC-D16: read r0 unmapped in rustar (recursion limit reached), 3 loci in STAR; no recommended patch
+c365589	not run with STAR_ref (rustar_ALLRS vs STAR_ref, 40-min limit: SAME; STAR 498 s)	SAME	nothing (the recorded difference is STAR's run time)
+c365618	not run with STAR_ref (rustar_ALLRS vs STAR_ref, 40-min limit: SAME; STAR 552 s)	SAME	nothing (the recorded difference is STAR's run time)
+c192167	not run with STAR_ref (rustar_ALLRS vs STAR_ref, 40-min limit: SAME; STAR 316 s)	SAME	nothing (the recorded difference is STAR's run time)
+c192166	not run with STAR_ref (rustar_ALLRS vs STAR_ref, 40-min limit: STAR time-out)	STAR time-out after 40 min; rustar maps r0 (100M / 100M)	RC-D16: STAR did not finish within 40 minutes (908 seeds in one window); nothing to compare
+c192163	not run with STAR_ref (rustar_ALLRS vs STAR_ref, 40-min limit: exit star=103 rustar=1; STAR 581 s)	exit star=103 rustar=1; SAM (records of r0 written by rustar before the error)	nothing (both tools stop with "too many pieces"; rustar has written r0 before, STAR nothing)

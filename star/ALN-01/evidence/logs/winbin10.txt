@@ -1,0 +1,164 @@
+######## c059678
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1a2
+> r0	165	*	0	0	*	ctg5	27	0	AGAAGTCATC	IIIIIIIIII	NH:i:0	HI:i:0	AS:i:62	nM:i:0	uT:A:4
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c295438
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+######## c059671
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c298766
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c320739
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c341559
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c343457
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c344694
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c163102
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+0a1
+> r0	69	*	0	0	*	ctg4	12	0	T	I	NH:i:0	HI:i:0	AS:i:119	nM:i:1	uT:A:4
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c344723
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c156289
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c156748
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c158512
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c339116
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c339505
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+14c14
+<  Mismatch rate per base, % |	-nan%
+---
+>  Mismatch rate per base, % |	0.00%
+######## c192396
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c365729
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c381794
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c209303
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c382642
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c382669
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- ReadsPerGene.out.tab (STAR < > rustar)
+--- Log.final.out
+######## c111553
+star genomeGenerate exit=0 rustar genomeGenerate exit=0 star exit=0 rustar exit=0 
+--- Aligned.out.sam (STAR < > rustar)
+1d0
+< r0	163	ctg19	178	255	100M	=	328	250	ATTCTAGACC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+2a2
+> r0	163	ctg19	178	255	100M	=	328	250	ATTCTAGACC..100	IIIIIIIIII..100	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+--- SJ.out.tab (STAR < > rustar)
+grep: out/rustar/SJ.out.tab: No such file or directory
+--- Log.final.out
+LOOP_DONE

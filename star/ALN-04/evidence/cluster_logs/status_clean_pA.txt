@@ -1,0 +1,47 @@
+c000257 SAME
+c000261 SAME
+c000262 SAME
+c000263 SAME
+c000726 DIFF Aligned.out.sam
+c000731 DIFF Aligned.out.sam
+c000732 DIFF Aligned.out.sam
+c000744 DIFF Aligned.out.sam
+c000763 DIFF Aligned.out.sam
+c001144 DIFF Aligned.out.sam
+c001158 DIFF Aligned.out.sam
+c001466 DIFF Aligned.out.sam
+c001470 DIFF Aligned.out.sam
+c001471 DIFF Aligned.out.sam
+c001500 DIFF Aligned.out.sam
+c001711 DIFF Aligned.out.sam
+c001839 DIFF Aligned.out.sam Log
+c001998 SAME
+c004009 SAME
+c004038 SAME
+c004054 SAME
+c004131 SAME
+c004133 SAME
+c004143 SAME
+c004163 SAME
+c004243 SAME
+c004276 DIFF Aligned.out.sam
+c004277 DIFF Aligned.out.sam
+c004288 DIFF Aligned.out.sam
+c004364 DIFF Aligned.out.sam
+c004371 DIFF Aligned.out.sam
+c004372 DIFF Aligned.out.sam
+c004374 DIFF Aligned.out.sam
+c004383 DIFF Aligned.out.sam
+c004392 DIFF Aligned.out.sam
+c004398 DIFF Aligned.out.sam
+c004401 DIFF Aligned.out.sam Log
+c004403 DIFF Aligned.out.sam Log
+c004409 DIFF Aligned.out.sam Log
+c004411 SAME
+c004414 SAME
+c004491 SAME
+c004492 SAME
+c004494 SAME
+c004496 SAME
+c004508 DIFF Solo
+RUN_DONE

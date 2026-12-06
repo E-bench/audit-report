@@ -1,0 +1,57 @@
+{
+ "id": "SOLO-06",
+ "title": "rustar also writes a Gene/ output tree (internal fallback feature)",
+ "area": "STARsolo",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar bug",
+ "parameters": "--soloFeatures SJ (no Gene/GeneFull)",
+ "default_params": false,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c441737",
+ "other_bugs_in_input": [
+  "ALN-01",
+  "SOLO-04"
+ ],
+ "difference": "differs: `Solo.out/Gene/Features.stats` differs; `Solo.out/Gene/Summary.csv` differs; `Solo.out/Gene/UMIperCellSorted.txt` differs; `Solo.out/Gene/filtered/barcodes.tsv` differs; `Solo.out/Gene/filtered/features.tsv` differs; 7 more files",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "SOLO-06",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Solo.out/Gene/Features.stats` differs; `Solo.out/Gene/Summary.csv` differs; `Solo.out/Gene/UMIperCellSorted.txt` differs; `Solo.out/Gene/filtered/barcodes.tsv` differs; `Solo.out/Gene/filtered/features.tsv` differs; 7 more files",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "same",
+   "differs": false
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

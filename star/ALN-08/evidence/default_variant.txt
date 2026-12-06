@@ -1,0 +1,1672 @@
+######## c154616 alignEndsType	PE	SAM: same alignment, tagAS
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c156471 alignEndsType	PE	SAM: same loci, different primary or order
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c160980 alignEndsType	PE	SJ: counts/overhang,only_rustar
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+rustar:
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	69	*	0	0	*	chr2	4437	0	NH:i:0	HI:i:0	AS:i:154	nM:i:0	uT:A:4
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+rustar:
+r0	83	chr1	22325	255	11M417N89M	=	22070	-772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r0	163	chr1	22070	255	8S30M113N62M	=	22325	772	NH:i:1	HI:i:1	AS:i:194	nM:i:0
+r1	137	chr2	4437	255	86M655N68M41S	*	0	0	NH:i:1	HI:i:1	AS:i:154	nM:i:0
+######## c161220 alignEndsType	PE	SJ: counts/overhang,only_rustar,only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22266	255	8S70M417N22M	=	22266	646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+r1	147	chr1	22266	255	8S70M417N159M	=	22266	-646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+rustar:
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22266	255	8S70M417N22M	=	22266	646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+r1	147	chr1	22266	255	8S70M417N159M	=	22266	-646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22266	255	8S70M417N22M	=	22266	646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+r1	147	chr1	22266	255	8S70M417N159M	=	22266	-646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+rustar:
+r0	83	chr1	22255	255	22M	=	22075	-202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r0	163	chr1	22075	255	13S25M113N62M	=	22255	202	NH:i:1	HI:i:1	AS:i:107	nM:i:1
+r1	99	chr1	22266	255	8S70M417N22M	=	22266	646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+r1	147	chr1	22266	255	8S70M417N159M	=	22266	-646	NH:i:1	HI:i:1	AS:i:323	nM:i:0
+######## c162962 alignEndsType	PE	SJ: only_rustar,only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	153	chr1	1	3	108M13S	*	0	0	NH:i:2	HI:i:1	AS:i:106	nM:i:0
+r0	409	chr1	1	3	108M18344N13M	*	0	0	NH:i:2	HI:i:2	AS:i:105	nM:i:6
+r1	99	chr1	335	255	14S6M11629N80M	=	12150	11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+r1	147	chr1	12150	255	15M	=	335	-11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+rustar:
+r0	101	*	0	0	*	chr1	1	0	NH:i:0	HI:i:0	AS:i:106	nM:i:0	uT:A:4
+r0	153	chr1	1	255	108M13S	*	0	0	NH:i:1	HI:i:1	AS:i:106	nM:i:0
+r1	99	chr1	335	255	14S6M11629N80M	=	12150	11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+r1	147	chr1	12150	255	15M	=	335	-11830	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+--- SJ.out.tab
+STAR:
+chr1	109	18452	1	1	0	0	1	13
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	50.00%
+<  Average mapped length |	101.00
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	104.50
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c141499 alignMatesGapMax	PE	SAM: same alignment, FLAG
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+rustar:
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+rustar:
+r0	83	KI270728.1	4344	255	119M15S	=	4344	-119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+r0	163	KI270728.1	4344	255	100M	=	4344	119	NH:i:1	HI:i:1	AS:i:217	nM:i:0
+######## c188700 alignWindowsPerReadNmax	PE	exit:star=sig11,rustar=ok
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c361086 alignWindowsPerReadNmax	SE	exit:star=sig11,rustar=ok
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c163032 alignWindowsPerReadNmax	PE	SJ: only_rustar,only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg4	24	255	88M120N6M6S	*	0	0	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+r1	16	ctg19	36	255	65M120N34M1S	*	0	0	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+rustar:
+r1	16	ctg19	36	255	65M120N34M1S	*	0	0	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+--- SJ.out.tab
+STAR:
+ctg4	112	231	1	1	1	1	0	6
+ctg19	101	220	2	2	1	1	0	34
+rustar:
+ctg19	101	220	2	2	1	1	0	34
+<  Uniquely mapped reads number |	2
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	96.50
+<  Number of splices: Total |	2
+<  Number of splices: Annotated (sjdb) |	2
+<  Number of splices: GT/AG |	2
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	50.00%
+>  Average mapped length |	99.00
+>  Number of splices: Total |	1
+>  Number of splices: Annotated (sjdb) |	1
+>  Number of splices: GT/AG |	1
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg4	24	255	88M120N6M6S	*	0	0	NH:i:1	HI:i:1	AS:i:94	nM:i:0
+r1	16	ctg19	36	255	65M120N34M1S	*	0	0	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+rustar:
+r1	16	ctg19	36	255	65M120N34M1S	*	0	0	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+--- SJ.out.tab
+STAR:
+ctg4	112	231	1	1	1	1	0	6
+ctg19	101	220	2	2	1	1	0	34
+rustar:
+ctg19	101	220	2	2	1	1	0	34
+<  Uniquely mapped reads number |	2
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	96.50
+<  Number of splices: Total |	2
+<  Number of splices: Annotated (sjdb) |	2
+<  Number of splices: GT/AG |	2
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	50.00%
+>  Average mapped length |	99.00
+>  Number of splices: Total |	1
+>  Number of splices: Annotated (sjdb) |	1
+>  Number of splices: GT/AG |	1
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+######## c344638 alignWindowsPerReadNmax	SE	SJ: only_rustar,only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+--- SJ.out.tab
+STAR:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+rustar:
+ctg19	101	220	2	2	1	1	0	24
+<  Uniquely mapped reads number |	2
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	158.50
+<  Number of splices: Total |	2
+<  Number of splices: Annotated (sjdb) |	2
+<  Number of splices: GT/AG |	2
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	50.00%
+>  Average mapped length |	226.00
+>  Number of splices: Total |	1
+>  Number of splices: Annotated (sjdb) |	1
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	1.89%
+<  Deletion rate per base |	4.10%
+>  Mismatch rate per base, % |	0.44%
+>  Deletion rate per base |	5.75%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+r1	16	ctg18	30	255	9S82M120N9M	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:5
+rustar:
+r0	16	ctg19	9	255	22S92M120N24M13D110M20S	*	0	0	NH:i:1	HI:i:1	AS:i:196	nM:i:1
+--- SJ.out.tab
+STAR:
+ctg18	112	231	2	2	1	1	0	9
+ctg19	101	220	2	2	1	1	0	24
+rustar:
+ctg19	101	220	2	2	1	1	0	24
+<  Uniquely mapped reads number |	2
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	158.50
+<  Number of splices: Total |	2
+<  Number of splices: Annotated (sjdb) |	2
+<  Number of splices: GT/AG |	2
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	50.00%
+>  Average mapped length |	226.00
+>  Number of splices: Total |	1
+>  Number of splices: Annotated (sjdb) |	1
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	1.89%
+<  Deletion rate per base |	4.10%
+>  Mismatch rate per base, % |	0.44%
+>  Deletion rate per base |	5.75%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+######## c171460 chimSegmentMin	PE	chimjunc:only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c355995 chimSegmentMin	SE	chimjunc:only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c000004 chimSegmentMin	PE	LOG: chimeric counts
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c225316 chimSegmentMin	SE	LOG: chimeric counts
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c000059 chimSegmentMin	PE	LOG: chimeric counts,mismatch rate
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c225365 chimSegmentMin	SE	LOG: chimeric counts,mismatch rate
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c180831 clip3pAdapterMMp	PE	exit:star=ok,rustar=err,rmsg:error: unexpected argument * found
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c225575 clip3pAdapterSeq	SE	LOG: input length
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c227839 clip3pAdapterSeq	SE	LOG: input length,mismatch rate
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c228596 clip3pAdapterSeq	SE	LOG: input length,mismatch rate,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c228919 clip3pAdapterSeq	SE	LOG: input length,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c184743 clip3pAfterAdapterNbases	PE	exit:star=ok,rustar=err,rmsg:error: unexpected argument * found
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c186704 clip5pAfterAdapterNbases	PE	exit:star=ok,rustar=err,rmsg:error: unexpected argument * found
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c048209 outFilterMultimapNmax	PE	LOG: mismatch rate,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c289675 outFilterMultimapNmax	SE	LOG: mismatch rate,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c156125 outFilterMultimapScoreRange	PE	SAM: same alignment, tagAS
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c161098 outFilterMultimapScoreRange	PE	SJ: counts/overhang,only_rustar
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c163067 outFilterMultimapScoreRange	PE	SJ: only_rustar,only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	chrM	3497	255	35M425N65M	=	4072	658	NH:i:1	HI:i:1	AS:i:183	nM:i:0
+r0	147	chrM	4072	255	83M17S	=	3497	-658	NH:i:1	HI:i:1	AS:i:183	nM:i:0
+r1	89	chr2	7077	255	16S148M452N156M	*	0	0	NH:i:1	HI:i:1	AS:i:304	nM:i:0
+rustar:
+r0	99	chrM	3497	255	35M425N65M	=	4072	658	NH:i:1	HI:i:1	AS:i:183	nM:i:0
+r0	147	chrM	4072	255	83M17S	=	3497	-658	NH:i:1	HI:i:1	AS:i:183	nM:i:0
+r1	89	chr2	7077	255	16S148M452N156M	*	0	0	NH:i:1	HI:i:1	AS:i:304	nM:i:0
+r1	165	*	0	0	*	chr2	7077	0	NH:i:0	HI:i:0	AS:i:304	nM:i:0	uT:A:4
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c209483 outReadsUnmapped	PE	unmapped1:only_rustar
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg19	351	255	1S20M	*	0	0	NH:i:1	HI:i:1	AS:i:19	nM:i:0
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	20.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg19	351	255	1S20M	*	0	0	NH:i:1	HI:i:1	AS:i:19	nM:i:0
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	20.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c382835 outReadsUnmapped	SE	unmapped1:only_rustar
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg19	51	255	1S50M120N49M	*	0	0	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+rustar:
+--- SJ.out.tab
+STAR:
+ctg19	101	220	2	2	1	1	0	49
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	99.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg19	51	255	1S50M120N49M	*	0	0	NH:i:1	HI:i:1	AS:i:99	nM:i:0
+rustar:
+--- SJ.out.tab
+STAR:
+ctg19	101	220	2	2	1	1	0	49
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	99.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c215508 outReadsUnmapped	PE	unmapped1:only_rustar,unmapped1:only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c386511 outReadsUnmapped	SE	unmapped1:only_rustar,unmapped1:only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c217472 outReadsUnmapped	PE	unmapped2:only_rustar
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	ctg19	351	255	1S20M	=	351	20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+r0	83	ctg19	351	255	1S20M	=	351	-20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	40.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	ctg19	351	255	1S20M	=	351	20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+r0	83	ctg19	351	255	1S20M	=	351	-20	NH:i:1	HI:i:1	AS:i:39	nM:i:0
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	40.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c223497 outReadsUnmapped	PE	unmapped2:only_rustar,unmapped2:only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c154558 outSAMattributes	PE	SAM: same alignment, tag-XS_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c338559 outSAMattributes	SE	SAM: same alignment, tag-XS_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c158298 outSAMattributes	PE	SAM: same alignment, tagNH
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c341339 outSAMattributes	SE	SAM: same alignment, tagNH
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c163040 outSAMattributes	PE	SJ: only_rustar,only_star
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c142563 outSAMattrIHstart	PE	SAM: same loci, different primary or order
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+######## c338129 outSAMattrIHstart	SE	SAM: same loci, different primary or order
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c229274 outSAMmultNmax	SE	LOG: lengths and rates
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg12	337	255	12M	*	0	0	NH:i:1	HI:i:1	AS:i:11	nM:i:0
+rustar:
+r0	16	ctg19	455	255	10M2S	*	0	0	NH:i:1	HI:i:1	AS:i:9	nM:i:0
+<  Average mapped length |	12.00
+>  Average mapped length |	10.00
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg12	337	255	12M	*	0	0	NH:i:1	HI:i:1	AS:i:11	nM:i:0
+rustar:
+r0	16	ctg19	455	255	10M2S	*	0	0	NH:i:1	HI:i:1	AS:i:9	nM:i:0
+<  Average mapped length |	12.00
+>  Average mapped length |	10.00
+######## c000707 outSAMmultNmax	PE	LOG: lengths and rates,mismatch rate
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	ctg15	78	255	2S13M	=	78	13	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+r0	83	ctg15	78	255	2S13M	=	78	-13	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+rustar:
+r0	83	ctg4	314	255	14M1S	=	314	-14	NH:i:1	HI:i:1	AS:i:23	nM:i:2
+r0	163	ctg4	314	255	14M1S	=	314	14	NH:i:1	HI:i:1	AS:i:23	nM:i:2
+<  Average mapped length |	26.00
+>  Average mapped length |	28.00
+<  Mismatch rate per base, % |	0.00%
+>  Mismatch rate per base, % |	7.14%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	ctg15	78	255	2S13M	=	78	13	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+r0	83	ctg15	78	255	2S13M	=	78	-13	NH:i:1	HI:i:1	AS:i:25	nM:i:0
+rustar:
+r0	83	ctg4	314	255	14M1S	=	314	-14	NH:i:1	HI:i:1	AS:i:23	nM:i:2
+r0	163	ctg4	314	255	14M1S	=	314	14	NH:i:1	HI:i:1	AS:i:23	nM:i:2
+<  Average mapped length |	26.00
+>  Average mapped length |	28.00
+<  Mismatch rate per base, % |	0.00%
+>  Mismatch rate per base, % |	7.14%
+######## c229435 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg18	397	255	1S15M	*	0	0	NH:i:1	HI:i:1	AS:i:14	nM:i:0
+rustar:
+r0	16	ctg13	587	255	16M	*	0	0	NH:i:1	HI:i:1	AS:i:9	nM:i:3
+<  Average mapped length |	15.00
+>  Average mapped length |	16.00
+<  Mismatch rate per base, % |	0.00%
+>  Mismatch rate per base, % |	18.75%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg18	397	255	1S15M	*	0	0	NH:i:1	HI:i:1	AS:i:14	nM:i:0
+rustar:
+r0	16	ctg13	587	255	16M	*	0	0	NH:i:1	HI:i:1	AS:i:9	nM:i:3
+<  Average mapped length |	15.00
+>  Average mapped length |	16.00
+<  Mismatch rate per base, % |	0.00%
+>  Mismatch rate per base, % |	18.75%
+######## c229617 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,splice counts
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg13	483	255	1S11M	*	0	0	NH:i:1	HI:i:1	AS:i:10	nM:i:0
+rustar:
+r0	0	ctg19	67	255	5M417N7M	*	0	0	NH:i:1	HI:i:1	AS:i:8	nM:i:1
+<  Average mapped length |	11.00
+<  Number of splices: Total |	0
+>  Average mapped length |	12.00
+>  Number of splices: Total |	1
+<  Number of splices: GT/AG |	0
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	0.00%
+>  Mismatch rate per base, % |	8.33%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg13	483	255	1S11M	*	0	0	NH:i:1	HI:i:1	AS:i:10	nM:i:0
+rustar:
+r0	0	ctg19	67	255	5M417N7M	*	0	0	NH:i:1	HI:i:1	AS:i:8	nM:i:1
+<  Average mapped length |	11.00
+<  Number of splices: Total |	0
+>  Average mapped length |	12.00
+>  Number of splices: Total |	1
+<  Number of splices: GT/AG |	0
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	0.00%
+>  Mismatch rate per base, % |	8.33%
+######## c000874 outSAMmultNmax	PE	LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	83	chr1	2009	3	72M2917N12M16S	=	199	-4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	419	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+r0	339	chr1	2009	3	69M2924N8M23S	=	199	-4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+rustar:
+r0	83	chr1	2009	255	72M2917N12M16S	=	199	-4811	NH:i:1	HI:i:1	AS:i:166	nM:i:7
+r0	163	chr1	199	255	100M	=	2009	4811	NH:i:1	HI:i:1	AS:i:166	nM:i:7
+--- SJ.out.tab
+STAR:
+chr1	2081	4997	1	1	0	0	1	12
+rustar:
+chr1	2081	4997	1	1	0	1	0	12
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+<  Number of splices: Total |	0
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	184.00
+>  Number of splices: Total |	1
+<  Number of splices: GT/AG |	0
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	3.80%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	163	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	83	chr1	2009	3	72M2917N12M16S	=	199	-4811	NH:i:2	HI:i:1	AS:i:166	nM:i:7
+r0	419	chr1	199	3	100M	=	2009	4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+r0	339	chr1	2009	3	69M2924N8M23S	=	199	-4811	NH:i:2	HI:i:2	AS:i:165	nM:i:0
+rustar:
+r0	83	chr1	2009	255	72M2917N12M16S	=	199	-4811	NH:i:1	HI:i:1	AS:i:166	nM:i:7
+r0	163	chr1	199	255	100M	=	2009	4811	NH:i:1	HI:i:1	AS:i:166	nM:i:7
+--- SJ.out.tab
+STAR:
+chr1	2081	4997	1	1	0	0	1	12
+rustar:
+chr1	2081	4997	1	1	0	1	0	12
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+<  Number of splices: Total |	0
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	184.00
+>  Number of splices: Total |	1
+<  Number of splices: GT/AG |	0
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	3.80%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+######## c229796 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	256	ctg0	1	3	12M	*	0	0	NH:i:2	HI:i:1	AS:i:9	nM:i:1
+r0	16	ctg18	116	3	6M199N6M	*	0	0	NH:i:2	HI:i:2	AS:i:10	nM:i:0
+rustar:
+r0	16	ctg18	116	255	6M199N6M	*	0	0	NH:i:1	HI:i:1	AS:i:10	nM:i:0
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+<  Number of splices: Total |	0
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	12.00
+>  Number of splices: Total |	1
+<  Number of splices: GT/AG |	0
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	256	ctg0	1	3	12M	*	0	0	NH:i:2	HI:i:1	AS:i:9	nM:i:1
+r0	16	ctg18	116	3	6M199N6M	*	0	0	NH:i:2	HI:i:2	AS:i:10	nM:i:0
+rustar:
+r0	16	ctg18	116	255	6M199N6M	*	0	0	NH:i:1	HI:i:1	AS:i:10	nM:i:0
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+<  Number of splices: Total |	0
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	12.00
+>  Number of splices: Total |	1
+<  Number of splices: GT/AG |	0
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+######## c002316 outSAMmultNmax	PE	LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg6	43	255	1S69M120N30M	*	0	0	NH:i:1	HI:i:1	AS:i:97	nM:i:1
+rustar:
+--- SJ.out.tab
+STAR:
+ctg6	112	231	2	2	1	1	0	30
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	99.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Mismatch rate per base, % |	1.01%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg6	43	255	1S69M120N30M	*	0	0	NH:i:1	HI:i:1	AS:i:97	nM:i:1
+rustar:
+--- SJ.out.tab
+STAR:
+ctg6	112	231	2	2	1	1	0	30
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	99.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Mismatch rate per base, % |	1.01%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c232881 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,splice counts,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg19	59	255	1S42M120N57M	*	0	0	NH:i:1	HI:i:1	AS:i:97	nM:i:1
+rustar:
+--- SJ.out.tab
+STAR:
+ctg19	101	220	2	2	1	1	0	42
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	99.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Mismatch rate per base, % |	1.01%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg19	59	255	1S42M120N57M	*	0	0	NH:i:1	HI:i:1	AS:i:97	nM:i:1
+rustar:
+--- SJ.out.tab
+STAR:
+ctg19	101	220	2	2	1	1	0	42
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	99.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Mismatch rate per base, % |	1.01%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c002729 outSAMmultNmax	PE	LOG: lengths and rates,mismatch rate,unique/multi counts
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg12	541	3	10M3S	=	541	10	NH:i:2	HI:i:1	AS:i:19	nM:i:0
+r0	147	ctg12	541	3	10M3S	=	541	-10	NH:i:2	HI:i:1	AS:i:19	nM:i:0
+r0	419	ctg11	361	3	3S10M	=	361	10	NH:i:2	HI:i:2	AS:i:19	nM:i:0
+r0	339	ctg11	361	3	3S10M	=	361	-10	NH:i:2	HI:i:2	AS:i:19	nM:i:0
+rustar:
+r0	83	ctg11	361	255	3S10M	=	361	-10	NH:i:1	HI:i:1	AS:i:19	nM:i:0
+r0	163	ctg11	361	255	3S10M	=	361	10	NH:i:1	HI:i:1	AS:i:19	nM:i:0
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	20.00
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg12	541	3	10M3S	=	541	10	NH:i:2	HI:i:1	AS:i:19	nM:i:0
+r0	147	ctg12	541	3	10M3S	=	541	-10	NH:i:2	HI:i:1	AS:i:19	nM:i:0
+r0	419	ctg11	361	3	3S10M	=	361	10	NH:i:2	HI:i:2	AS:i:19	nM:i:0
+r0	339	ctg11	361	3	3S10M	=	361	-10	NH:i:2	HI:i:2	AS:i:19	nM:i:0
+rustar:
+r0	83	ctg11	361	255	3S10M	=	361	-10	NH:i:1	HI:i:1	AS:i:19	nM:i:0
+r0	163	ctg11	361	255	3S10M	=	361	10	NH:i:1	HI:i:1	AS:i:19	nM:i:0
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	20.00
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+######## c234483 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,unique/multi counts
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg4	422	3	3S9M	*	0	0	NH:i:2	HI:i:1	AS:i:8	nM:i:0
+r0	272	ctg16	91	3	8M4S	*	0	0	NH:i:2	HI:i:2	AS:i:7	nM:i:0
+rustar:
+r0	16	ctg16	91	255	8M4S	*	0	0	NH:i:1	HI:i:1	AS:i:7	nM:i:0
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	8.00
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg4	422	3	3S9M	*	0	0	NH:i:2	HI:i:1	AS:i:8	nM:i:0
+r0	272	ctg16	91	3	8M4S	*	0	0	NH:i:2	HI:i:2	AS:i:7	nM:i:0
+rustar:
+r0	16	ctg16	91	255	8M4S	*	0	0	NH:i:1	HI:i:1	AS:i:7	nM:i:0
+<  Uniquely mapped reads number |	0
+<  Uniquely mapped reads % |	0.00%
+<  Average mapped length |	0.00
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	8.00
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+######## c003963 outSAMmultNmax	PE	LOG: lengths and rates,mismatch rate,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg11	316	255	68M32S	*	0	0	NH:i:1	HI:i:1	AS:i:66	nM:i:0
+r1	0	ctg18	102	255	100M	*	0	0	NH:i:1	HI:i:1	AS:i:96	nM:i:1
+rustar:
+<  Uniquely mapped reads number |	2
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	84.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Mismatch rate per base, % |	0.60%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	2
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg11	316	255	68M32S	*	0	0	NH:i:1	HI:i:1	AS:i:66	nM:i:0
+r1	0	ctg18	102	255	100M	*	0	0	NH:i:1	HI:i:1	AS:i:96	nM:i:1
+rustar:
+<  Uniquely mapped reads number |	2
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	84.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Mismatch rate per base, % |	0.60%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	2
+>  % of reads unmapped: too short |	100.00%
+######## c237159 outSAMmultNmax	SE	LOG: lengths and rates,mismatch rate,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg6	751	255	99M1S	*	0	0	NH:i:1	HI:i:1	AS:i:95	nM:i:1
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	99.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Mismatch rate per base, % |	1.01%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg6	751	255	99M1S	*	0	0	NH:i:1	HI:i:1	AS:i:95	nM:i:1
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	99.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Mismatch rate per base, % |	1.01%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c005818 outSAMmultNmax	PE	LOG: lengths and rates,splice counts,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg6	70	255	25S42M120N33M	*	0	0	NH:i:1	HI:i:1	AS:i:75	nM:i:0
+rustar:
+--- SJ.out.tab
+STAR:
+ctg6	112	231	2	2	1	1	0	33
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	75.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg6	70	255	25S42M120N33M	*	0	0	NH:i:1	HI:i:1	AS:i:75	nM:i:0
+rustar:
+--- SJ.out.tab
+STAR:
+ctg6	112	231	2	2	1	1	0	33
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	75.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c241800 outSAMmultNmax	SE	LOG: lengths and rates,splice counts,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg12	30	255	3S82M120N15M	*	0	0	NH:i:1	HI:i:1	AS:i:97	nM:i:0
+rustar:
+--- SJ.out.tab
+STAR:
+ctg12	112	231	1	1	1	1	0	15
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	97.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg12	30	255	3S82M120N15M	*	0	0	NH:i:1	HI:i:1	AS:i:97	nM:i:0
+rustar:
+--- SJ.out.tab
+STAR:
+ctg12	112	231	1	1	1	1	0	15
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	97.00
+<  Number of splices: Total |	1
+<  Number of splices: Annotated (sjdb) |	1
+<  Number of splices: GT/AG |	1
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+>  Number of splices: Total |	0
+>  Number of splices: Annotated (sjdb) |	0
+>  Number of splices: GT/AG |	0
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c243085 outSAMmultNmax	SE	LOG: lengths and rates,unique/multi counts
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg6	641	255	100M	*	0	0	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+r1	16	ctg13	81	1	3S9M	*	0	0	NH:i:3	HI:i:1	AS:i:8	nM:i:0
+r1	272	ctg3	121	1	4S8M	*	0	0	NH:i:3	HI:i:2	AS:i:7	nM:i:0
+r1	256	ctg4	325	1	8M4S	*	0	0	NH:i:3	HI:i:3	AS:i:7	nM:i:0
+rustar:
+r0	0	ctg6	641	255	100M	*	0	0	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+r1	16	ctg13	81	255	3S9M	*	0	0	NH:i:1	HI:i:1	AS:i:8	nM:i:0
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	50.00%
+<  Average mapped length |	100.00
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	54.50
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg6	641	255	100M	*	0	0	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+r1	16	ctg13	81	1	3S9M	*	0	0	NH:i:3	HI:i:1	AS:i:8	nM:i:0
+r1	272	ctg3	121	1	4S8M	*	0	0	NH:i:3	HI:i:2	AS:i:7	nM:i:0
+r1	256	ctg4	325	1	8M4S	*	0	0	NH:i:3	HI:i:3	AS:i:7	nM:i:0
+rustar:
+r0	0	ctg6	641	255	100M	*	0	0	NH:i:1	HI:i:1	AS:i:98	nM:i:0
+r1	16	ctg13	81	255	3S9M	*	0	0	NH:i:1	HI:i:1	AS:i:8	nM:i:0
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	50.00%
+<  Average mapped length |	100.00
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	100.00%
+>  Average mapped length |	54.50
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+######## c007755 outSAMmultNmax	PE	LOG: lengths and rates,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg18	159	255	83M17S	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:0
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	83.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg18	159	255	83M17S	*	0	0	NH:i:1	HI:i:1	AS:i:81	nM:i:0
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	83.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c246311 outSAMmultNmax	SE	LOG: lengths and rates,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg4	117	255	92M8S	*	0	0	NH:i:1	HI:i:1	AS:i:90	nM:i:0
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	92.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg4	117	255	92M8S	*	0	0	NH:i:1	HI:i:1	AS:i:90	nM:i:0
+rustar:
+<  Uniquely mapped reads number |	1
+<  Uniquely mapped reads % |	100.00%
+<  Average mapped length |	92.00
+>  Uniquely mapped reads number |	0
+>  Uniquely mapped reads % |	0.00%
+>  Average mapped length |	0.00
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c288957 outSAMmultNmax	SE	LOG: mismatch rate,splice counts,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg6	466	255	32S68M	*	0	0	NH:i:1	HI:i:1	AS:i:66	nM:i:0
+r1	16	ctg19	59	255	1S42M120N67M	*	0	0	NH:i:1	HI:i:1	AS:i:109	nM:i:0
+r2	0	ctg12	91	255	21M120N129M	*	0	0	NH:i:1	HI:i:1	AS:i:148	nM:i:1
+rustar:
+r0	0	ctg6	466	255	32S68M	*	0	0	NH:i:1	HI:i:1	AS:i:66	nM:i:0
+r2	0	ctg12	91	255	21M120N129M	*	0	0	NH:i:1	HI:i:1	AS:i:148	nM:i:1
+--- SJ.out.tab
+STAR:
+ctg12	112	231	1	1	1	1	0	21
+ctg19	101	220	2	2	1	1	0	42
+rustar:
+ctg12	112	231	1	1	1	1	0	21
+<  Uniquely mapped reads number |	3
+<  Uniquely mapped reads % |	100.00%
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	66.67%
+<  Number of splices: Total |	2
+<  Number of splices: Annotated (sjdb) |	2
+<  Number of splices: GT/AG |	2
+>  Number of splices: Total |	1
+>  Number of splices: Annotated (sjdb) |	1
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	0.31%
+>  Mismatch rate per base, % |	0.46%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	33.33%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg6	466	255	32S68M	*	0	0	NH:i:1	HI:i:1	AS:i:66	nM:i:0
+r1	16	ctg19	59	255	1S42M120N67M	*	0	0	NH:i:1	HI:i:1	AS:i:109	nM:i:0
+r2	0	ctg12	91	255	21M120N129M	*	0	0	NH:i:1	HI:i:1	AS:i:148	nM:i:1
+rustar:
+r0	0	ctg6	466	255	32S68M	*	0	0	NH:i:1	HI:i:1	AS:i:66	nM:i:0
+r2	0	ctg12	91	255	21M120N129M	*	0	0	NH:i:1	HI:i:1	AS:i:148	nM:i:1
+--- SJ.out.tab
+STAR:
+ctg12	112	231	1	1	1	1	0	21
+ctg19	101	220	2	2	1	1	0	42
+rustar:
+ctg12	112	231	1	1	1	1	0	21
+<  Uniquely mapped reads number |	3
+<  Uniquely mapped reads % |	100.00%
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	66.67%
+<  Number of splices: Total |	2
+<  Number of splices: Annotated (sjdb) |	2
+<  Number of splices: GT/AG |	2
+>  Number of splices: Total |	1
+>  Number of splices: Annotated (sjdb) |	1
+>  Number of splices: GT/AG |	1
+<  Mismatch rate per base, % |	0.31%
+>  Mismatch rate per base, % |	0.46%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	33.33%
+######## c048330 outSAMmultNmax	PE	LOG: mismatch rate,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg18	17	3	58M23N14M120N53M	=	67	310	NH:i:2	HI:i:1	AS:i:228	nM:i:0
+r0	147	ctg18	67	3	8M23N14M120N95M8S	=	17	-310	NH:i:2	HI:i:1	AS:i:228	nM:i:0
+r0	355	ctg18	17	3	58M23N14M120N53M	=	98	310	NH:i:2	HI:i:2	AS:i:228	nM:i:0
+r0	403	ctg18	98	3	8S14M120N95M8S	=	17	-310	NH:i:2	HI:i:2	AS:i:228	nM:i:0
+rustar:
+--- SJ.out.tab
+STAR:
+ctg18	112	231	2	2	1	0	1	14
+rustar:
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg18	17	3	58M23N14M120N53M	=	67	310	NH:i:2	HI:i:1	AS:i:228	nM:i:0
+r0	147	ctg18	67	3	8M23N14M120N95M8S	=	17	-310	NH:i:2	HI:i:1	AS:i:228	nM:i:0
+r0	355	ctg18	17	3	58M23N14M120N53M	=	98	310	NH:i:2	HI:i:2	AS:i:228	nM:i:0
+r0	403	ctg18	98	3	8S14M120N95M8S	=	17	-310	NH:i:2	HI:i:2	AS:i:228	nM:i:0
+rustar:
+--- SJ.out.tab
+STAR:
+ctg18	112	231	2	2	1	0	1	14
+rustar:
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c289914 outSAMmultNmax	SE	LOG: mismatch rate,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg4	271	3	27M50N11M1S	*	0	0	NH:i:2	HI:i:1	AS:i:28	nM:i:0
+r0	256	ctg4	271	3	28M11S	*	0	0	NH:i:2	HI:i:2	AS:i:27	nM:i:0
+rustar:
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg4	271	3	27M50N11M1S	*	0	0	NH:i:2	HI:i:1	AS:i:28	nM:i:0
+r0	256	ctg4	271	3	28M11S	*	0	0	NH:i:2	HI:i:2	AS:i:27	nM:i:0
+rustar:
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	100.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	100.00%
+######## c051247 outSAMmultNmax	PE	LOG: splice counts,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg19	36	255	65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r0	147	ctg19	36	255	65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r1	163	ctg19	36	255	6S65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r1	83	ctg19	36	255	6S65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+rustar:
+r0	99	ctg19	36	255	65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r0	147	ctg19	36	255	65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+--- SJ.out.tab
+STAR:
+ctg19	101	220	2	2	1	2	0	65
+rustar:
+ctg19	101	220	2	2	1	1	0	65
+<  Uniquely mapped reads number |	2
+<  Uniquely mapped reads % |	100.00%
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	50.00%
+<  Number of splices: Total |	4
+<  Number of splices: Annotated (sjdb) |	4
+<  Number of splices: GT/AG |	4
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg19	36	255	65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r0	147	ctg19	36	255	65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r1	163	ctg19	36	255	6S65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r1	83	ctg19	36	255	6S65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+rustar:
+r0	99	ctg19	36	255	65M120N150M	=	36	335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+r0	147	ctg19	36	255	65M120N150M	=	36	-335	NH:i:1	HI:i:1	AS:i:432	nM:i:0
+--- SJ.out.tab
+STAR:
+ctg19	101	220	2	2	1	2	0	65
+rustar:
+ctg19	101	220	2	2	1	1	0	65
+<  Uniquely mapped reads number |	2
+<  Uniquely mapped reads % |	100.00%
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	50.00%
+<  Number of splices: Total |	4
+<  Number of splices: Annotated (sjdb) |	4
+<  Number of splices: GT/AG |	4
+>  Number of splices: Total |	2
+>  Number of splices: Annotated (sjdb) |	2
+>  Number of splices: GT/AG |	2
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+######## c293504 outSAMmultNmax	SE	LOG: splice counts,unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg13	706	255	9S67M	*	0	0	NH:i:1	HI:i:1	AS:i:61	nM:i:2
+r1	0	ctg10	188	255	22M36N20M3S	*	0	0	NH:i:1	HI:i:1	AS:i:38	nM:i:1
+r2	0	ctg19	441	255	17M	*	0	0	NH:i:1	HI:i:1	AS:i:16	nM:i:0
+rustar:
+r0	0	ctg13	706	255	9S67M	*	0	0	NH:i:1	HI:i:1	AS:i:61	nM:i:2
+r2	0	ctg19	441	255	17M	*	0	0	NH:i:1	HI:i:1	AS:i:16	nM:i:0
+--- SJ.out.tab
+STAR:
+ctg10	210	245	2	2	0	1	0	20
+rustar:
+<  Uniquely mapped reads number |	3
+<  Uniquely mapped reads % |	100.00%
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	66.67%
+<  Number of splices: Total |	1
+>  Number of splices: Total |	0
+<  Number of splices: GT/AG |	1
+>  Number of splices: GT/AG |	0
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	33.33%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg13	706	255	9S67M	*	0	0	NH:i:1	HI:i:1	AS:i:61	nM:i:2
+r1	0	ctg10	188	255	22M36N20M3S	*	0	0	NH:i:1	HI:i:1	AS:i:38	nM:i:1
+r2	0	ctg19	441	255	17M	*	0	0	NH:i:1	HI:i:1	AS:i:16	nM:i:0
+rustar:
+r0	0	ctg13	706	255	9S67M	*	0	0	NH:i:1	HI:i:1	AS:i:61	nM:i:2
+r2	0	ctg19	441	255	17M	*	0	0	NH:i:1	HI:i:1	AS:i:16	nM:i:0
+--- SJ.out.tab
+STAR:
+ctg10	210	245	2	2	0	1	0	20
+rustar:
+<  Uniquely mapped reads number |	3
+<  Uniquely mapped reads % |	100.00%
+>  Uniquely mapped reads number |	2
+>  Uniquely mapped reads % |	66.67%
+<  Number of splices: Total |	1
+>  Number of splices: Total |	0
+<  Number of splices: GT/AG |	1
+>  Number of splices: GT/AG |	0
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	33.33%
+######## c051312 outSAMmultNmax	PE	LOG: unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg4	68	3	30S44M120N134M16S	=	307	298	NH:i:2	HI:i:1	AS:i:237	nM:i:0
+r0	147	ctg4	307	3	59M16S	=	68	-298	NH:i:2	HI:i:1	AS:i:237	nM:i:0
+r0	355	ctg4	24	3	30M14D44M120N134M16S	=	307	342	NH:i:2	HI:i:2	AS:i:237	nM:i:0
+r0	403	ctg4	307	3	59M16S	=	24	-342	NH:i:2	HI:i:2	AS:i:237	nM:i:0
+r1	99	ctg11	316	255	100M	=	351	135	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+r1	147	ctg11	351	255	100M	=	316	-135	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+rustar:
+r1	99	ctg11	316	255	100M	=	351	135	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+r1	147	ctg11	351	255	100M	=	316	-135	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+--- SJ.out.tab
+STAR:
+ctg4	112	231	1	1	1	0	1	44
+rustar:
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	99	ctg4	68	3	30S44M120N134M16S	=	307	298	NH:i:2	HI:i:1	AS:i:237	nM:i:0
+r0	147	ctg4	307	3	59M16S	=	68	-298	NH:i:2	HI:i:1	AS:i:237	nM:i:0
+r0	355	ctg4	24	3	30M14D44M120N134M16S	=	307	342	NH:i:2	HI:i:2	AS:i:237	nM:i:0
+r0	403	ctg4	307	3	59M16S	=	24	-342	NH:i:2	HI:i:2	AS:i:237	nM:i:0
+r1	99	ctg11	316	255	100M	=	351	135	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+r1	147	ctg11	351	255	100M	=	316	-135	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+rustar:
+r1	99	ctg11	316	255	100M	=	351	135	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+r1	147	ctg11	351	255	100M	=	316	-135	NH:i:1	HI:i:1	AS:i:198	nM:i:0
+--- SJ.out.tab
+STAR:
+ctg4	112	231	1	1	1	0	1	44
+rustar:
+<  Number of reads mapped to multiple loci |	1
+<  % of reads mapped to multiple loci |	50.00%
+>  Number of reads mapped to multiple loci |	0
+>  % of reads mapped to multiple loci |	0.00%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	1
+>  % of reads unmapped: too short |	50.00%
+######## c293974 outSAMmultNmax	SE	LOG: unique/multi counts,unmapped categories
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg13	44	255	8S47M5S	*	0	0	NH:i:1	HI:i:1	AS:i:46	nM:i:0
+r1	0	ctg6	712	255	45M	*	0	0	NH:i:1	HI:i:1	AS:i:44	nM:i:0
+r2	0	ctg17	257	255	43M1S	*	0	0	NH:i:1	HI:i:1	AS:i:42	nM:i:0
+rustar:
+r1	0	ctg6	712	255	45M	*	0	0	NH:i:1	HI:i:1	AS:i:44	nM:i:0
+<  Uniquely mapped reads number |	3
+<  Uniquely mapped reads % |	100.00%
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	33.33%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	2
+>  % of reads unmapped: too short |	66.67%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	0	ctg13	44	255	8S47M5S	*	0	0	NH:i:1	HI:i:1	AS:i:46	nM:i:0
+r1	0	ctg6	712	255	45M	*	0	0	NH:i:1	HI:i:1	AS:i:44	nM:i:0
+r2	0	ctg17	257	255	43M1S	*	0	0	NH:i:1	HI:i:1	AS:i:42	nM:i:0
+rustar:
+r1	0	ctg6	712	255	45M	*	0	0	NH:i:1	HI:i:1	AS:i:44	nM:i:0
+<  Uniquely mapped reads number |	3
+<  Uniquely mapped reads % |	100.00%
+>  Uniquely mapped reads number |	1
+>  Uniquely mapped reads % |	33.33%
+<  Number of reads unmapped: too short |	0
+<  % of reads unmapped: too short |	0.00%
+>  Number of reads unmapped: too short |	2
+>  % of reads unmapped: too short |	66.67%
+######## c324802 outSAMmultNmax	SE	SAM: same alignment, MAPQ,tagNH
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:5	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg16	17	0	7M5S	*	0	0	NH:i:5	HI:i:2	AS:i:6	nM:i:0
+r0	256	ctg11	201	0	4S8M	*	0	0	NH:i:5	HI:i:3	AS:i:7	nM:i:0
+r0	256	ctg11	135	0	5S7M	*	0	0	NH:i:5	HI:i:4	AS:i:6	nM:i:0
+r0	256	ctg13	191	0	5S7M	*	0	0	NH:i:5	HI:i:5	AS:i:6	nM:i:0
+rustar:
+r0	16	ctg11	188	1	4S8M	*	0	0	NH:i:3	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg11	201	1	4S8M	*	0	0	NH:i:3	HI:i:2	AS:i:7	nM:i:0
+r0	256	ctg11	135	1	5S7M	*	0	0	NH:i:3	HI:i:3	AS:i:6	nM:i:0
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+--- Aligned.out.sam
+STAR:
+r0	16	ctg11	188	0	4S8M	*	0	0	NH:i:5	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg16	17	0	7M5S	*	0	0	NH:i:5	HI:i:2	AS:i:6	nM:i:0
+r0	256	ctg11	201	0	4S8M	*	0	0	NH:i:5	HI:i:3	AS:i:7	nM:i:0
+r0	256	ctg11	135	0	5S7M	*	0	0	NH:i:5	HI:i:4	AS:i:6	nM:i:0
+r0	256	ctg13	191	0	5S7M	*	0	0	NH:i:5	HI:i:5	AS:i:6	nM:i:0
+rustar:
+r0	16	ctg11	188	1	4S8M	*	0	0	NH:i:3	HI:i:1	AS:i:7	nM:i:0
+r0	256	ctg11	201	1	4S8M	*	0	0	NH:i:3	HI:i:2	AS:i:7	nM:i:0
+r0	256	ctg11	135	1	5S7M	*	0	0	NH:i:3	HI:i:3	AS:i:6	nM:i:0
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c158472 outSAMmultNmax	PE	SAM: same alignment, tagNH
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+######## c341450 outSAMmultNmax	SE	SAM: same alignment, tagNH
+## default parameters, rustar_ref
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%
+## default parameters, rustar_ALL6
+star exit=0 rustar exit=0 
+<  Mismatch rate per base, % |	-nan%
+>  Mismatch rate per base, % |	0.00%

@@ -1,0 +1,55 @@
+STAR version=2.7.11b
+STAR compilation time,server,dir=2026-11-14T16:37:56-05:00 node1923.oscar.ccv.brown.edu:/oscar/scratch/zli532/star_rustar_fuzz/build/star_ref
+STAR git: 
+##### Command Line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode genomeGenerate --runThreadN 1 --genomeSAindexNbases 4 --genomeFastaFiles genome.fa --sjdbGTFfile raw.gtf --sjdbOverhang 49 --genomeDir out/star/idx --outFileNamePrefix out/star/
+##### Initial USER parameters from Command Line:
+outFileNamePrefix                 out/star/
+###### All USER parameters from Command Line:
+runMode                       genomeGenerate        ~RE-DEFINED
+runThreadN                    1     ~RE-DEFINED
+genomeSAindexNbases           4     ~RE-DEFINED
+genomeFastaFiles              genome.fa        ~RE-DEFINED
+sjdbGTFfile                   raw.gtf     ~RE-DEFINED
+sjdbOverhang                  49     ~RE-DEFINED
+genomeDir                     out/star/idx     ~RE-DEFINED
+outFileNamePrefix             out/star/     ~RE-DEFINED
+##### Finished reading parameters from all sources
+
+##### Final user re-defined parameters-----------------:
+runMode                           genomeGenerate   
+runThreadN                        1
+genomeDir                         out/star/idx
+genomeFastaFiles                  genome.fa   
+genomeSAindexNbases               4
+outFileNamePrefix                 out/star/
+sjdbGTFfile                       raw.gtf
+sjdbOverhang                      49
+
+-------------------------------
+##### Final effective command line:
+/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode genomeGenerate      --runThreadN 1   --genomeDir out/star/idx   --genomeFastaFiles genome.fa      --genomeSAindexNbases 4   --outFileNamePrefix out/star/   --sjdbGTFfile raw.gtf   --sjdbOverhang 49
+----------------------------------------
+
+Number of fastq files for each mate = 1
+ParametersSolo: --soloCellFilterType CellRanger2.2 filtering parameters:  3000 0.99 10
+Finished loading and checking parameters
+--genomeDir directory exists and will be overwritten: out/star/idx/
+Nov 17 21:28:32 ... starting to generate Genome files
+genome.fa : chr # 0  "chr1" chrStart: 0
+genome.fa : chr # 1  "chr2" chrStart: 262144
+genome.fa : chr # 2  "chrM" chrStart: 524288
+Chromosome sequence lengths: 
+chr1	12000
+chr2	8000
+chrM	5000
+Genome sequence total length = 25000
+Genome size with padding = 786432
+Nov 17 21:28:32 ..... processing annotations GTF
+
+Fatal INPUT FILE error, no exon lines in the GTF file: raw.gtf
+Solution: check the formatting of the GTF file, it must contain some lines with exon in the 3rd column.
+          Make sure the GTF file is unzipped.
+          If exons are marked with a different word, use --sjdbGTFfeatureExon .
+
+Nov 17 21:28:32 ...... FATAL ERROR, exiting

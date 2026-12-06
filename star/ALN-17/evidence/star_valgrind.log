@@ -1,0 +1,254 @@
+make rc=0
+      |                    ^~~~~
+================ c188700  --alignWindowsPerReadNmax 0
+STAR_g without valgrind: star exit=139 rustar exit=0 
+under valgrind: star exit=1 rustar exit=0 
+	$SRF/rc_parA/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq reads_2.fq --alignWindowsPerReadNmax 0 --genomeDir var_vg___alignWindowsPerReadNmax_0/star/idx --outFileNamePrefix var_vg___alignWindowsPerReadNmax_0/star/
+==959699== Invalid write of size 8
+==959699==    at 0x50E3C3: ReadAlign::createExtendWindowsWithAlign(unsigned long long, unsigned long long) (ReadAlign_createExtendWindowsWithAlign.cpp:67)
+==959699==    by 0x4FBF96: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:86)
+==959699==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959699==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959699==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959699==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959699==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959699==    by 0x426FE5: main (STAR.cpp:201)
+==959699==  Address 0x4ffc090 is 16 bytes after a block of size 0 alloc'd
+==959699==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959699==    by 0x4CCB1D: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:31)
+==959699==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959699==    by 0x426FBC: main (STAR.cpp:197)
+==959699== 
+==959699== Invalid write of size 8
+==959699==    at 0x50E3C7: ReadAlign::createExtendWindowsWithAlign(unsigned long long, unsigned long long) (ReadAlign_createExtendWindowsWithAlign.cpp:67)
+==959699==    by 0x4FBF96: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:86)
+==959699==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959699==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959699==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959699==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959699==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959699==    by 0x426FE5: main (STAR.cpp:201)
+==959699==  Address 0x4ffc080 is 0 bytes after a block of size 0 alloc'd
+==959699==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959699==    by 0x4CCB1D: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:31)
+==959699==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959699==    by 0x426FBC: main (STAR.cpp:197)
+==959699== 
+==959699== Invalid read of size 8
+==959699==    at 0x4FC08D: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:117)
+==959699==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959699==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959699==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959699==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959699==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959699==    by 0x426FE5: main (STAR.cpp:201)
+==959699==  Address 0x4ffc090 is 16 bytes after a block of size 0 alloc'd
+==959699==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959699==    by 0x4CCB1D: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:31)
+==959699==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959699==    by 0x426FBC: main (STAR.cpp:197)
+==959699== 
+valgrind: m_mallocfree.c:304 (get_bszB_as_is): Assertion 'bszB_lo == bszB_hi' failed.
+valgrind: Heap block lo/hi size mismatch: lo = 64, hi = 0.
+This is probably caused by your program erroneously writing past the
+end of a heap block and corrupting heap metadata.  If you fix any
+invalid writes reported by Memcheck, this assertion failure will
+probably go away.  Please try that before reporting this as a bug.
+host stacktrace:
+==959699==    at 0x5804460A: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==959699==    by 0x58044737: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==959699==    by 0x580448DB: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==959699==    by 0x5804E8BF: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==959699==    by 0x5803C82A: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==959699==    by 0x5803ADE7: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==959699==    by 0x5803FBB5: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==959699==    by 0x58039CC8: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+================ c361086  --alignWindowsPerReadNmax 2
+STAR_g without valgrind: star exit=139 rustar exit=0 
+under valgrind: star exit=0 rustar exit=0 
+	$SRF/rc_parA/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --alignWindowsPerReadNmax 2 --genomeDir var_vg___alignWindowsPerReadNmax_2/star/idx --outFileNamePrefix var_vg___alignWindowsPerReadNmax_2/star/
+==959775== Conditional jump or move depends on uninitialised value(s)
+==959775==    at 0x50E861: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:15)
+==959775==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959775==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959775==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959775==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959775==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959775==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959775==    by 0x426FE5: main (STAR.cpp:201)
+==959775==  Uninitialised value was created by a heap allocation
+==959775==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959775==    by 0x4CCB4C: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:32)
+==959775==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959775==    by 0x426FBC: main (STAR.cpp:197)
+==959775== 
+==959775== Conditional jump or move depends on uninitialised value(s)
+==959775==    at 0x50EAA0: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:102)
+==959775==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959775==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959775==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959775==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959775==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959775==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959775==    by 0x426FE5: main (STAR.cpp:201)
+==959775==  Uninitialised value was created by a heap allocation
+==959775==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959775==    by 0x4CCB4C: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:32)
+==959775==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959775==    by 0x426FBC: main (STAR.cpp:197)
+==959775== 
+==959775== Conditional jump or move depends on uninitialised value(s)
+==959775==    at 0x50EAB9: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:107)
+==959775==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959775==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959775==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959775==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959775==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959775==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959775==    by 0x426FE5: main (STAR.cpp:201)
+==959775==  Uninitialised value was created by a heap allocation
+==959775==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959775==    by 0x4CCB4C: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:32)
+==959775==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959775==    by 0x426FBC: main (STAR.cpp:197)
+==959775== 
+==959775== Conditional jump or move depends on uninitialised value(s)
+==959775==    at 0x50EBA1: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:128)
+==959775==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959775==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959775==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959775==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959775==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959775==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959775==    by 0x426FE5: main (STAR.cpp:201)
+==959775==  Uninitialised value was created by a heap allocation
+==959775==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959775==    by 0x4CCBD9: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:35)
+==959775==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959775==    by 0x426FBC: main (STAR.cpp:197)
+================ c344638  --alignWindowsPerReadNmax 2
+STAR_g without valgrind: star exit=0 rustar exit=0 
+under valgrind: star exit=0 rustar exit=0 
+	$SRF/rc_parA/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --alignWindowsPerReadNmax 2 --genomeDir var_vg___alignWindowsPerReadNmax_2/star/idx --outFileNamePrefix var_vg___alignWindowsPerReadNmax_2/star/
+==959847== Conditional jump or move depends on uninitialised value(s)
+==959847==    at 0x50E861: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:15)
+==959847==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959847==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959847==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959847==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959847==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959847==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959847==    by 0x426FE5: main (STAR.cpp:201)
+==959847==  Uninitialised value was created by a heap allocation
+==959847==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959847==    by 0x4CCB4C: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:32)
+==959847==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959847==    by 0x426FBC: main (STAR.cpp:197)
+==959847== 
+==959847== Conditional jump or move depends on uninitialised value(s)
+==959847==    at 0x50EAA0: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:102)
+==959847==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959847==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959847==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959847==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959847==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959847==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959847==    by 0x426FE5: main (STAR.cpp:201)
+==959847==  Uninitialised value was created by a heap allocation
+==959847==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959847==    by 0x4CCB4C: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:32)
+==959847==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959847==    by 0x426FBC: main (STAR.cpp:197)
+==959847== 
+==959847== Conditional jump or move depends on uninitialised value(s)
+==959847==    at 0x50EAB9: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:107)
+==959847==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959847==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959847==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959847==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959847==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959847==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959847==    by 0x426FE5: main (STAR.cpp:201)
+==959847==  Uninitialised value was created by a heap allocation
+==959847==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959847==    by 0x4CCB4C: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:32)
+==959847==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959847==    by 0x426FBC: main (STAR.cpp:197)
+==959847== 
+==959847== Conditional jump or move depends on uninitialised value(s)
+==959847==    at 0x50EBA1: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:128)
+==959847==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959847==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959847==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959847==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959847==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959847==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959847==    by 0x426FE5: main (STAR.cpp:201)
+==959847==  Uninitialised value was created by a heap allocation
+==959847==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959847==    by 0x4CCBD9: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:35)
+==959847==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959847==    by 0x426FBC: main (STAR.cpp:197)
+================ c361086  --alignWindowsPerReadNmax 1
+STAR_g without valgrind: star exit=139 rustar exit=0 
+under valgrind: star exit=0 rustar exit=0 
+	$SRF/rc_parA/bin/STAR_g --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --alignWindowsPerReadNmax 1 --genomeDir var_vg___alignWindowsPerReadNmax_1/star/idx --outFileNamePrefix var_vg___alignWindowsPerReadNmax_1/star/
+==959924== Conditional jump or move depends on uninitialised value(s)
+==959924==    at 0x50E861: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:15)
+==959924==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959924==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959924==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959924==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959924==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959924==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959924==    by 0x426FE5: main (STAR.cpp:201)
+==959924==  Uninitialised value was created by a heap allocation
+==959924==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959924==    by 0x4CCB4C: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:32)
+==959924==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959924==    by 0x426FBC: main (STAR.cpp:197)
+==959924== 
+==959924== Conditional jump or move depends on uninitialised value(s)
+==959924==    at 0x50EAA0: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:102)
+==959924==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959924==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959924==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959924==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959924==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959924==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959924==    by 0x426FE5: main (STAR.cpp:201)
+==959924==  Uninitialised value was created by a heap allocation
+==959924==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959924==    by 0x4CCB4C: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:32)
+==959924==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959924==    by 0x426FBC: main (STAR.cpp:197)
+==959924== 
+==959924== Conditional jump or move depends on uninitialised value(s)
+==959924==    at 0x50EAB9: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:107)
+==959924==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959924==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959924==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959924==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959924==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959924==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959924==    by 0x426FE5: main (STAR.cpp:201)
+==959924==  Uninitialised value was created by a heap allocation
+==959924==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959924==    by 0x4CCB4C: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:32)
+==959924==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959924==    by 0x426FBC: main (STAR.cpp:197)
+==959924== 
+==959924== Conditional jump or move depends on uninitialised value(s)
+==959924==    at 0x50EBA1: ReadAlign::assignAlignToWindow(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, bool, unsigned long long) (ReadAlign_assignAlignToWindow.cpp:128)
+==959924==    by 0x4FC431: ReadAlign::stitchPieces(char**, unsigned long long) (ReadAlign_stitchPieces.cpp:178)
+==959924==    by 0x4FE343: ReadAlign::mapOneRead() (ReadAlign_mapOneRead.cpp:114)
+==959924==    by 0x50F47C: ReadAlign::oneRead() (ReadAlign_oneRead.cpp:84)
+==959924==    by 0x506AE9: ReadAlignChunk::mapChunk() (ReadAlignChunk_mapChunk.cpp:32)
+==959924==    by 0x502995: ReadAlignChunk::processChunks() (ReadAlignChunk_processChunks.cpp:249)
+==959924==    by 0x543BAE: mapThreadsSpawn(Parameters&, ReadAlignChunk**) (mapThreadsSpawn.cpp:19)
+==959924==    by 0x426FE5: main (STAR.cpp:201)
+==959924==  Uninitialised value was created by a heap allocation
+==959924==    at 0x4848743: operator new[](unsigned long) (vg_replace_malloc.c:729)
+==959924==    by 0x4CCBD9: ReadAlign::ReadAlign(Parameters&, Genome&, Transcriptome*, int) (ReadAlign.cpp:35)
+==959924==    by 0x500641: ReadAlignChunk::ReadAlignChunk(Parameters&, Genome&, Transcriptome*, int) (ReadAlignChunk.cpp:16)
+==959924==    by 0x426FBC: main (STAR.cpp:197)

@@ -1,0 +1,47 @@
+diff --git a/src/align/stitch.rs b/src/align/stitch.rs
+index 419be48..71c0a5e 100644
+--- a/src/align/stitch.rs
++++ b/src/align/stitch.rs
+@@ -1259,8 +1259,26 @@ fn stitch_align_to_transcript(
+         // STAR stitchAlignToTranscript.cpp:374-381: right-extend mate A to fragment boundary.
+         // extendAlign(R, G, rAend+1, gAend+1, 1, 1, DEF_readSeqLengthMax, nMatch, nMM, ...)
+         // extendToEnd=false (local mode); spacer at position 150 naturally stops the extension.
+-        // nMatch approximated as score + n_mismatch (exact for seeds-only paths, approx otherwise).
+-        let n_match_m1 = (wt.score + wt.n_mismatch as i32).max(0) as usize;
++        // nMatch is STAR's `trA->nMatch`: the matched bases so far (seed lengths,
++        // matching gap-fill bases; mismatched and N bases are not in it). It is not
++        // `score + nMM`: the score also carries every gap term (junction and indel
++        // penalties, sjdbScore, a positive --scoreDelBase / --scoreInsBase), which
++        // moved the mismatch gate of the two extensions below
++        // (extendAlign.cpp: nMM+nMMprev <= min(pMMmax*(Lprev+i+1), nMMmax)).
++        let n_match_m1 = {
++            let aligned: usize = wt.exons.iter().map(|e| e.read_end - e.read_start).sum();
++            let n_bases_n: usize = wt
++                .exons
++                .iter()
++                .map(|e| {
++                    read_seq[e.read_start.min(read_seq.len())..e.read_end.min(read_seq.len())]
++                        .iter()
++                        .filter(|&&b| b > 3)
++                        .count()
++                })
++                .sum();
++            aligned.saturating_sub(wt.n_mismatch as usize + n_bases_n)
++        };
+         // STAR passes alignEndsType.ext[iFrag][1] (the mate's 3' end) to both inner
+         // extensions (stitchAlignToTranscript.cpp:374-375, 390-392).
+         let ends_ext = scorer.align_ends_type.ext;
+@@ -1333,7 +1351,12 @@ fn stitch_align_to_transcript(
+                 0
+             }
+         };
+-        let n_match_for_left = n_match_m1 + right_ext.extend_len + wa.length;
++        // trA->add(&trExtend) adds the extension's matches, not its length.
++        let n_match_for_left = n_match_m1
++            + right_ext
++                .extend_len
++                .saturating_sub(right_ext.n_mismatch as usize)
++            + wa.length;
+         let left_ext = extend_alignment(
+             read_seq,
+             wa.read_pos,

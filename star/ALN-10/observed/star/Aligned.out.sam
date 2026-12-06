@@ -1,0 +1,6 @@
+@HD	VN:1.4
+@SQ	SN:chr1	LN:20000
+@PG	ID:STAR	PN:STAR	VN:2.7.11b	CL:/users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref   --runMode alignReads      --runThreadN 1   --genomeDir out/star/idx   --readFilesIn reads_1.fq      --outFileNamePrefix out/star/   --outSAMtype SAM   
+@CO	user command line: /users/zli532/scratch/star_rustar_fuzz/bin/STAR_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --genomeDir out/star/idx --outFileNamePrefix out/star/
+r0	16	chr1	42	3	50M20S	*	0	0	TCACGGGGTTAAGTGCTTGCAGCAGAACGCGGTAATCACCTATCTATCATGCACCATTATGGTATACCCA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:2	HI:i:1	AS:i:47	nM:i:1
+r0	272	chr1	42	3	65M5S	*	0	0	TCACGGGGTTAAGTGCTTGCAGCAGAACGCGGTAATCACCTATCTATCATGCACCATTATGGTATACCCA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:2	HI:i:2	AS:i:47	nM:i:8

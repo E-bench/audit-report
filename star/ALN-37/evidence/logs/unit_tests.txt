@@ -1,0 +1,20 @@
+cargo test --release --offline --locked --lib (no LTO, 16 codegen units), run in the worker job (evidence/scripts: j27 of the session)
+
+== 32fbbc1 + ALL-rustar.diff: 9 unit tests fail (they pin behaviour that first-round patches change)
+align::read_align::tests::test_check_proper_pair_too_far
+genome::fasta::tests::empty_file_error
+genome::fasta::tests::sequence_before_header_error
+io::sam::tests::test_build_half_mapped_flags
+io::sam::tests::test_build_half_mapped_mate_order
+io::sam::tests::test_build_half_mapped_rnext_pnext
+io::sam::tests::test_out_sam_mult_nmax
+junction::sjdb_insert::tests::build_gsj_errors_when_flank_underflows
+params::tests::splicing_status_tag_is_opt_in
+
+== 32fbbc1 + ALL-rustar.diff + ALL-resalignB.diff: "test result: FAILED. 729 passed; 10 failed"
+the same nine, plus
+io::sam::tests::test_out_sam_tlen_mode2_contained_pair   ("mate1 is leftmost -> positive per-mate span"; the test pins mode-2 TLEN with the default SAM output, which RC-D9/fix.diff turns off on purpose)
+
+Default release profile (cargo build --release --locked --offline, as code/cluster/patch_build.sbatch): builds in 8 min 08 s;
+the binary (rustar_ALLRSD) gives the same result as the no-LTO build rustar_ALLD on the 51 fast cases
+(logs all_ALLRSD_fixD_normq.txt vs all_ALLD_fixD_normq.txt on the cluster).

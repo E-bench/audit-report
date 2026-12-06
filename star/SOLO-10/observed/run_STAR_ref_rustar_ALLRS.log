@@ -1,0 +1,11 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+diff -r out/star/Solo.out/Gene/raw/UniqueAndMult-PropUnique.mtx out/rustar/Solo.out/Gene/raw/UniqueAndMult-PropUnique.mtx
+3c3
+< 8 12 2
+---
+> 8 12 1
+5d4
+< 5 10 0

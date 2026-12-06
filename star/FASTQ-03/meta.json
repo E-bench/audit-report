@@ -1,0 +1,61 @@
+{
+ "id": "FASTQ-03",
+ "title": "rustar never compares the lengths of sequence and quality: panic at src/io/fastq.rs:472, late SAM-writer error, or no error",
+ "area": "input file: fastq",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "rustar bug (panic; late or missing error)",
+ "parameters": "",
+ "default_params": true,
+ "visible_only_after_other_fixes": false,
+ "input_case": "c387684",
+ "other_bugs_in_input": [
+  "FASTQ-02"
+ ],
+ "difference": "differs: exit: STAR ok, ok, rustar ok, error exit",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1"
+  }
+ ],
+ "fix_check": {
+  "removes_own": false,
+  "also_removes": [
+   "FASTQ-02"
+  ],
+  "removed_by_other_fixes": [
+   "FASTQ-09",
+   "FASTQ-02"
+  ]
+ },
+ "distinct_bug": "FASTQ-02",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: exit: STAR ok, ok, rustar ok, error exit",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same (both exit with an error)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

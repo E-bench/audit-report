@@ -1,0 +1,229 @@
+diff --git a/src/align/stitch.rs b/src/align/stitch.rs
+index 7bccbdf..419be48 100644
+--- a/src/align/stitch.rs
++++ b/src/align/stitch.rs
+@@ -1130,6 +1130,11 @@ pub(crate) struct ExonBlock {
+     /// EX_sjA). Two halves of one Gsj hit are stitched through that
+     /// annotated junction directly, without the junction scan.
+     pub(crate) sj_a: Option<usize>,
++    /// The gap between the previous exon and this one is a splice junction
++    /// (STAR: `canonSJ>=0 || sjAnnot==1`), with an entry in the transcript's
++    /// `junction_*` vectors. An annotated junction is one whatever its length,
++    /// so the length limits cannot be used to tell a junction from a deletion.
++    pub(crate) sj_before: bool,
+ }
+ 
+ /// In-progress transcript during recursive search (cheap to clone)
+@@ -1297,6 +1302,7 @@ fn stitch_align_to_transcript(
+             genome_end: wa.sa_pos + wa.length as u64,
+             mate_id: wa.mate_id,
+             sj_a: wa.sj_a,
++            sj_before: false,
+         });
+         new_wt.read_end = wa.read_pos + wa.length;
+         new_wt.genome_end = wa.sa_pos + wa.length as u64;
+@@ -1411,13 +1417,6 @@ fn stitch_align_to_transcript(
+         let del = (genome_gap - read_gap) as u32;
+         let shared = read_gap as usize;
+ 
+-        let is_splice = del >= scorer.align_intron_min && del <= scorer.align_intron_max;
+-
+-        // STAR: Del > alignIntronMax → reject (return -1000003)
+-        if del > scorer.align_intron_max && scorer.align_intron_max > 0 {
+-            return None;
+-        }
+-
+         // No early exit on a short exon B: after the overlap trim B can be shorter than
+         // alignSJoverhangMin, yet the junction scan below may shift the junction left
+         // and give B its bases back (STAR has no such exit; the overhang rule is
+@@ -1433,10 +1432,12 @@ fn stitch_align_to_transcript(
+         // that annotated junction. It is not scanned for: on a junction whose
+         // boundary bases repeat, the scan can settle on an equally scored but
+         // unannotated position.
++        // This branch has no intron-length test in STAR: an annotated junction
++        // reached through its Gsj seeds is kept whatever --alignIntronMin and
++        // --alignIntronMax say.
+         let sjdb_junction = match (last_exon.sj_a, wa.sj_a) {
+             (Some(a), Some(b))
+                 if a == b
+-                    && is_splice
+                     && wa.read_pos == last_exon.read_end
+                     && last_exon.mate_id == wa.mate_id =>
+             {
+@@ -1444,6 +1445,15 @@ fn stitch_align_to_transcript(
+             }
+             _ => None,
+         };
++
++        // STAR general stitching: Del > alignIntronMax → reject (return -1000003,
++        // stitchAlignToTranscript.cpp:100-102), before the annotation is looked up.
++        if sjdb_junction.is_none()
++            && del > scorer.align_intron_max
++            && scorer.align_intron_max > 0
++        {
++            return None;
++        }
+         let (jr_shift, motif, motif_score, mut jj_l, mut jj_r) = if let Some(pj) = sjdb_junction {
+             let prev_len = last_exon.read_end - last_exon.read_start;
+             if pj.motif == 0
+@@ -1580,24 +1590,39 @@ fn stitch_align_to_transcript(
+         let mut jr_exon = jr_shift;
+ 
+         // --- Type-specific scoring and tracking ---
++        // STAR looks the gap up in the annotation before it decides between a
++        // junction and a deletion (stitchAlignToTranscript.cpp:198-232): a gap
++        // shorter than --alignIntronMin that is an annotated junction is that
++        // junction (canonSJ = sjdbMotif, sjAnnot = 1, sjdbScore).
++        // Annotated strand of a database hit (STAR `sjdbStrand`); the sjdb
++        // entry found below takes precedence over the GTF-derived lookup.
++        let db_strand = junction_db.and_then(|db| {
++            let junc_donor_sa = (donor_sa as i64 + jr_shift as i64) as u64;
++            let donor_fwd =
++                index.sa_pos_to_forward(junc_donor_sa, cluster.is_reverse, del as usize);
++            let acceptor_fwd = donor_fwd + del as u64 - 1;
++            [1u8, 2, 0]
++                .into_iter()
++                .find(|&s| db.is_annotated(cluster.chr_idx, donor_fwd, acceptor_fwd, s))
++        });
++        let is_annotated = sjdb_junction.is_some() || db_strand.is_some();
++        let is_splice = is_annotated || del >= scorer.align_intron_min;
++        // Below --alignIntronMin the scan looked for no motif; an annotated
++        // junction has the motif of its boundaries (STAR `sjdbMotif`).
++        let motif = if is_annotated && sjdb_junction.is_none() && del < scorer.align_intron_min {
++            let junc_donor_sa = (donor_sa as i64 + jr_shift as i64) as u64;
++            let donor_fwd =
++                index.sa_pos_to_forward(junc_donor_sa, cluster.is_reverse, del as usize);
++            scorer.detect_splice_motif(donor_fwd, del, &index.genome)
++        } else {
++            motif
++        };
+         if is_splice {
+             // Check stitch mismatch limit
+             if !scorer.stitch_mismatch_allowed(&motif, gap_mm) {
+                 return None;
+             }
+ 
+-            // Annotated strand of a database hit (STAR `sjdbStrand`); the sjdb
+-            // entry found below takes precedence over the GTF-derived lookup.
+-            let db_strand = junction_db.and_then(|db| {
+-                let junc_donor_sa = (donor_sa as i64 + jr_shift as i64) as u64;
+-                let donor_fwd =
+-                    index.sa_pos_to_forward(junc_donor_sa, cluster.is_reverse, del as usize);
+-                let acceptor_fwd = donor_fwd + del as u64 - 1;
+-                [1u8, 2, 0]
+-                    .into_iter()
+-                    .find(|&s| db.is_annotated(cluster.chr_idx, donor_fwd, acceptor_fwd, s))
+-            });
+-            let is_annotated = sjdb_junction.is_some() || db_strand.is_some();
+             let mut annotated_strand = sjdb_junction.map(|pj| pj.strand).or(db_strand);
+ 
+             // STAR stitchAlignToTranscript.cpp:155-172: the scan flushes a
+@@ -1695,6 +1720,7 @@ fn stitch_align_to_transcript(
+             genome_end: b_genome_start + b_len as u64,
+             mate_id: wa.mate_id,
+             sj_a: wa.sj_a,
++            sj_before: is_splice,
+         });
+     } else {
+         // Insertion: read_gap > genome_gap
+@@ -1805,6 +1831,7 @@ fn stitch_align_to_transcript(
+             genome_end: eff_genome_pos + eff_length as u64,
+             mate_id: wa.mate_id,
+             sj_a: wa.sj_a,
++            sj_before: false,
+         });
+     }
+ 
+@@ -2083,7 +2110,8 @@ pub(crate) fn finalize_transcript(
+             let genome_gap = next_exon.genome_start as i64 - exon.genome_end as i64;
+             let read_gap = next_exon.read_start as i64 - exon.read_end as i64;
+             let del = genome_gap - read_gap.max(0);
+-            if del >= scorer.align_intron_min as i64 && junction_idx < wt.junction_shifts.len() {
++            let _ = del;
++            if next_exon.sj_before && junction_idx < wt.junction_shifts.len() {
+                 gaps.push(Some((
+                     wt.junction_annotated[junction_idx],
+                     wt.junction_shifts[junction_idx],
+@@ -2188,9 +2216,9 @@ pub(crate) fn finalize_transcript(
+                     append_match(&mut final_cigar, shared);
+                 }
+                 let del = (genome_gap - read_gap.max(0)) as usize;
+-                if del >= scorer.align_intron_min as usize
+-                    && del <= scorer.align_intron_max as usize
+-                {
++                // STAR writes N for `canonSJ>=0 || sjAnnot==1` and D otherwise
++                // (ReadAlign_outputTranscriptSAM.cpp), not by the length limits.
++                if exon.sj_before {
+                     final_cigar.push(Op::new(Kind::Skip, del));
+                 } else {
+                     final_cigar.push(Op::new(Kind::Deletion, del));
+@@ -2444,7 +2472,8 @@ fn pe_mates_consistent(wt: &WorkingTranscript, read_seq: &[u8], scorer: &Alignme
+         let (prev, ex) = (&exons[i - 1], &exons[i]);
+         let genome_gap = ex.genome_start as i64 - prev.genome_end as i64;
+         let read_gap = ex.read_start as i64 - prev.read_end as i64;
+-        prev.mate_id == ex.mate_id && genome_gap - read_gap.max(0) >= scorer.align_intron_min as i64
++        let _ = genome_gap - read_gap.max(0);
++        prev.mate_id == ex.mate_id && ex.sj_before
+     };
+     let mut i1 = 1;
+     let mut i2 = m2 + 1;
+@@ -2537,7 +2566,8 @@ fn passes_finalization_filters(
+         let del = genome_gap - read_gap.max(0);
+         if exon.mate_id != next.mate_id {
+             gaps.push(Gap::Mate);
+-        } else if del >= scorer.align_intron_min as i64 && junction_idx < wt.junction_shifts.len() {
++        } else if next.sj_before && junction_idx < wt.junction_shifts.len() {
++            let _ = del;
+             gaps.push(Gap::Junction(
+                 wt.junction_annotated[junction_idx],
+                 wt.junction_shifts[junction_idx],
+@@ -2905,6 +2935,7 @@ fn stitch_recurse(
+             genome_end: wa.sa_pos + wa.length as u64,
+             mate_id: wa.mate_id,
+             sj_a: wa.sj_a,
++            sj_before: false,
+         });
+         new_wt.score = wa.length as i32;
+         new_wt.read_start = wa.read_pos;
+@@ -3113,7 +3144,8 @@ pub(crate) fn split_combined_wt(
+             let genome_gap = next.genome_start as i64 - ex.genome_end as i64;
+             let read_gap = next.read_start as i64 - ex.read_end as i64;
+             let del = genome_gap - read_gap.max(0);
+-            if del >= align_intron_min as i64 && ex.mate_id == next.mate_id {
++            let _ = (del, align_intron_min);
++            if next.sj_before && ex.mate_id == next.mate_id {
+                 // Intra-mate splice junction: assign to the owning mate
+                 if junction_idx < wt.junction_motifs.len() {
+                     if ex.mate_id == 0 {
+@@ -3604,6 +3636,7 @@ mod tests {
+             genome_end: 1_060,
+             mate_id: 1,
+             sj_a: None,
++            sj_before: false,
+         });
+         wt.read_start = 61;
+         wt.read_end = 121;
+@@ -3637,6 +3670,7 @@ mod tests {
+             genome_end: 560,
+             mate_id: 0,
+             sj_a: None,
++            sj_before: false,
+         });
+         wt.read_start = 0;
+         wt.read_end = 60;
+@@ -3959,6 +3993,7 @@ mod tests {
+             genome_end: 20,
+             mate_id: 2,
+             sj_a: Some(0),
++            sj_before: false,
+         });
+         wt.score = 20;
+         wt.read_start = 0;
+@@ -4416,6 +4451,7 @@ mod tests {
+             genome_end: 2,
+             mate_id: 2,
+             sj_a: None,
++            sj_before: false,
+         });
+         wt.read_start = 0;
+         wt.read_end = 2;

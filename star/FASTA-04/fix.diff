@@ -1,0 +1,134 @@
+diff -ruN a/src/genome/fasta.rs b/src/genome/fasta.rs
+--- a/src/genome/fasta.rs	2026-11-14 22:24:03
++++ b/src/genome/fasta.rs	2026-11-14 22:23:30
+@@ -23,22 +23,49 @@
+     for path in paths {
+         let path = path.as_ref();
+         let file = File::open(path).map_err(|e| Error::io(e, path))?;
+-        let reader = BufReader::new(file);
++        let mut reader = BufReader::new(file);
+ 
++        // STAR `genomeScanFastaFiles.cpp:22-34`: the file must not be empty and
++        // its first byte must be '>'.
++        let first = reader.fill_buf().map_err(|e| Error::io(e, path))?.first().copied();
++        match first {
++            None => {
++                return Err(Error::Fasta(format!(
++                    "could not read from genomeFastaFile: {}",
++                    path.display()
++                )));
++            }
++            Some(b'>') => {}
++            Some(c) => {
++                return Err(Error::Fasta(format!(
++                    "the file format of the genomeFastaFile: {} is not fasta: the first character is '{}' ({}), not '>'",
++                    path.display(),
++                    c as char,
++                    c
++                )));
++            }
++        }
++
+         let mut current_name: Option<String> = None;
+         let mut current_seq: Vec<u8> = Vec::new();
+ 
+-        for (line_num, line_result) in reader.lines().enumerate() {
+-            let line = line_result.map_err(|e| Error::io(e, path))?;
+-
+-            if line.is_empty() {
+-                continue;
++        // STAR reads raw bytes with getline (no text decoding).
++        let mut line: Vec<u8> = Vec::new();
++        loop {
++            line.clear();
++            let n = reader
++                .read_until(b'\n', &mut line)
++                .map_err(|e| Error::io(e, path))?;
++            if n == 0 {
++                break;
+             }
++            if line.last() == Some(&b'\n') {
++                line.pop();
++            }
+ 
+-            if let Some(stripped) = line.strip_prefix('>') {
++            if line.first() == Some(&b'>') {
+                 // New chromosome header
+                 if let Some(name) = current_name.take() {
+-                    // Save the previous chromosome
+                     chromosomes.push(Chromosome {
+                         name,
+                         sequence: current_seq,
+@@ -46,34 +73,20 @@
+                     current_seq = Vec::new();
+                 }
+ 
+-                // Extract chromosome name (everything after '>' up to first whitespace)
+-                let name = stripped
+-                    .split_whitespace()
+-                    .next()
+-                    .ok_or_else(|| {
+-                        Error::Fasta(format!(
+-                            "empty chromosome name at {}:{}",
+-                            path.display(),
+-                            line_num + 1
+-                        ))
+-                    })?
+-                    .to_string();
+-
+-                current_name = Some(name);
++                // STAR: `lineInStream.ignore(1); lineInStream >> chrName1` — the first
++                // token delimited by C-locale whitespace; it may be empty.
++                let is_c_space = |b: &u8| matches!(*b, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r');
++                let name_bytes: &[u8] = line[1..]
++                    .split(is_c_space)
++                    .find(|t| !t.is_empty())
++                    .unwrap_or(&[]);
++                current_name = Some(String::from_utf8_lossy(name_bytes).into_owned());
+             } else {
+-                // Sequence line
+-                if current_name.is_none() {
+-                    return Err(Error::Fasta(format!(
+-                        "sequence data before first header at {}:{}",
+-                        path.display(),
+-                        line_num + 1
+-                    )));
+-                }
+-
+-                // Convert bases to numeric encoding, skipping control characters
+-                for &byte in line.as_bytes() {
+-                    if byte < 32 {
+-                        // Control character — skip
++                // Sequence line (the first byte of the file is '>', so a header precedes it)
++                for &byte in &line {
++                    // STAR tests `int(char) < 32` with a signed char: control bytes and
++                    // bytes >= 0x80 are skipped.
++                    if !(32..0x80).contains(&byte) {
+                         continue;
+                     }
+ 
+diff -ruN a/src/genome/mod.rs b/src/genome/mod.rs
+--- a/src/genome/mod.rs	2026-11-14 22:24:03
++++ b/src/genome/mod.rs	2026-11-14 22:23:30
+@@ -326,14 +326,15 @@
+         let mut chr_length = Vec::new();
+         for chrom in &chromosomes {
+             let len = chrom.sequence.len() as u64;
+-            if len == 0 {
+-                return Err(Error::Fasta(format!(
+-                    "chromosome '{}' has zero length",
+-                    chrom.name
+-                )));
+-            }
+             chr_name.push(chrom.name.clone());
+             chr_length.push(len);
++        }
++        // STAR accepts zero-length records (`genomeScanFastaFiles.cpp:47`); only a
++        // genome without any base cannot be indexed (STAR itself aborts there).
++        if chr_length.iter().all(|&l| l == 0) {
++            return Err(Error::Fasta(
++                "the genome FASTA files contain no sequence".to_string(),
++            ));
+         }
+ 
+         let chr_start = compute_chr_starts(&chr_length, bin_nbits);

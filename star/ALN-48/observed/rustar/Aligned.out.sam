@@ -1,0 +1,5 @@
+@HD	VN:1.4
+@SQ	SN:chr1	LN:20000
+@PG	ID:rustar-aligner	PN:rustar-aligner	VN:0.2.0	CL:/users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --scoreGap 1000 --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+@CO	user command line: /users/zli532/scratch/star_rustar_fuzz/bin/rustar_ref --runMode alignReads --runThreadN 1 --outSAMtype SAM --readFilesIn reads_1.fq --scoreGap 1000 --genomeDir out/rustar/idx --outFileNamePrefix out/rustar/
+r0	0	chr1	17216	255	36M36N39M	*	0	0	CCAAACTAGGGGAATTCCATAAACGTATGATAAAGCTTCGAACTCTGTTCACCCGGCGCTGTGATAGAGGTACAA	IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII	NH:i:1	HI:i:1	AS:i:65	nM:i:0

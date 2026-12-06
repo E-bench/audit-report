@@ -1,0 +1,16 @@
+ctg4	srf	exon	12	111	.	+	.	gene_id "G4"; transcript_id "G4.t1"; gene_name "G4";
+ctg4	srf	exon	232	381	.	+	.	gene_id "G4"; transcript_id "G4.t1"; gene_name "G4";
+ctg5	srf	exon	1	100	.	+	.	gene_id "G5"; transcript_id "G5.t1"; gene_name "G5";
+ctg5	srf	exon	221	370	.	+	.	gene_id "G5"; transcript_id "G5.t1"; gene_name "G5";
+ctg6	srf	exon	12	111	.	-	.	gene_id "G6"; transcript_id "G6.t1"; gene_name "G6";
+ctg6	srf	exon	232	381	.	-	.	gene_id "G6"; transcript_id "G6.t1"; gene_name "G6";
+ctg11	srf	exon	1	100	.	-	.	gene_id "G11"; transcript_id "G11.t1"; gene_name "G11";
+ctg11	srf	exon	221	370	.	-	.	gene_id "G11"; transcript_id "G11.t1"; gene_name "G11";
+ctg12	srf	exon	12	111	.	+	.	gene_id "G12"; transcript_id "G12.t1"; gene_name "G12";
+ctg12	srf	exon	232	381	.	+	.	gene_id "G12"; transcript_id "G12.t1"; gene_name "G12";
+ctg13	srf	exon	1	100	.	+	.	gene_id "G13"; transcript_id "G13.t1"; gene_name "G13";
+ctg13	srf	exon	221	370	.	+	.	gene_id "G13"; transcript_id "G13.t1"; gene_name "G13";
+ctg18	srf	exon	12	111	.	-	.	gene_id "G18"; transcript_id "G18.t1"; gene_name "G18";
+ctg18	srf	exon	232	381	.	-	.	gene_id "G18"; transcript_id "G18.t1"; gene_name "G18";
+ctg19	srf	exon	1	100	.	-	.	gene_id "G19"; transcript_id "G19.t1"; gene_name "G19";
+ctg19	srf	exon	221	370	.	-	.	gene_id "G19"; transcript_id "G19.t1"; gene_name "G19";

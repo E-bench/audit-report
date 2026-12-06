@@ -1,0 +1,27 @@
+star genomeGenerate exit=0
+rustar genomeGenerate exit=0
+star exit=0
+rustar exit=0
+Only in out/rustar/Solo.out: Gene
+diff -r out/star/Solo.out/SJ/Features.stats out/rustar/Solo.out/SJ/Features.stats
+7c7
+<                                         yesWLmatch              1
+---
+>                                         yesWLmatch              0
+10,11c10,11
+<                                    yesCellBarcodes              1
+<                                            yesUMIs              1
+---
+>                                    yesCellBarcodes              0
+>                                            yesUMIs              0
+diff -r out/star/Solo.out/SJ/raw/matrix.mtx out/rustar/Solo.out/SJ/raw/matrix.mtx
+3,4c3
+< 1 12 1
+< 4294967295 12 1
+---
+> 1 12 0
+diff -r out/star/Solo.out/SJ/Summary.csv out/rustar/Solo.out/SJ/Summary.csv
+3c3
+< Sequencing Saturation,-inf
+---
+> Sequencing Saturation,-nan

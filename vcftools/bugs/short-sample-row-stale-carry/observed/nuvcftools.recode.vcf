@@ -1,0 +1,6 @@
+##fileformat=VCFv4.1
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	S1	S2	S3	S4
+1	100	.	A	G	50	PASS	.	GT:DP	0/1:12	1/1:34	0/0:56	0/1:78
+1	200	.	C	T	50	PASS	.	GT:DP	0/0:9	1/1:34	0/0:56	0/1:78

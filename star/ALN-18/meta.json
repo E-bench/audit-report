@@ -1,0 +1,56 @@
+{
+ "id": "ALN-18",
+ "title": "Chimeric.out.junction CIGAR columns: STAR counts soft clips against the read length before clipping (unsigned, wraps for pairs); rustar against the clipped length",
+ "area": "alignment, parameter-specific",
+ "status": "known",
+ "known_ids": [
+  "Y7-6"
+ ],
+ "side_at_fault": "rustar differs (STAR's output questionable)",
+ "parameters": "chimSegmentMin + clip3pNbases / clip5pNbases / clip3pAdapterSeq",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c355965",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Chimeric.out.junction` differs",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "ALN-18",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Chimeric.out.junction` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Chimeric.out.junction` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same, apart from the `-nan%` line of `Log.final.out` (Y10-2)",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

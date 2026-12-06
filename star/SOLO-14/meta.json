@@ -1,0 +1,56 @@
+{
+ "id": "SOLO-14",
+ "title": "readInfo: STAR sets the UMI of a read removed by the UMI filter to undefined and corrects UMIs among the kept ones; rustar keeps the raw UMI. Velocyto takes cell and UMI from readInfo, so its molecules differ",
+ "area": "STARsolo",
+ "status": "known",
+ "known_ids": [
+  "Y13-5"
+ ],
+ "side_at_fault": "rustar differs from STAR",
+ "parameters": "--soloFeatures Gene Velocyto with --soloUMIfiltering MultiGeneUMI or MultiGeneUMI_CR",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c423740",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Solo.out/Velocyto/Features.stats` differs; `Solo.out/Velocyto/Summary.csv` differs; `Solo.out/Velocyto/filtered/ambiguous.mtx` differs; `Solo.out/Velocyto/filtered/spliced.mtx` differs; `Solo.out/Velocyto/filtered/unspliced.mtx` differs; 3 more files",
+ "fix": [
+  {
+   "file": "fix.diff",
+   "side": "rustar",
+   "applies_to": "rustar 32fbbc1 + ALL-rustar.diff"
+  }
+ ],
+ "fix_check": {
+  "removes_own": true,
+  "also_removes": [],
+  "removed_by_other_fixes": []
+ },
+ "distinct_bug": "SOLO-14",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 4, only rustar 2; `Log.final.out`: % of reads unmapped: too short: 0.00% (STAR) vs 33.33% (rustar); ...; `Solo.out/Gene/Features.stats` differs; `Solo.out/Gene/Summary.csv` differs; `Solo.out/Gene/filtered/matrix.mtx` differs; 8 more files",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Solo.out/Velocyto/Features.stats` differs; `Solo.out/Velocyto/Summary.csv` differs; `Solo.out/Velocyto/filtered/ambiguous.mtx` differs; `Solo.out/Velocyto/filtered/spliced.mtx` differs; `Solo.out/Velocyto/filtered/unspliced.mtx` differs; 3 more files",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "same",
+   "differs": false
+  }
+ },
+ "run": "./run.sh"
+}

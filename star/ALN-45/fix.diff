@@ -1,0 +1,38 @@
+diff -ru a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs	2026-11-14 22:46:25
++++ b/src/lib.rs	2026-11-14 22:46:25
+@@ -3816,7 +3816,33 @@
+                         // Dereference Box<PairedAlignment> to get &PairedAlignment slice.
+                         let bm_deref: Vec<&crate::align::read_align::PairedAlignment> =
+                             both_mapped.iter().map(AsRef::as_ref).collect();
+-                        q.count_pe_read(&bm_deref, results.is_empty(), has_half_mapped);
++                        if bm_deref.is_empty() && has_half_mapped {
++                            // STAR counts a single-mate alignment that passed
++                            // mappedFilter like any other alignment
++                            // (ReadAlign_outputAlignments.cpp:20-44), with the
++                            // strand of the combined read (mate 1's orientation).
++                            let half: Vec<crate::align::transcript::Transcript> = results
++                                .iter()
++                                .filter_map(|r| {
++                                    if let PairedAlignmentResult::HalfMapped {
++                                        mapped_transcript,
++                                        mate1_is_mapped,
++                                    } = r
++                                    {
++                                        let mut t = mapped_transcript.clone();
++                                        if !*mate1_is_mapped {
++                                            t.is_reverse = !t.is_reverse;
++                                        }
++                                        Some(t)
++                                    } else {
++                                        None
++                                    }
++                                })
++                                .collect();
++                            q.count_se_read(&half, half.len());
++                        } else {
++                            q.count_pe_read(&bm_deref, results.is_empty(), has_half_mapped);
++                        }
+                     }
+ 
+                     // Record junction statistics

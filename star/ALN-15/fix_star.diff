@@ -1,0 +1,11 @@
+--- a/source/stitchAlignToTranscript.cpp	2026-11-15 00:54:29
++++ b/source/stitchAlignToTranscript.cpp	2026-11-15 00:54:29
+@@ -318,7 +318,7 @@
+                 trA->nMM += nMM;
+                 trA->nMatch += nMatch;
+ 
+-                if (Del>=P.alignIntronMin) {
++                if (Del>=P.alignIntronMin || (Del>0 && trA->sjAnnot[trA->nExons-1]==1)) {//an annotated junction below alignIntronMin is a junction (CIGAR N), not a deletion
+                     trA->nGap += nDel;
+                     trA->lGap += Del;
+                 } else {

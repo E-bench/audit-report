@@ -1,0 +1,44 @@
+{
+ "id": "ALN-53",
+ "title": "Window with hundreds of seeds: STAR's include/exclude recursion is unbounded (36 s to 10 min per case, c192166 not finished after 40 min); rustar keeps the 200 longest seeds and stops after 10 million steps without notice (c192211: read lost; three cases identical once STAR finishes)",
+ "area": "alignment, parameter-specific",
+ "status": "new",
+ "known_ids": [],
+ "side_at_fault": "both (STAR run time; rustar silent limits)",
+ "parameters": "seedPerWindowNmax + seedSearchLmax / seedSearchStartLmax",
+ "default_params": false,
+ "visible_only_after_other_fixes": true,
+ "input_case": "c192211",
+ "other_bugs_in_input": [],
+ "difference": "differs: `Aligned.out.sam`: only STAR 6, only rustar 0; `Log.final.out`: % of reads mapped to multiple loci: 100.00% (STAR) vs 0.00% (rustar); ...; `SJ.out.tab` differs",
+ "fix": [],
+ "fix_check": null,
+ "distinct_bug": "ALN-53",
+ "observed": {
+  "ref": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ref",
+   "result": "differs: `Aligned.out.sam`: only STAR 6, only rustar 0; `Log.final.out`: % of reads mapped to multiple loci: 100.00% (STAR) vs 0.00% (rustar); ...; `SJ.out.tab` differs",
+   "differs": true
+  },
+  "r1": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALLRS",
+   "result": "differs: `Aligned.out.sam`: only STAR 6, only rustar 0; `Log.final.out`: % of reads mapped to multiple loci: 100.00% (STAR) vs 0.00% (rustar); ...; `SJ.out.tab` differs",
+   "differs": true
+  },
+  "all": {
+   "star": "STAR_ref",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Aligned.out.sam`: only STAR 6, only rustar 0; `Log.final.out`: % of reads mapped to multiple loci: 100.00% (STAR) vs 0.00% (rustar); ...; `SJ.out.tab` differs",
+   "differs": true
+  },
+  "fix": {
+   "star": "STAR_fix2",
+   "rustar": "rustar_ALL2",
+   "result": "differs: `Aligned.out.sam`: only STAR 6, only rustar 0; `Log.final.out`: % of reads mapped to multiple loci: 100.00% (STAR) vs 0.00% (rustar); ...; `SJ.out.tab` differs",
+   "differs": true
+  }
+ },
+ "run": "./run.sh"
+}
