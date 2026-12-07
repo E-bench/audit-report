@@ -1,0 +1,102 @@
+--- a/MACS3/IO/Parser.py
++++ b/MACS3/IO/Parser.py
+@@ -1187,9 +1187,11 @@
+         i = 0
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
+                 break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -1224,9 +1226,11 @@
+         i = 0
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
+                 break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -1417,9 +1421,11 @@
+ 
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
+                 break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -1434,9 +1440,9 @@
+                 add_loc(chromosome, left_pos, right_pos)
+         # last one
+         if tmp:
+-            (chromosome, left_pos, right_pos) = self.pe_parse_line(thisline)
++            (chromosome, left_pos, right_pos) = self.pe_parse_line(tmp)
+             if left_pos >= 0 and chromosome:
+-                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % thisline
++                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % tmp
+                 i += 1
+                 m += right_pos - left_pos
+                 add_loc(chromosome, left_pos, right_pos)
+@@ -1462,9 +1468,11 @@
+         add_loc = petrack.add_loc
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
+                 break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -1479,9 +1487,9 @@
+                 add_loc(chromosome, left_pos, right_pos)
+         # last one
+         if tmp:
+-            (chromosome, left_pos, right_pos) = self.pe_parse_line(thisline)
++            (chromosome, left_pos, right_pos) = self.pe_parse_line(tmp)
+             if left_pos >= 0 and chromosome:
+-                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % thisline
++                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % tmp
+                 i += 1
+                 m += right_pos - left_pos
+                 add_loc(chromosome, left_pos, right_pos)
+@@ -3813,11 +3821,14 @@
+             need = stream.end - stream.start + 1
+ 
+         if stream.end > stream.start:
+-            # The last line has no newline. The line-by-line reader this
+-            # replaces never returned on such a file: its loop re-split
+-            # that line forever without parsing it. Kept as it was.
+-            while True:
+-                PyErr_CheckSignals()
++            # The last line has no newline: parsed as a line of its own,
++            # as main does, instead of never returning
++            if self.add_line(add_loc, PyBytes_FromStringAndSize(
++                    cython.cast(cython.p_char, stream.buf + stream.start),
++                    stream.end - stream.start), max_count,
++                    cython.address(flen)):
++                total += 1
++                m += flen
+         stream.close()
+         msum[0] = m
+         return total

@@ -1,0 +1,38 @@
+INFO  @ 06 Dec 2026 10:56:41: [32 MB] 
+# Command line: callpeak -t /tmp/bugw_3558947/3559492/case/in/t.bam -f BAMPE -g 1e6 -n r --outdir /tmp/bugw_3558947/3559492/case/a --tempdir /tmp/bugw_3558947/3559492/case/a
+# ARGUMENTS LIST:
+# name = r
+# format = BAMPE
+# ChIP-seq file = ['/tmp/bugw_3558947/3559492/case/in/t.bam']
+# control file = None
+# effective genome size = 1.00e+06
+# band width = 300
+# model fold = [5, 50]
+# qvalue cutoff = 5.00e-02
+# The maximum gap between significant sites is assigned as the read length/tag size.
+# The minimum length of peaks is assigned as the predicted fragment length "d".
+# Larger dataset will be scaled towards smaller dataset.
+# Range for calculating regional lambda is: 10000 bps
+# Broad region calling is off
+# Paired-End mode is on
+ 
+INFO  @ 06 Dec 2026 10:56:41: [32 MB] #1 read fragment files... 
+INFO  @ 06 Dec 2026 10:56:41: [32 MB] #1 read treatment fragments... 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] 150 fragments have been read. 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #1 mean fragment size is determined as 14316752.0 bp from treatment 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #1 fragment size = 14316752.0 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #1  total fragments in treatment: 150 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #1 user defined the maximum fragments... 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #1 filter out redundant fragments by allowing at most 1 identical fragment(s) 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #1  fragments after filtering in treatment: 150 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #1  Redundant rate of treatment: 0.00 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #1 finished! 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #2 Build Peak Model... 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #2 Skipped... 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #3 Call peaks... 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #3 Pre-compute pvalue-qvalue table... 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #3 Call peaks for each chromosome... 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #4 Write output xls file... /tmp/bugw_3558947/3559492/case/a/r_peaks.xls 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #4 Write peak in narrowPeak format file... /tmp/bugw_3558947/3559492/case/a/r_peaks.narrowPeak 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] #4 Write summits bed file... /tmp/bugw_3558947/3559492/case/a/r_summits.bed 
+INFO  @ 06 Dec 2026 10:56:41: [33 MB] Done! 

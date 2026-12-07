@@ -1,0 +1,38 @@
+--- a/MACS3/Signal/PairedEndTrack.py
++++ b/MACS3/Signal/PairedEndTrack.py
+@@ -37,6 +37,7 @@
+ # ------------------------------------
+ # Other modules
+ # ------------------------------------
++import weakref
+ import cython
+ import numpy as np
+ import cython.cimports.numpy as cnp
+@@ -1242,6 +1243,8 @@
+         # function's, so no view or other holder of the array sees it
+         # change
+         if (locs_size >= 2 and locs.shape[0] == locs_size and
++                # and no weak reference to it (pre always made a new array; a resize under one raises)
++                weakref.getweakrefcount(locs) == 0 and
+                 Py_REFCNT(locs) == 2 and
+                 locs.ndim == 1 and is_plain_lr_array(locs) and
+                 cnp.PyArray_CHKFLAGS(locs, cnp.NPY_ARRAY_OWNDATA) and
+--- a/MACS3/Signal/FixWidthTrack.py
++++ b/MACS3/Signal/FixWidthTrack.py
+@@ -28,6 +28,7 @@
+ # ------------------------------------
+ # Other modules
+ # ------------------------------------
++import weakref
+ import cython
+ import numpy as np
+ from cython.cimports.cpython import bool
+@@ -510,6 +511,8 @@
+         # locations[k]'s and this function's, so that no view or other
+         # holder of the array sees it change
+         if (size <= self.pointer[k][strand] + 1 and
++                # and no weak reference to it (pre always made a new array; a resize under one raises)
++                weakref.getweakrefcount(locs) == 0 and
+                 Py_REFCNT(locs) == 2 and owns_buffer(locs)):
+             kept = filter_dup_plain(locs, locs, maxnum)
+             if kept >= 0:

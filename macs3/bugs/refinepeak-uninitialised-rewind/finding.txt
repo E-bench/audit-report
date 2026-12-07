@@ -1,0 +1,14 @@
+surface: reads
+tags: BED refinepeak
+note: refinepeak on BED: 1 chromosomes, 150 treatment records, 0 control records, 120 peaks
+pre: err IndexError:_index_-#_is_out_of_bounds_for_axis_#_with_size_#
+pr756: ok 
+FINDING reads [BED refinepeak] exit:pre=err,pr756=ok msg_pre:IndexError:_index_-#_is_out_of_bounds_for_axis_#_with_size_#
+pre: err (exit 1)
+      File "MACS3/Signal/FixWidthTrack.py", line 598, in MACS3.Signal.FixWidthTrack.FWTrack.compute_region_tags_from_peaks
+      File "MACS3/Signal/FixWidthTrack.py", line 684, in MACS3.Signal.FixWidthTrack.FWTrack.compute_region_tags_from_peaks
+    IndexError: index -564490158 is out of bounds for axis 0 with size 0
+pr756: ok
+    INFO  @ 05 Dec 2026 12:52:57: [33 MB] read tag files... 
+    INFO  @ 05 Dec 2026 12:52:57: [33 MB] # read treatment tags... 
+    INFO  @ 05 Dec 2026 12:52:57: [34 MB] Done! 

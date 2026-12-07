@@ -1,0 +1,13 @@
+INFO  @ 05 Dec 2026 12:52:57: [33 MB] read tag files... 
+INFO  @ 05 Dec 2026 12:52:57: [33 MB] # read treatment tags... 
+Traceback (most recent call last):
+  File "/oscar/home/zli532/scratch/fuzzing-pipeline/work/macs3-pr756/bin/py/7ade2587b6783bfe/bin/macs3", line 1031, in <module>
+    main()
+  File "/oscar/home/zli532/scratch/fuzzing-pipeline/work/macs3-pr756/bin/py/7ade2587b6783bfe/bin/macs3", line 91, in main
+    run(args)
+  File "/oscar/home/zli532/scratch/fuzzing-pipeline/work/macs3-pr756/bin/py/7ade2587b6783bfe/MACS3/Commands/refinepeak_cmd.py", line 61, in run
+    retval = fwtrack.compute_region_tags_from_peaks(peaks, find_summit, window_size=options.windowsize, cutoff=options.cutoff)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "MACS3/Signal/FixWidthTrack.py", line 598, in MACS3.Signal.FixWidthTrack.FWTrack.compute_region_tags_from_peaks
+  File "MACS3/Signal/FixWidthTrack.py", line 684, in MACS3.Signal.FixWidthTrack.FWTrack.compute_region_tags_from_peaks
+IndexError: index -564490158 is out of bounds for axis 0 with size 0

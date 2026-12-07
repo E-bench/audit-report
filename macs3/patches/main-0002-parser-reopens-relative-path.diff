@@ -1,0 +1,22 @@
+--- a/MACS3/IO/Parser.py
++++ b/MACS3/IO/Parser.py
+@@ -508,7 +508,8 @@
+         self.execution_policy = resolve_execution_policy(
+             threads, execution_policy=execution_policy)
+         self.execution_threads = self.execution_policy.threads
+-        self.filename = filename
++        # the file named when the parser was made, wherever the process is when it reads (pre opens it here)
++        self.filename = os.path.abspath(filename)
+         self.gzipped = True
+         self.tag_size = -1
+         self.buffer_size = buffer_size
+@@ -1316,7 +1317,8 @@
+         self.execution_policy = resolve_execution_policy(
+             threads, execution_policy=execution_policy)
+         self.execution_threads = self.execution_policy.threads
+-        self.filename = filename
++        # the file named when the parser was made, wherever the process is when it reads (pre opens it here)
++        self.filename = os.path.abspath(filename)
+         self.gzipped = True
+         self.tag_size = -1
+         self.buffer_size = buffer_size

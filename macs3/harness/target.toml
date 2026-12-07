@@ -1,0 +1,175 @@
+# MACS3 before (side a) and after (side b) pull request 756, which rewrote the hot paths of callpeak and of the
+# alignment parsers in C, with fork pools and threaded BGZF inflate; it states that outputs are byte-identical.
+# Side c is the current main: for every input on which a and b still differ, the recheck says which of them c agrees
+# with (README.md).
+name = "macs3-pr756"
+title = "MACS3 before and after PR 756 (callpeak performance), and current main"
+
+[side.a]
+name = "pre"
+title = "MACS3 main before PR 756 (ee5def7, merge of #755)"
+repo = "https://github.com/macs3-project/MACS.git"
+commit = "ee5def7fdf9f57326759eb2743867fea7e074dc2"
+# temporary patches that hide known bugs, so that fuzzing goes on behind them (bugs/<name>/README.md)
+patches = ["patches/pre-0001-refinepeak-uninitialised-rewind.diff", "patches/pre-0002-frag-length-int-overflow.diff",
+           "patches/pre-0003-text-parser-eof-without-newline.diff"]
+
+[side.b]
+name = "pr756"
+title = "MACS3 with PR 756 (170556d, its merge commit)"
+repo = "https://github.com/macs3-project/MACS.git"
+commit = "170556de25475fc59b1e219e898c21b7eecd5dd8"
+patches = ["patches/pr756-0001-refinepeak-uninitialised-rewind.diff", "patches/pr756-0002-text-parser-eof-without-newline.diff",
+           "patches/pr756-0003-frag-length-int-overflow.diff", "patches/pr756-0004-parser-reopens-relative-path.diff",
+           "patches/pr756-0005-filter-dup-in-place-under-weakref.diff", "patches/pr756-0006-pileup-fast-paths-other-arrays.diff",
+           "patches/pr756-0007-filter-dup-in-place-under-shared-strand-list.diff"]
+
+[side.c]
+name = "main"
+title = "MACS3 main (1479c3c, 2026-12-05)"
+repo = "https://github.com/macs3-project/MACS.git"
+commit = "1479c3c"
+# temporary patches of bugs it shares with a and b (so that its sanitizer replay is not stopped by them), and of the
+# regressions it shares with b (so that the recheck compares it with b behind them); bugs/<name>/
+patches = ["patches/main-0001-frag-length-int-overflow.diff", "patches/main-0002-parser-reopens-relative-path.diff",
+           "patches/main-0003-filter-dup-in-place-under-weakref.diff", "patches/main-0004-pileup-fast-paths-other-arrays.diff",
+           "patches/main-0005-filter-dup-in-place-under-shared-strand-list.diff"]
+
+[build]
+deps = "bash {target}/build.sh deps {side} {src} {deps}"
+program = "bash {target}/build.sh program {side} {src} {deps} {build} {out}"
+data = "python3 -I {target}/make_data.py {bin}/dfz_tool {data} {seeds}"
+adapter = "adapter.cpp"
+harness_libs = "-lz"                # the adapter writes BGZF and gzip
+ref = { cc = "gcc", cxx = "g++" }   # the compiler Python was built with
+# Cython calls every method through a pointer of the generic type PyCFunction, as the CPython API prescribes; clang's
+# check of the function type behind a pointer (-fsanitize=function) reports each such call (README.md, notes).
+san_flags = "-fno-sanitize=function"
+
+[run]
+# The command line is all the adapter's: subcommand, input files, options, and -n/--outdir/-o naming {out}.
+argv = []
+timeout_ms = 20000
+memory_mb = 1536                    # largest case the generator makes (200,000 fragments, two files, a control): about 550 MB in pre and pr756
+sanitizers = true                    # coverage saturated (campaigns r2, r3); from here on campaigns fuzz on the sanitizer builds
+san_slower = 5
+san_larger = 1                      # measured: the largest case peaks at about 400 MB on the sanitizer builds, within memory_mb
+asan_options = "detect_leaks=0"     # CPython keeps its objects at exit by design
+exit = "class"
+error_line = "last"                 # a failed run's last line: the exception, or MACS3's CRITICAL message
+error_strip = "^\\w+ +@ \\d\\d \\w+ \\d+ [\\d:]+: (\\[ *\\d+ \\w+\\] )?"   # MACS3's log prefix: level, time, memory
+compare_stdout = true               # the log (time stamps and memory figures removed by the adapter)
+compare_listing = true              # the names of the files each run leaves in its output directory
+output = [
+  { file = "r_peaks.narrowPeak", compare = "tsv" },
+  { file = "r_peaks.xls", compare = "tsv" },
+  { file = "r_summits.bed", compare = "tsv" },
+  { file = "r_peaks.broadPeak", compare = "tsv" },
+  { file = "r_peaks.gappedPeak", compare = "tsv" },
+  { file = "r_treat_pileup.bdg", compare = "tsv" },
+  { file = "r_control_lambda.bdg", compare = "tsv" },
+  { file = "r_model.r", compare = "lines" },
+  { file = "r_cutoff_analysis.txt", compare = "tsv" },
+  { file = "r.bed", compare = "tsv" },
+  { file = "r.bdg", compare = "tsv" },
+  { file = "r_refine.bed", compare = "tsv" },
+]
+
+[adapter]
+# Input constraints (README.md, "Input constraints"): shapes of input the original does not define and on which the
+# programs differed. The surfaces leave them out unless they are switched on here.
+truncated_bam = 0                   # 1: also BAM streams that end inside an alignment record (tag invalid-bam-framing)
+negative_bam_block_size = 0         # 1: also BAM alignment records with a negative block_size (tag invalid-bam-framing)
+bam_record_shorter_than_core = 0    # 1: also BAM records with a block_size under 32 (tag invalid-bam-framing)
+bam_fields_past_record = 0          # 1: also BAM records whose read name and CIGAR end after block_size (tag invalid-bam-framing)
+bam_tlen_int_min = 0                # 1: also BAM records with TLEN -2^31 (tag invalid-bam-framing)
+nonnumeric_fragment_coordinate = 0  # 1: also BEDPE/FRAG lines whose start or end is not an integer (text surface; tag nonnumeric-coordinate)
+# Not a constraint, a range of the generator (README.md, "Valid inputs the generator does not produce"):
+coordinates_from_2_30 = 0           # 1: also raw inputs with coordinates or lengths of 2^30 and more (tag large-coordinate)
+
+[surface.reads]                     # structured: genome, simulated sample, format, subcommand, options
+max_len = 152
+[surface.text]                      # one text alignment file
+max_len = 65536
+[surface.bam]                       # one BAM stream (uncompressed; wrapped into BGZF by the adapter)
+max_len = 65536
+[surface.api]                       # calls of MACS3's Python API (api_driver.py): byte 0 the CPUs, then the driver's operations
+max_len = 1024
+
+[coverage]
+# not MACS3: the generated launcher; the vendored libdeflate, fermi-lite and simde are kept (they are in the program)
+ignore = "launcher\\.c$"
+# measure the Python source the extension modules were compiled from, besides the generated C (pipeline/tools/coverage.py)
+generated_from = "cython"
+# callvar (fermi-lite assembly, variant statistics) and hmmratac are not run (README.md, "What is run")
+[[coverage.out_of_scope]]
+match = "MACS3/fermi-lite/|MACS3/Signal/(RACollection|UnitigRACollection|PosReadsInfo|PeakVariants|VariantStat|ReadAlignment|swalign|HMMR_EM|HMMR_HMM|HMMR_Signal_Processing)\\."
+reason = "used only by callvar and hmmratac, which this target does not run"
+
+# Functions and modules the six subcommands cannot reach, each read twice (a first reading, then one that tried to
+# refute it; README.md, "Coverage"). They hold for the CLI surfaces only (`surfaces`): the api surface calls some of
+# them directly. Checked for pre and pr756 only, so the function entries are limited to their builds; main keeps them
+# in its totals. A listed function that runs is reported as a warning and counted again.
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+match = "MACS3/IO/(BAM|BedGraphIO)\\.c$"
+reason = "modules imported only by the bdg* and hmmratac commands"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+match = "/pre_cov/src/MACS3/Signal/Pileup\\.c$"
+reason = "pre: a module imported only by the commands this target does not run"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_6Signal_6Pileup_(?!\\d*(lower_bound_i4|clip_position|last_breakpoint|se_all_in_one_pileup_max3)$)"
+match = "/pr756_cov/"
+reason = "pr756: of Pileup, only se_all_in_one_pileup_max3 and the helpers it calls are used (by FixWidthTrack and PairedEndTrack)"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f|tp)_5MACS3_6Signal_(10ScoreTrack|8BedGraph|6Region)_"
+match = "/(pre|pr756)_cov/"
+reason = "ScoreTrack, BedGraph, Region: called only from PETrack methods that only hmmratac and the bdg* tools use (their import-time code runs and stays)"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_6Signal_14PairedEndTrack_((8PETrackI|9PETrackII)_\\d*(count_fraglengths|fraglengths|exclude|pileup_bdg|pileup_bdg2|pileup_bdg_hmmr|return_anndata|_two_pointer_sweep|_two_pointer_sweep_genexpr|destroy|sample_num_copy|sample_percent_copy)|8PETrackI_\\d*sort)$"
+match = "/(pre|pr756)_cov/"
+reason = "PETrack methods used only by hmmratac and the bdg* tools, or by nothing; PETrackI.sort only behind is_sorted, which finalize sets"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_6Signal_13FixWidthTrack_(7FWTrack_\\d*(sort|destroy|extract_region_tags)|\\d*(left_sum|right_sum|left_forward|right_forward))$"
+match = "/(pre|pr756)_cov/"
+reason = "FWTrack.sort only behind is_sorted, which finalize sets; the others have no caller (refinepeak has its own helpers)"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_6Signal_12CallPeakUnit_(20CallerFromAlignments_\\d*(_CallerFromAlignments__cal_(subtraction|score|logLR|logFE)|set_pseudocount)|\\d*(get_logLR_asym|get_logFE|chi2_k[124]_cdf|log10_chi2_k[12]_cdf|log10_chi2_k4_CDF|get_subtraction|median_from_value_length|find_optimal_cutoff|left_forward|left_sum|right_forward|right_sum))$"
+match = "/(pre|pr756)_cov/"
+reason = "score types other than p and q (PeakDetect asks for those only) and helpers without a caller"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_6Signal_9PeakModel_(\\d*_naive_find_peaks_c|23NotEnoughPairsException_\\d*__str__|9PeakModel_\\d*__str__)$"
+match = "/(pre|pr756)_cov/"
+reason = "no caller; the exception is caught without being formatted, the model is never formatted"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_6Signal_8PileupV2_\\d*(make_PV_from_LR|make_PV_from_LRC|make_PV_from_PN|pileup_PV|pileup_from_LR_hmmratac|pileup_from_PN|_pv_to_scaled_list)$"
+match = "/(pre|pr756)_cov/"
+reason = "the pileups other than the default mapping, used by hmmratac only"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_6Signal_4Prob_\\d*(pnorm|pnorm2|factorial|poz|ex20|chisq_\\w+|poisson_cdf_inv|poisson_cdf_Q_inv|poisson_pdf|_?binomial_(coef|cdf|sf|cdf_r|cdf_f)|pduplication|__poisson_cdf\\w*|log10_poisson_cdf_P_large_lambda)$"
+match = "/(pre|pr756)_cov/"
+reason = "the only poisson_cdf call is the log10 upper tail; the rest is used by cmbreps or by nothing"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_2IO_6PeakIO_(11PeakContent_\\d*(__setitem__|__str__)|16BroadPeakContent_\\d*__str__|6PeakIO_\\d*(add_PeakContent|randomly_pick|filter_pscore|filter_qscore|filter_score|__str__|_to_bed|tobed|to_summits_bed|write_to_bed|exclude|read_from_xls)|11BroadPeakIO_\\d*(filter_pscore|filter_qscore|total|write_to_Bed12)|8RegionIO_\\w+)$"
+match = "/(pre|pr756)_cov/"
+reason = "peak-set methods with no caller in the six commands (the writers they use are others)"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_2IO_6PeakIO_\\d*subpeak_letters$"
+match = "/pr756_cov/"
+reason = "pr756: used only by PeakIO.__str__ and _to_bed, which nothing calls (pre's writers use it)"
+[[coverage.out_of_scope]]
+surfaces = ["reads", "text", "bam"]
+function = "^__pyx_(pf|pw|f)_5MACS3_2IO_6Parser_13GenericParser_\\d*(fw_parse_line|tlen_parse_line)$"
+match = "/(pre|pr756)_cov/"
+reason = "base methods that every parser the commands pick overrides"

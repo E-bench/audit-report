@@ -1,0 +1,140 @@
+--- a/MACS3/IO/Parser.py
++++ b/MACS3/IO/Parser.py
+@@ -311,9 +311,11 @@
+         i = 0
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
+-                break
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
++                break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -348,9 +350,11 @@
+         i = 0
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
+-                break
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
++                break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -541,9 +545,11 @@
+ 
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
+-                break
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
++                break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -558,9 +564,9 @@
+                 add_loc(chromosome, left_pos, right_pos)
+         # last one
+         if tmp:
+-            (chromosome, left_pos, right_pos) = self.pe_parse_line(thisline)
++            (chromosome, left_pos, right_pos) = self.pe_parse_line(tmp)
+             if left_pos >= 0 and chromosome:
+-                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % thisline
++                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % tmp
+                 i += 1
+                 m += right_pos - left_pos
+                 add_loc(chromosome, left_pos, right_pos)
+@@ -586,9 +592,11 @@
+         add_loc = petrack.add_loc
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
+-                break
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
++                break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -603,9 +611,9 @@
+                 add_loc(chromosome, left_pos, right_pos)
+         # last one
+         if tmp:
+-            (chromosome, left_pos, right_pos) = self.pe_parse_line(thisline)
++            (chromosome, left_pos, right_pos) = self.pe_parse_line(tmp)
+             if left_pos >= 0 and chromosome:
+-                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % thisline
++                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % tmp
+                 i += 1
+                 m += right_pos - left_pos
+                 add_loc(chromosome, left_pos, right_pos)
+@@ -1465,9 +1473,11 @@
+ 
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
+-                break
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
++                break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -1484,9 +1494,9 @@
+                 add_loc(chromosome, left_pos, right_pos, barcode, count)
+         # last one
+         if tmp:
+-            (chromosome, left_pos, right_pos, barcode, count) = self.pe_parse_line(thisline)
++            (chromosome, left_pos, right_pos, barcode, count) = self.pe_parse_line(tmp)
+             if left_pos >= 0 and chromosome:
+-                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % thisline
++                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % tmp
+                 i += 1
+                 m += right_pos - left_pos
+                 if max_count:
+@@ -1533,9 +1543,11 @@
+         add_loc = petrack.add_loc
+         while True:
+             # for each block of input
+-            tmp += self.fhd.read(READ_BUFFER_SIZE)
+-            if not tmp:
+-                break
++            # stop at the end of the file, also when the last line has no newline (it stays in tmp)
++            chunk = self.fhd.read(READ_BUFFER_SIZE)
++            if not chunk:
++                break
++            tmp += chunk
+             lines = tmp.split(b"\n")
+             tmp = lines[-1]
+             for thisline in lines[:-1]:
+@@ -1552,9 +1564,9 @@
+                 add_loc(chromosome, left_pos, right_pos, barcode, count)
+         # last one
+         if tmp:
+-            (chromosome, left_pos, right_pos, barcode, count) = self.pe_parse_line(thisline)
++            (chromosome, left_pos, right_pos, barcode, count) = self.pe_parse_line(tmp)
+             if left_pos >= 0 and chromosome:
+-                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % thisline
++                assert right_pos > left_pos, "Right position must be larger than left position, check your BED file at line: %s" % tmp
+                 i += 1
+                 m += right_pos - left_pos
+                 if max_count:

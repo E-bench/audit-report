@@ -1,0 +1,14 @@
+--- a/MACS3/Signal/PairedEndTrack.py
++++ b/MACS3/Signal/PairedEndTrack.py
+@@ -1859,7 +1859,10 @@
+             self.locations[chromosome][i] = (start, end, count)
+             self.barcodes[chromosome][i] = bn
+             self.size[chromosome] = i + 1
+-        self.length += (end - start) * count
++        # (end - start) * count in C int overflows for long fragments with large counts: the value it wraps to,
++        # computed without undefined behaviour
++        self.length += cython.cast(cython.int, (cython.cast(cython.uint, end) - cython.cast(cython.uint, start)) *
++                                   cython.cast(cython.uint, count))
+         return
+ 
+     @cython.ccall

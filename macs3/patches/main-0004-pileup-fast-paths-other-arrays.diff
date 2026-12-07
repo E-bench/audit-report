@@ -1,0 +1,36 @@
+--- a/MACS3/Signal/Pileup.py
++++ b/MACS3/Signal/Pileup.py
+@@ -422,7 +422,9 @@
+     # values, in order unless one of them overflows.
+     w = five_shift + three_shift
+     lx = start_poss.shape[0]
+-    if (start_poss.dtype == np.int32 and
++    # only for two int32 inputs: another dtype takes pre's computation in its own dtype
++    if (plus_tags.dtype == np.int32 and minus_tags.dtype == np.int32 and
++            start_poss.dtype == np.int32 and
+             -2147483648 <= w <= 2147483647 and
+             (lx == 0 or
+              (cython.cast(cython.long, start_poss[0]) + w >= -2147483648 and
+@@ -1280,7 +1282,8 @@
+ 
+     peak_content = []
+     (ps, vs) = pv_array
+-    if (isinstance(ps, np.ndarray) and isinstance(vs, np.ndarray) and
++    # plain arrays only: a subclass (a masked array, whose mask the C path would not see) is iterated as pre does
++    if (type(ps) is np.ndarray and type(vs) is np.ndarray and
+             ps.ndim == 1 and vs.ndim == 1 and
+             ps.shape[0] == vs.shape[0] and
+             ps.dtype == np.int32 and vs.dtype == np.float32 and
+--- a/MACS3/Signal/PileupV2.py
++++ b/MACS3/Signal/PileupV2.py
+@@ -1043,7 +1043,9 @@
+     # values, in order unless one of them overflows.
+     w = five_shift + three_shift
+     lx = start_poss.shape[0]
+-    if (start_poss.dtype == np.int32 and
++    # only for two int32 inputs: another dtype takes pre's computation in its own dtype
++    if (P_array.dtype == np.int32 and N_array.dtype == np.int32 and
++            start_poss.dtype == np.int32 and
+             -2147483648 <= w <= 2147483647 and
+             (lx == 0 or
+              (cython.cast(cython.long, start_poss[0]) + w >= -2147483648 and

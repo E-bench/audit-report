@@ -1,0 +1,16 @@
+--- a/MACS3/Signal/FixWidthTrack.py
++++ b/MACS3/Signal/FixWidthTrack.py
+@@ -510,9 +510,13 @@
+         # trails its read. Only when the references to locs are
+         # locations[k]'s and this function's, so that no view or other
+         # holder of the array sees it change
++        # the list of the two strands, too, held by nothing but locations (a caller may hold it, as
++        # get_locations_by_chr returns it: pre left the arrays in it emptied, not filtered)
++        strands = self.locations[k]
+         if (size <= self.pointer[k][strand] + 1 and
+                 # and no weak reference to it (pre always made a new array; a resize under one raises)
+                 weakref.getweakrefcount(locs) == 0 and
++                Py_REFCNT(strands) == 2 and
+                 Py_REFCNT(locs) == 2 and owns_buffer(locs)):
+             kept = filter_dup_plain(locs, locs, maxnum)
+             if kept >= 0:

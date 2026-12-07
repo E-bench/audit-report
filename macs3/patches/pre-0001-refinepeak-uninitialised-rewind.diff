@@ -1,0 +1,12 @@
+--- a/MACS3/Signal/FixWidthTrack.py	2026-12-05 12:52:34
++++ b/MACS3/Signal/FixWidthTrack.py	2026-12-05 12:52:34
+@@ -662,6 +662,9 @@
+             cpeaks = peaks.get_data_from_chrom(chrom)
+             prev_i = 0
+             prev_j = 0
++            # the rewind loops below leave i and j unset when they run zero times (an empty strand)
++            i = 0
++            j = 0
+             for m in range(len(cpeaks)):
+                 startpos = cpeaks[m]["start"] - window_size
+                 endpos = cpeaks[m]["end"] + window_size
